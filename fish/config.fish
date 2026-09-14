@@ -46,7 +46,6 @@ if status is-interactive
     set -gx AWS_REGION us-west-2
     set -gx AWS_DEFAULT_REGION us-west-2
     set -gx ZED_AWS_REGION us-west-2
-    set -gx ZED_AWS_PROFILE twitch-health-llms-prod
 
     # set -gx BAT_THEME Nord
 

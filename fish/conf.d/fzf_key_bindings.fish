@@ -214,14 +214,6 @@ function fzf_key_bindings
         commandline -f repaint
     end
 
-    function fzf-workspace-widget -d "Change to workspace repo"
-        set -l result (command ls ~/workspace/conductor-pipelines/ | fzf --reverse --height 40%)
-        if test -n "$result"
-            cd ~/workspace/conductor-pipelines/$result
-        end
-        commandline -f repaint
-    end
-
     function fzf-workspace-root-widget -d "Change to workspace directory"
         set -l result (command ls ~/workspace/ | fzf --reverse --height 40%)
         if test -n "$result"
@@ -242,9 +234,6 @@ function fzf_key_bindings
         bind \ec fzf-cd-widget
         bind -M insert \ec fzf-cd-widget
     end
-
-    bind \eg fzf-workspace-widget
-    bind -M insert \eg fzf-workspace-widget
 
     bind \ew fzf-workspace-root-widget
     bind -M insert \ew fzf-workspace-root-widget
