@@ -71,9 +71,9 @@ if status is-interactive
       --layout=reverse
       --height=80%
     '
-    set -gx FZF_DEFAULT_COMMAND 'fd --type f'
-    set -gx FZF_CTRL_T_COMMAND 'fd --type f'
-    set -gx FZF_ALT_C_COMMAND 'fd --type d'
+    set -gx FZF_DEFAULT_COMMAND 'fd --type f --hidden'
+    set -gx FZF_CTRL_T_COMMAND 'fd --type f --hidden'
+    set -gx FZF_ALT_C_COMMAND 'fd --type d --hidden'
 
     # Shell history with atuin
     command -q atuin && atuin init fish --disable-up-arrow | source
