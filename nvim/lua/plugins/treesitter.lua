@@ -10,7 +10,7 @@ return {
 
     -- Lazy will do: require("nvim-treesitter.configs").setup(opts)
     opts = {
-      ensure_installed = { "python", "lua", "bash", "json", "yaml", "vim", "vimdoc", "markdown", "markdown_inline" },
+      ensure_installed = { "python", "lua", "bash", "json", "yaml", "vim", "vimdoc", "markdown", "markdown_inline", "mermaid" },
       auto_install = true,
       highlight = { enable = true, additional_vim_regex_highlighting = false },
       indent = { enable = true },
