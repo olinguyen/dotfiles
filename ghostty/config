@@ -1,9 +1,9 @@
 # ============================================================================
 # FONT
 # ============================================================================
-font-family = JetBrainsMonoNL Nerd Font Mono
+# font-family = JetBrainsMonoNL Nerd Font Mono
 # font-family = BerkeleyMono Nerd Font
-# font-family = PragmataPro
+font-family = PragmataPro
 # font-family = Iosevka Term
 # font-family = Iosevka Nerd Font
 # font-family = SFMono Nerd Font
