@@ -28,6 +28,15 @@ link opencode      "$HOME/.config/opencode"
 link .tmux.conf    "$HOME/.tmux.conf"
 link .bash_aliases "$HOME/.bash_aliases"
 
+# glow config path differs by OS: macOS uses ~/Library/Preferences, Linux uses XDG.
+if [ "$(uname)" = "Darwin" ]; then
+  GLOW_CFG="$HOME/Library/Preferences/glow/glow.yml"
+else
+  GLOW_CFG="${XDG_CONFIG_HOME:-$HOME/.config}/glow/glow.yml"
+fi
+mkdir -p "$(dirname "$GLOW_CFG")"
+link glow/glow.yml "$GLOW_CFG"
+
 # NOTE: .gitconfig is intentionally NOT symlinked. Git identity is machine-specific
 # (work vs personal). Set up ~/.gitconfig per machine and pull shared settings with:
 #   [include]

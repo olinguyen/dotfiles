@@ -1,0 +1,16 @@
+# glow config — https://github.com/charmbracelet/glow
+# Built-in styles: auto, dark, light, dracula, pink, tokyo-night, notty, ascii
+# (or a path to a custom JSON style)
+style: "tokyo-night"
+
+# mouse support (TUI-mode only)
+mouse: true
+
+# use pager to display markdown (scrollable, like `less`)
+pager: true
+
+# word-wrap at width (0 = terminal width)
+width: 100
+
+# show all files, including hidden and ignored, in the file browser
+all: true
