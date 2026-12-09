@@ -142,6 +142,14 @@ else
   rm -rf "sd-${SD_VERSION}-x86_64-unknown-linux-gnu"*
 fi
 
+# --- atuin (shell history) ---
+if has atuin; then
+  echo "atuin already installed, skipping..."
+else
+  echo "Installing atuin..."
+  curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh
+fi
+
 # --- mise (runtime version manager) ---
 if has mise; then
   echo "mise already installed, skipping..."
