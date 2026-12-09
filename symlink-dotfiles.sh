@@ -28,6 +28,10 @@ link opencode      "$HOME/.config/opencode"
 link .tmux.conf    "$HOME/.tmux.conf"
 link .bash_aliases "$HOME/.bash_aliases"
 
+mkdir -p "$HOME/.config/bat" "$HOME/.claude"
+link bat/config    "$HOME/.config/bat/config"
+link .claude/scripts/file-suggestion.sh "$HOME/.claude/file-suggestion.sh"
+
 # glow config path differs by OS: macOS uses ~/Library/Preferences, Linux uses XDG.
 if [ "$(uname)" = "Darwin" ]; then
   GLOW_CFG="$HOME/Library/Preferences/glow/glow.yml"
