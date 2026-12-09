@@ -39,3 +39,10 @@ email = nguyenolive@gmail.com
 [merge]
     conflictstyle = zdiff3
 
+
+[init]
+	defaultBranch = main
+[pull]
+	ff = only
+[rebase]
+	autoStash = true

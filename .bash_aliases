@@ -17,6 +17,7 @@ alias ibrew="arch -x86_64 /usr/local/bin/brew"
 
 alias ovim='/usr/bin/vim'
 alias vim='nvim'
+alias q='kiro-cli'
 
 # alias gs='git status'
 # alias gc='git commit'
