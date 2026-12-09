@@ -18,13 +18,13 @@ set -gx VISUAL $EDITOR
 set -g fish_greeting
 
 # --- PATH additions -----------------------------------------------------------
-fish_add_path $HOME/.atuin/bin
-fish_add_path $HOME/.fzf/bin
+fish_add_path -gP $HOME/.atuin/bin
+fish_add_path -gP $HOME/.fzf/bin
 fish_add_path -gaP ~/.toolbox/bin ~/bin ~/.local/bin ~/.claude/local ~/.krew/bin
 
 # Linuxbrew (Linux only)
 if test -d /home/linuxbrew/.linuxbrew/bin
-    fish_add_path -gaP /home/linuxbrew/.linuxbrew/bin
+    fish_add_path -gP /home/linuxbrew/.linuxbrew/bin
 end
 
 # pnpm / bun (macOS paths)
@@ -36,6 +36,11 @@ if test -d ~/Library
 end
 
 if status is-interactive
+    # Alt+Left/Right/Backspace: stop at path separators (/ . etc)
+    bind \e\[1\;3D backward-token
+    bind \e\[1\;3C forward-token
+    bind alt-backspace backward-kill-path-component
+
     test -f ~/.bash_aliases && source ~/.bash_aliases
 
     # Directory jumping
@@ -75,10 +80,10 @@ if status is-interactive
     set -gx FZF_ALT_C_COMMAND 'fd --type d --hidden'
 
     # Shell history with atuin
-    command -q atuin && atuin init fish --disable-up-arrow | source
+    command -q atuin && atuin init fish --disable-up-arrow --disable-ctrl-r | source
 
     # Runtime management
-    command -q mise && fish_add_path ~/.local/share/mise/shims
+    command -q mise && fish_add_path -gP ~/.local/share/mise/shims
 
     # Source private/work config if present
     for f in ~/.config/fish.private/conf.d/*.fish
@@ -97,5 +102,4 @@ function obsidian
 end
 
 # opencode
-fish_add_path $HOME/.opencode/bin
-
+fish_add_path -gP $HOME/.opencode/bin
