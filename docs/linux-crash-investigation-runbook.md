@@ -111,9 +111,20 @@ Sampled live at idle and under 10 seconds of all-core CPU load:
 
 ---
 
-## Hardware Action Checklist
+## Hardware & BIOS Action Checklist
 
 Before doing anything risky, **back up important files** while the system is stable.
+
+> **Avoid while power is unstable:**
+> - **Do NOT flash/update the BIOS** — a sudden power cut mid-flash will brick the motherboard.
+> - **Skip big `apt upgrade` / kernel updates** — on Dec 12 the PC hard-crashed mid-upgrade while installing a kernel.
+
+### BIOS Checks (ASRock Z170 Pro4S — `P3.50`)
+
+- [ ] **Disable deep CPU idle C-states *(best software-side PSU test)*:** `Advanced → CPU Configuration` → disable **CPU C6 / C7 / C8** (or set **Package C State Support** to **Disabled**). If idle crashes stop, that strongly confirms the PSU is tripping on Skylake low-load transitions.
+- [ ] **Check `H/W Monitor`:** Confirm BIOS's own **+12V** (`11.4–12.6 V`), **+5V** (`4.75–5.25 V`), **+3.3V** (`3.14–3.47 V`), and **Vcore** readings are in spec.
+- [ ] **Verify stock clocks (`OC Tweaker`):** Confirm no leftover CPU overclock or aggressive RAM XMP profile.
+- [ ] **Check `Advanced → Chipset Configuration`:** Note **Primary Graphics Adapter** and **IGPU Multi-Monitor**. Keep onboard graphics enabled while the monitor is plugged into the motherboard HDMI.
 
 ### Physical Inspection (Power off + flip PSU switch OFF first)
 
