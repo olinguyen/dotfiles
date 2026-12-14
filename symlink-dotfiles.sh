@@ -45,9 +45,14 @@ link glow/glow.yml "$GLOW_CFG"
 # Keep the preset folder a real directory and symlink settings.json inside it,
 # because Panel Colorizer discovers user presets with `find ... -type d` (no -L).
 if [ "$(uname)" = "Linux" ]; then
-  mkdir -p "$HOME/.config/panel-colorizer/presets/Frosted Bar"
-  link "kde/panel-colorizer/presets/Frosted Bar/settings.json" \
-    "$HOME/.config/panel-colorizer/presets/Frosted Bar/settings.json"
+  for preset in "Frosted Bar" "Frosted Islands"; do
+    mkdir -p "$HOME/.config/panel-colorizer/presets/$preset"
+    link "kde/panel-colorizer/presets/$preset/settings.json" \
+      "$HOME/.config/panel-colorizer/presets/$preset/settings.json"
+  done
+  mkdir -p "$HOME/.local/share/color-schemes"
+  link "kde/color-schemes/TokyoNight.colors" \
+    "$HOME/.local/share/color-schemes/TokyoNight.colors"
 fi
 
 # NOTE: .gitconfig is intentionally NOT symlinked. Git identity is machine-specific
