@@ -171,69 +171,83 @@ install_plasmoid_from_github() {
 }
 
 if has kpackagetool6; then
-  # Pure-QML Panel Colorizer widget (native KWin blur works out of the box for Frosted Bar).
+  # Unified Omarchy-style matte Tokyo Night top bar plasmoid (pure QML, from this repo).
+  if kpackagetool6 -t Plasma/Applet --show "dev.olinguyen.omarchybar" &>/dev/null; then
+    echo "Upgrading dev.olinguyen.omarchybar..."
+    kpackagetool6 -t Plasma/Applet --upgrade "$DOTFILES_DIR/kde/plasmoids/dev.olinguyen.omarchybar" || true
+  else
+    echo "Installing dev.olinguyen.omarchybar..."
+    kpackagetool6 -t Plasma/Applet --install "$DOTFILES_DIR/kde/plasmoids/dev.olinguyen.omarchybar"
+  fi
+
+  # Krohnkite KWin tiling script (pure user-space, 8px gaps + borderless tiled windows).
+  KROHNKITE_URL="$(curl -fsSL "https://api.github.com/repos/anametologin/krohnkite/releases/latest" \
+    | jq -r '.assets[] | select(.name == "krohnkite.kwinscript" or (.name | endswith(".kwinscript"))) | .browser_download_url' \
+    | head -n 1)"
+  if [[ -n "$KROHNKITE_URL" && "$KROHNKITE_URL" != "null" ]]; then
+    KROHNKITE_FILE="$TMP_DIR/krohnkite.kwinscript"
+    echo "Downloading $(basename "$KROHNKITE_URL") from anametologin/krohnkite..."
+    curl -fsSL "$KROHNKITE_URL" -o "$KROHNKITE_FILE"
+    if kpackagetool6 -t KWin/Script --show "krohnkite" &>/dev/null; then
+      kpackagetool6 -t KWin/Script --upgrade "$KROHNKITE_FILE" || true
+    else
+      kpackagetool6 -t KWin/Script --install "$KROHNKITE_FILE"
+    fi
+  fi
+
+  # Pure-QML Panel Colorizer widget (native KWin blur & hairline border for top bar and dock).
   install_plasmoid_from_github "luisbocanegra/plasma-panel-colorizer" "luisbocanegra.panel.colorizer"
 
-  # Pure-QML Plasma 6 workspace indicator (pill/dot or numbered mode).
-  # Used instead of Kara v1.x, which requires compiling a C++ plugin against KDE dev headers.
-  install_plasmoid_from_github "sakibreza229/kspatium" "org.sakibreza229.kspatium"
+  # Tela & Tela-dark icons
+  if [[ ! -d "$HOME/.local/share/icons/Tela-dark" ]]; then
+    echo "Installing Tela icon theme..."
+    git clone --depth 1 https://github.com/vinceliuice/Tela-icon-theme "$TMP_DIR/tela"
+    bash "$TMP_DIR/tela/install.sh" -d "$HOME/.local/share/icons" standard
+  fi
 
-  # Pure-QML active app title & icon widget (left island).
-  install_plasmoid_from_github "antroids/application-title-bar" "com.github.antroids.application-title-bar"
-
-  # Pure-QML compact media toolbar widget (center bar, auto-hides when idle).
-  install_plasmoid_from_github "ccatterina/plasmusic-toolbar" "plasmusic-toolbar"
-
-  # Pure-QML HTML-styled clock widget (crisp two-tone date/time + native calendar popup).
-  install_plasmoid_from_github "MarcinOrlowski/html-clock-plasmoid" "com.marcinorlowski.htmlclock"
-
-  # Dockyard frosted-glass dock + glass Plasma theme + Dockyard color scheme/decorations + Tela icons.
-  echo "Installing Dockyard (pure QML dock, glass Plasma theme, Tela icons)..."
-  git clone --depth 1 https://github.com/aryansoni57/dockyard.git "$TMP_DIR/dockyard"
-  chmod +x "$TMP_DIR/dockyard/"*.sh "$TMP_DIR/dockyard/theme/"*.sh 2>/dev/null || true
-
-  if has kvantummanager; then
-    bash "$TMP_DIR/dockyard/setup.sh" --yes --no-settings --tela --no-wallpaper --no-restart
-  else
-    echo "kvantummanager not found (default on Bazzite KDE); installing Dockyard without Kvantum..."
-
-    # 1) Tela & Tela-dark icons
-    if [[ ! -d "$HOME/.local/share/icons/Tela-dark" ]]; then
-      echo "Installing Tela icon theme..."
-      git clone --depth 1 https://github.com/vinceliuice/Tela-icon-theme "$TMP_DIR/tela"
-      bash "$TMP_DIR/tela/install.sh" -d "$HOME/.local/share/icons" standard
-    fi
-
-    # 2) Dockyard plasmoid + glass Plasma desktop themes (and apply 'glass')
-    bash "$TMP_DIR/dockyard/install-all.sh" --no-restart --apply-theme
-
-    # 3) Tokyo Night color scheme, Tela-dark icons, crisp fonts & flat Breeze window decorations
-    mkdir -p "$HOME/.local/share/color-schemes"
-    ln -sfn "$DOTFILES_DIR/kde/color-schemes/TokyoNight.colors" "$HOME/.local/share/color-schemes/TokyoNight.colors"
-    has plasma-apply-colorscheme && plasma-apply-colorscheme TokyoNight || true
-    if [[ -x /usr/libexec/plasma-changeicons ]]; then
-      /usr/libexec/plasma-changeicons Tela-dark || true
-    elif has kwriteconfig6; then
-      kwriteconfig6 --file kdeglobals --group Icons --key Theme Tela-dark
-    fi
-    if has kwriteconfig6; then
-      QDBUS_BIN="$(command -v qdbus6 || command -v qdbus-qt6 || true)"
-      kwriteconfig6 --file kdeglobals --group General --key font "Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
-      kwriteconfig6 --file kdeglobals --group General --key fixed "JetBrainsMono Nerd Font,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
-      kwriteconfig6 --file kdeglobals --group General --key smallestReadableFont "Adwaita Sans,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
-      kwriteconfig6 --file kdeglobals --group General --key toolBarFont "Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
-      kwriteconfig6 --file kdeglobals --group General --key menuFont "Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
-      kwriteconfig6 --file kdeglobals --group WM --key activeFont "Adwaita Sans,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1"
-      kwriteconfig6 --file kdeglobals --group General --key XftAntialias true
-      kwriteconfig6 --file kdeglobals --group General --key XftHintStyle hintslight
-      kwriteconfig6 --file kdeglobals --group General --key XftSubPixel rgb
-      kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.breeze
-      kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme Breeze
-      kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSize None
-      kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSizeAuto false
-      kwriteconfig6 --file breezerc --group Common --key OutlineIntensity OutlineLow
-      [[ -n "$QDBUS_BIN" ]] && "$QDBUS_BIN" org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
-    fi
+  # Tokyo Night color scheme, matte breeze-dark Plasma style, Tela-dark icons, crisp fonts, Krohnkite & dark wallpaper
+  mkdir -p "$HOME/.local/share/color-schemes"
+  ln -sfn "$DOTFILES_DIR/kde/color-schemes/TokyoNight.colors" "$HOME/.local/share/color-schemes/TokyoNight.colors"
+  has plasma-apply-desktoptheme && plasma-apply-desktoptheme breeze-dark || true
+  has plasma-apply-colorscheme && plasma-apply-colorscheme TokyoNight || true
+  if [[ -f /usr/share/wallpapers/Nexus/contents/images_dark/5120x2880.png ]] && has plasma-apply-wallpaperimage; then
+    plasma-apply-wallpaperimage /usr/share/wallpapers/Nexus/contents/images_dark/5120x2880.png || true
+  fi
+  if [[ -x /usr/libexec/plasma-changeicons ]]; then
+    /usr/libexec/plasma-changeicons Tela-dark || true
+  elif has kwriteconfig6; then
+    kwriteconfig6 --file kdeglobals --group Icons --key Theme Tela-dark
+  fi
+  if has kwriteconfig6; then
+    QDBUS_BIN="$(command -v qdbus6 || command -v qdbus-qt6 || true)"
+    kwriteconfig6 --file kdeglobals --group General --key font "Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+    kwriteconfig6 --file kdeglobals --group General --key fixed "JetBrainsMono Nerd Font,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+    kwriteconfig6 --file kdeglobals --group General --key smallestReadableFont "Adwaita Sans,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+    kwriteconfig6 --file kdeglobals --group General --key toolBarFont "Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+    kwriteconfig6 --file kdeglobals --group General --key menuFont "Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+    kwriteconfig6 --file kdeglobals --group WM --key activeFont "Adwaita Sans,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1"
+    kwriteconfig6 --file kdeglobals --group General --key XftAntialias true
+    kwriteconfig6 --file kdeglobals --group General --key XftHintStyle hintslight
+    kwriteconfig6 --file kdeglobals --group General --key XftSubPixel rgb
+    kwriteconfig6 --file kwinrc --group Plugins --key blurEnabled true
+    kwriteconfig6 --file kwinrc --group Plugins --key krohnkiteEnabled true
+    kwriteconfig6 --file kwinrc --group Script-krohnkite --key noTileBorder true
+    kwriteconfig6 --file kwinrc --group Script-krohnkite --key soleWindowNoBorders true
+    kwriteconfig6 --file kwinrc --group Script-krohnkite --key soleWindowNoGaps false
+    kwriteconfig6 --file kwinrc --group Script-krohnkite --key screenGapLeft 8
+    kwriteconfig6 --file kwinrc --group Script-krohnkite --key screenGapRight 8
+    kwriteconfig6 --file kwinrc --group Script-krohnkite --key screenGapTop 8
+    kwriteconfig6 --file kwinrc --group Script-krohnkite --key screenGapBottom 8
+    kwriteconfig6 --file kwinrc --group Script-krohnkite --key screenGapBetween 8
+    kwriteconfig6 --file kwinrc --group Desktops --key Number 4
+    kwriteconfig6 --file kwinrc --group Desktops --key Rows 1
+    kwriteconfig6 --file kwinrc --group ModifierOnlyShortcuts --key Meta "org.kde.krunner,/App,,display"
+    kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.breeze
+    kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme Breeze
+    kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSize None
+    kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSizeAuto false
+    kwriteconfig6 --file breezerc --group Common --key OutlineIntensity OutlineLow
+    [[ -n "$QDBUS_BIN" ]] && "$QDBUS_BIN" org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
   fi
 else
   echo "kpackagetool6 not found (not running KDE Plasma 6?), skipping KDE widgets."
@@ -247,19 +261,18 @@ echo ""
 echo "=== Bazzite DX setup complete! ==="
 echo ""
 echo "Next steps:"
-echo "1. Restart Plasma (or log out and back in) to pick up the new widgets and Dockyard theme:"
+echo "1. Restart Plasma (or log out and back in) to pick up the new widgets and theme:"
 echo "   systemctl --user restart plasma-plasmashell"
 echo ""
-echo "2. Configure the Matte Tokyo Night Top Bar (Right-click desktop -> Enter Edit Mode -> Add Panel -> Empty Panel at Top):"
-echo "   - Height: 30px, Floating: OFF (flush edge-to-edge)"
-echo "   - Left:   Kspatium (dot/pill mode, #7aa2f7 active / #414868 inactive)"
-echo "   - Center: Panel Spacer -> HTML Clock (JetBrainsMono Nerd Font, two-tone date · time) + Plasmusic Toolbar -> Panel Spacer"
-echo "   - Right:  System Tray + Panel Colorizer (preset: 'Frosted Bar', enable monochrome tray icon replacer)"
+echo "2. Configure the Omarchy-Style Top Bar (Right-click desktop -> Enter Edit Mode -> Add Panel -> Empty Panel at Top):"
+echo "   - Height: 28px, Floating: OFF (flush edge-to-edge)"
+echo "   - Add 'Omarchy Bar' (dev.olinguyen.omarchybar) + 'Panel Colorizer' (hidden, preset: 'Frosted Bar')"
 echo ""
-echo "3. Configure the Bottom Dock:"
-echo "   - Add Dockyard to a centered 46px bottom panel (Fit content, Auto Hide) with Start + pinned apps only."
+echo "3. Configure the Bottom Dock (Add Panel -> Empty Panel at Bottom):"
+echo "   - Height: 48px, Floating: ON, Length: Fit content, Visibility: Dodge Windows"
+echo "   - Add 'Icons-Only Task Manager' + 'Panel Colorizer' (hidden, preset: 'Tokyo Night Dock')"
 echo ""
 echo "4. Optional:"
-echo "   - Set fish as your shell: chsh -s /usr/bin/fish"
+echo "   - Set fish as your shell: sudo usermod -s /usr/bin/fish \"\$USER\""
 echo "   - Start tmux and press 'Ctrl-f + I' to install tmux plugins."
 echo "   - Ghostty is installed at ~/.local/bin/ghostty and set as default KDE terminal."

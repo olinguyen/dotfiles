@@ -2,16 +2,16 @@
   "globalSettings": {
     "panel": {
       "normal": {
-        "enabled": false,
+        "enabled": true,
         "blurBehind": true,
         "backgroundColor": {
           "enabled": true,
           "lightnessValue": 0.5,
           "saturationValue": 0.5,
-          "alpha": 1,
+          "alpha": 0.88,
           "systemColor": "backgroundColor",
           "systemColorSet": "View",
-          "custom": "#013eff",
+          "custom": "#1a1b26",
           "list": [
             "#ED8796",
             "#A6DA95",
@@ -29,7 +29,7 @@
             "interval": 3000,
             "smoothing": 800
           },
-          "sourceType": 1,
+          "sourceType": 0,
           "gradient": {
             "stops": [
               {
@@ -88,12 +88,12 @@
           "sourceType": 1
         },
         "radius": {
-          "enabled": false,
+          "enabled": true,
           "corner": {
-            "topLeft": 5,
-            "topRight": 5,
-            "bottomRight": 5,
-            "bottomLeft": 5
+            "topLeft": 14,
+            "topRight": 14,
+            "bottomRight": 14,
+            "bottomLeft": 14
           }
         },
         "margin": {
@@ -106,23 +106,23 @@
           }
         },
         "padding": {
-          "enabled": false,
+          "enabled": true,
           "side": {
-            "right": 0,
-            "left": 0,
-            "top": 0,
-            "bottom": 0
+            "top": 4,
+            "bottom": 4,
+            "left": 10,
+            "right": 10
           }
         },
         "border": {
-          "enabled": false,
+          "enabled": true,
           "customSides": false,
           "custom": {
             "widths": {
               "left": 0,
-              "bottom": 3,
               "right": 0,
-              "top": 0
+              "top": 0,
+              "bottom": 1
             },
             "margin": {
               "enabled": false,
@@ -143,14 +143,14 @@
               }
             }
           },
-          "width": 0,
+          "width": 1,
           "color": {
             "lightnessValue": 0.5,
             "saturationValue": 0.5,
-            "alpha": 1,
+            "alpha": 0.22,
             "systemColor": "highlightColor",
             "systemColorSet": "View",
-            "custom": "#ff6c06",
+            "custom": "#7aa2f7",
             "list": [
               "#ED8796",
               "#A6DA95",
@@ -168,17 +168,17 @@
               "interval": 3000,
               "smoothing": 800
             },
-            "sourceType": 1,
+            "sourceType": 0,
             "enabled": true
           }
         },
         "shadow": {
           "background": {
-            "enabled": false,
+            "enabled": true,
             "color": {
               "lightnessValue": 0.5,
               "saturationValue": 0.5,
-              "alpha": 1,
+              "alpha": 0.45,
               "systemColor": "backgroundColor",
               "systemColorSet": "View",
               "custom": "#000000",
@@ -199,12 +199,12 @@
                 "interval": 3000,
                 "smoothing": 800
               },
-              "sourceType": 1,
+              "sourceType": 0,
               "enabled": true
             },
-            "size": 5,
+            "size": 14,
             "xOffset": 0,
-            "yOffset": 0
+            "yOffset": 4
           },
           "foreground": {
             "enabled": false,
@@ -240,7 +240,7 @@
             "yOffset": 0
           }
         },
-        "floatingApplets": true,
+        "floatingApplets": false,
         "borderSecondary": {
           "enabled": false,
           "customSides": false,
@@ -303,8 +303,8 @@
     },
     "widgets": {
       "normal": {
-        "enabled": true,
-        "blurBehind": true,
+        "enabled": false,
+        "blurBehind": false,
         "backgroundColor": {
           "enabled": true,
           "lightnessValue": 0.5,
@@ -406,7 +406,7 @@
             "right": 10
           }
         },
-        "spacing": 10,
+        "spacing": 6,
         "border": {
           "enabled": true,
           "customSides": false,
@@ -882,7 +882,10 @@
             "enabled": true
           }
         }
-      }
+      },
+      "wideTrayArrow": false,
+      "customCellSizeEnabled": true,
+      "customCellSize": 20
     },
     "stockPanelSettings": {
       "position": {

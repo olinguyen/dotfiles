@@ -106,7 +106,7 @@
           }
         },
         "padding": {
-          "enabled": true,
+          "enabled": false,
           "side": {
             "top": 0,
             "bottom": 0,
