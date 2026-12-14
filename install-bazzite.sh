@@ -265,7 +265,7 @@ echo "1. Restart Plasma (or log out and back in) to pick up the new widgets and 
 echo "   systemctl --user restart plasma-plasmashell"
 echo ""
 echo "2. Configure the Omarchy-Style Top Bar (Right-click desktop -> Enter Edit Mode -> Add Panel -> Empty Panel at Top):"
-echo "   - Height: 28px, Floating: OFF (flush edge-to-edge)"
+echo "   - Height: 38px, Floating: OFF (Panel Colorizer renders a 32px floating rounded bar with 6px top / 8px side margins)"
 echo "   - Add 'Omarchy Bar' (dev.olinguyen.omarchybar) + 'Panel Colorizer' (hidden, preset: 'Frosted Bar')"
 echo ""
 echo "3. Configure the Bottom Dock (Add Panel -> Empty Panel at Bottom):"

@@ -10,28 +10,39 @@ import org.kde.kirigami as Kirigami
 PlasmoidItem {
     id: root
 
-    // Always render the full bar directly inside the panel (no popup icon collapse)
+    // Always render the full bar directly inside the panel
     preferredRepresentation: fullRepresentation
     compactRepresentation: fullRepresentation
 
     Layout.fillWidth: true
     Layout.fillHeight: true
-    Layout.minimumHeight: 28
-    Layout.preferredHeight: 28
+    Layout.minimumWidth: 600
+    Layout.preferredWidth: 10000
+    Layout.minimumHeight: 32
+    Layout.preferredHeight: 32
 
     // --- Tokyo Night palette ---
-    readonly property color bgColor: "#f01a1b26"
-    readonly property color borderColor: "#337aa2f7"
+    readonly property color chipBg: "#b824283b"
+    readonly property color chipHoverBg: "#d82f354d"
+    readonly property color chipBorder: "#1cffffff"
     readonly property color fgPrimary: "#c0caf5"
     readonly property color fgSecondary: "#a9b1d6"
-    readonly property color fgMuted: "#565f89"
-    readonly property color fgDate: "#787c99"
-    readonly property color fgDivider: "#414868"
-    readonly property color accent: "#7aa2f7"
-    readonly property color urgent: "#f7768e"
-    readonly property color hoverBg: "#187aa2f7"
+    readonly property color fgMuted: "#787c99"
+    readonly property color fgDim: "#565f89"
+    readonly property color fgDivider: "#3b4261"
+    readonly property color accentBlue: "#7aa2f7"
+    readonly property color accentCyan: "#7dcfff"
+    readonly property color accentPurple: "#bb9af7"
+    readonly property color accentGreen: "#9ece6a"
+    readonly property color accentAmber: "#e0af68"
+    readonly property color accentRed: "#f7768e"
+    readonly property color wsActiveBg: "#337aa2f7"
+
     readonly property string barFont: "JetBrainsMono Nerd Font"
-    readonly property int barFontSize: 12
+    readonly property int fontSize: 12
+    readonly property int iconSize: 13
+    readonly property int chipHeight: 22
+    readonly property int chipRadius: 6
 
     // --- KWin Virtual Desktops ---
     TaskManager.VirtualDesktopInfo {
@@ -67,8 +78,8 @@ PlasmoidItem {
                 break
             }
         }
-        if (title.length > 42) {
-            title = title.substring(0, 41) + "…"
+        if (title.length > 34) {
+            title = title.substring(0, 33) + "…"
         }
         activeWindowTitle = title
     }
@@ -105,14 +116,18 @@ PlasmoidItem {
         onTriggered: root.updateClock()
     }
 
-    // --- System status state ---
+    // --- System & MPRIS status state ---
     property int cpuUsage: 0
+    property int ramUsage: 0
     property int volumeLevel: 0
     property bool volumeMuted: false
     property string netState: "off"
     property string netLabel: "Disconnected"
     property string btState: "off"
     property int btCount: 0
+    property string mediaStatus: ""
+    property string mediaText: ""
+    property string mediaPlayer: ""
 
     readonly property string statusScript: Qt.resolvedUrl("../scripts/status.sh").toString().replace(/^file:\/\//, "")
 
@@ -126,12 +141,17 @@ PlasmoidItem {
                 try {
                     let s = JSON.parse(out)
                     root.cpuUsage = s.cpu || 0
+                    root.ramUsage = s.ram || 0
                     root.volumeLevel = s.vol || 0
                     root.volumeMuted = !!s.muted
                     root.netState = s.net || "off"
                     root.netLabel = s.netLabel || "Disconnected"
                     root.btState = s.bt || "off"
                     root.btCount = s.btCount || 0
+                    root.mediaStatus = s.mediaStatus || ""
+                    let mt = s.mediaText || ""
+                    root.mediaText = mt.length > 30 ? (mt.substring(0, 29) + "…") : mt
+                    root.mediaPlayer = s.mediaPlayer || ""
                 } catch (e) {}
             }
             execSource.disconnectSource(source)
@@ -159,6 +179,11 @@ PlasmoidItem {
         runCmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && bash \"" + statusScript + "\"")
     }
 
+    function mediaAction(method) {
+        if (!mediaPlayer) return
+        runCmd("(qdbus-qt6 " + mediaPlayer + " /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player." + method + " 2>/dev/null || qdbus6 " + mediaPlayer + " /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player." + method + ") && sleep 0.2 && bash \"" + statusScript + "\"")
+    }
+
     Timer {
         interval: 2500
         running: true
@@ -173,62 +198,97 @@ PlasmoidItem {
         refreshStatus()
     }
 
-    // --- Visual Bar (transparent so Panel Colorizer renders edge-to-edge blur + hairline) ---
+    // --- Visual Bar (fills full panel width; Panel Colorizer renders outer rounded glass bar) ---
     fullRepresentation: Item {
         id: bar
-        anchors.fill: parent
+        Layout.fillWidth: true
+        Layout.fillHeight: true
+        Layout.minimumWidth: 600
+        Layout.preferredWidth: 10000
+        Layout.minimumHeight: 32
+        Layout.preferredHeight: 32
 
-        // === LEFT: Workspaces + Active Window Title ===
+        // === LEFT CLUSTER: Launcher + Workspaces + Active Window ===
         Row {
             id: leftCluster
             anchors.left: parent.left
-            anchors.leftMargin: 10
+            anchors.leftMargin: 14
             anchors.verticalCenter: parent.verticalCenter
-            height: parent.height
-            spacing: 2
+            anchors.verticalCenterOffset: 3
+            spacing: 6
 
-            // Wheel anywhere over workspaces to cycle
-            Repeater {
-                model: root.desktopCount
-                delegate: Item {
-                    id: wsItem
-                    width: 24
-                    height: bar.height
-                    readonly property bool isActive: index === root.currentDesktopIndex
+            // Far-left launcher chip (opens KRunner)
+            Rectangle {
+                width: 28
+                height: root.chipHeight
+                radius: root.chipRadius
+                color: launchArea.containsMouse ? root.chipHoverBg : root.chipBg
+                border.width: 1
+                border.color: launchArea.containsMouse ? root.accentBlue : root.chipBorder
 
-                    Rectangle {
-                        anchors.fill: parent
-                        color: wsArea.containsMouse && !wsItem.isActive ? root.hoverBg : "transparent"
-                    }
+                Text {
+                    anchors.centerIn: parent
+                    text: ""
+                    font.family: root.barFont
+                    font.pixelSize: root.iconSize + 1
+                    color: root.accentBlue
+                }
 
-                    Text {
-                        anchors.centerIn: parent
-                        text: (index + 1).toString()
-                        font.family: root.barFont
-                        font.pixelSize: root.barFontSize
-                        font.weight: wsItem.isActive ? Font.Bold : Font.Medium
-                        color: wsItem.isActive ? root.accent : (wsArea.containsMouse ? root.fgPrimary : root.fgMuted)
-                    }
+                MouseArea {
+                    id: launchArea
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: root.runCmd("qdbus-qt6 org.kde.krunner /App display 2>/dev/null || qdbus6 org.kde.krunner /App display")
+                }
+            }
 
-                    Rectangle {
-                        anchors.left: parent.left
-                        anchors.right: parent.right
-                        anchors.bottom: parent.bottom
-                        height: 2
-                        color: wsItem.isActive ? root.accent : "transparent"
-                    }
+            // Workspaces pill chip
+            Rectangle {
+                height: root.chipHeight
+                width: wsRow.implicitWidth + 8
+                radius: root.chipRadius
+                color: root.chipBg
+                border.width: 1
+                border.color: root.chipBorder
 
-                    MouseArea {
-                        id: wsArea
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: root.switchDesktop(index)
-                        onWheel: function(wheel) {
-                            let next = wheel.angleDelta.y > 0
-                                ? (root.currentDesktopIndex - 1 + root.desktopCount) % root.desktopCount
-                                : (root.currentDesktopIndex + 1) % root.desktopCount
-                            root.switchDesktop(next)
+                Row {
+                    id: wsRow
+                    anchors.centerIn: parent
+                    spacing: 2
+
+                    Repeater {
+                        model: root.desktopCount
+                        delegate: Rectangle {
+                            id: wsPill
+                            width: 22
+                            height: root.chipHeight - 4
+                            radius: 4
+                            readonly property bool isActive: index === root.currentDesktopIndex
+                            color: isActive ? root.wsActiveBg : (wsArea.containsMouse ? "#18ffffff" : "transparent")
+
+                            Text {
+                                anchors.centerIn: parent
+                                text: (index + 1).toString()
+                                font.family: root.barFont
+                                font.pixelSize: root.fontSize
+                                font.weight: wsPill.isActive ? Font.Bold : Font.Medium
+                                color: wsPill.isActive ? root.accentBlue : (wsArea.containsMouse ? root.fgPrimary : root.fgMuted)
+                            }
+
+                            MouseArea {
+                                id: wsArea
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: root.switchDesktop(index)
+                                onWheel: function(wheel) {
+                                    let next = wheel.angleDelta.y > 0
+                                        ? (root.currentDesktopIndex - 1 + root.desktopCount) % root.desktopCount
+                                        : (root.currentDesktopIndex + 1) % root.desktopCount
+                                    root.switchDesktop(next)
+                                }
+                            }
                         }
                     }
                 }
@@ -236,106 +296,196 @@ PlasmoidItem {
 
             // Subtle active window title
             Item {
-                width: titleText.implicitWidth > 0 ? titleText.implicitWidth + 16 : 0
-                height: bar.height
+                width: titleText.implicitWidth > 0 ? titleText.implicitWidth + 8 : 0
+                height: root.chipHeight
                 visible: root.activeWindowTitle.length > 0
 
                 Text {
                     id: titleText
                     anchors.left: parent.left
-                    anchors.leftMargin: 12
+                    anchors.leftMargin: 4
                     anchors.verticalCenter: parent.verticalCenter
                     text: root.activeWindowTitle
                     font.family: root.barFont
-                    font.pixelSize: root.barFontSize
+                    font.pixelSize: root.fontSize
                     font.weight: Font.Normal
                     color: root.fgMuted
                 }
             }
         }
 
-        // === CENTER: True Geographically Centered Two-Tone Clock ===
-        Item {
+        // === CENTER CLUSTER: True Screen-Centered Clock + Auto-Hiding MPRIS Media ===
+        Row {
             id: centerCluster
-            anchors.centerIn: parent
-            width: clockRow.implicitWidth + 20
-            height: bar.height
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.verticalCenter: parent.verticalCenter
+            anchors.verticalCenterOffset: 3
+            spacing: 6
 
+            // Clock chip
             Rectangle {
-                anchors.fill: parent
-                color: clockArea.containsMouse ? root.hoverBg : "transparent"
+                height: root.chipHeight
+                width: clockRow.implicitWidth + 18
+                radius: root.chipRadius
+                color: clockArea.containsMouse ? root.chipHoverBg : root.chipBg
+                border.width: 1
+                border.color: clockArea.containsMouse ? root.accentBlue : root.chipBorder
+
+                Row {
+                    id: clockRow
+                    anchors.centerIn: parent
+                    spacing: 7
+
+                    Text {
+                        text: "󰥔"
+                        font.family: root.barFont
+                        font.pixelSize: root.iconSize
+                        color: root.accentBlue
+                    }
+                    Text {
+                        text: root.dateStr
+                        font.family: root.barFont
+                        font.pixelSize: root.fontSize
+                        font.weight: Font.Medium
+                        color: root.fgSecondary
+                    }
+                    Text {
+                        text: "·"
+                        font.family: root.barFont
+                        font.pixelSize: root.fontSize
+                        color: root.fgDivider
+                    }
+                    Text {
+                        text: root.timeStr
+                        font.family: root.barFont
+                        font.pixelSize: root.fontSize
+                        font.weight: Font.DemiBold
+                        color: root.fgPrimary
+                    }
+                }
+
+                MouseArea {
+                    id: clockArea
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        root.showIsoClock = !root.showIsoClock
+                        root.updateClock()
+                    }
+                }
             }
 
-            Row {
-                id: clockRow
-                anchors.centerIn: parent
-                spacing: 8
+            // Live MPRIS Now Playing chip (auto-hides when nothing playing)
+            Rectangle {
+                visible: root.mediaText.length > 0
+                height: root.chipHeight
+                width: visible ? (mediaRow.implicitWidth + 16) : 0
+                radius: root.chipRadius
+                color: mediaArea.containsMouse ? root.chipHoverBg : root.chipBg
+                border.width: 1
+                border.color: root.chipBorder
 
-                Text {
-                    text: root.dateStr
-                    font.family: root.barFont
-                    font.pixelSize: root.barFontSize
-                    font.weight: Font.Medium
-                    color: root.fgDate
-                }
-                Text {
-                    text: "·"
-                    font.family: root.barFont
-                    font.pixelSize: root.barFontSize
-                    color: root.fgDivider
-                }
-                Text {
-                    text: root.timeStr
-                    font.family: root.barFont
-                    font.pixelSize: root.barFontSize
-                    font.weight: Font.DemiBold
-                    color: clockArea.containsMouse ? root.accent : root.fgPrimary
-                }
-            }
+                Row {
+                    id: mediaRow
+                    anchors.centerIn: parent
+                    spacing: 7
 
-            MouseArea {
-                id: clockArea
-                anchors.fill: parent
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                onClicked: {
-                    root.showIsoClock = !root.showIsoClock
-                    root.updateClock()
+                    Text {
+                        text: root.mediaStatus === "Playing" ? "󰎈" : "󰏤"
+                        font.family: root.barFont
+                        font.pixelSize: root.iconSize
+                        color: root.mediaStatus === "Playing" ? root.accentGreen : root.accentAmber
+                    }
+                    Text {
+                        text: root.mediaText
+                        font.family: root.barFont
+                        font.pixelSize: root.fontSize
+                        font.weight: Font.Medium
+                        color: root.fgSecondary
+                    }
+                }
+
+                MouseArea {
+                    id: mediaArea
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    acceptedButtons: Qt.LeftButton | Qt.RightButton
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: function(mouse) {
+                        root.mediaAction(mouse.button === Qt.RightButton ? "Next" : "PlayPause")
+                    }
                 }
             }
         }
 
-        // === RIGHT: Uniform Monochrome Nerd Font Status Glyphs ===
+        // === RIGHT CLUSTER: Tonal Status Chips with Tokyo Night Semantic Accents ===
         Row {
             id: rightCluster
             anchors.right: parent.right
-            anchors.rightMargin: 10
+            anchors.rightMargin: 14
             anchors.verticalCenter: parent.verticalCenter
-            height: bar.height
-            spacing: 2
+            anchors.verticalCenterOffset: 3
+            spacing: 6
 
-            // CPU
-            Item {
-                width: cpuText.implicitWidth + 16
-                height: bar.height
+            // CPU + RAM chip
+            Rectangle {
+                height: root.chipHeight
+                width: statsRow.implicitWidth + 16
+                radius: root.chipRadius
+                color: statsArea.containsMouse ? root.chipHoverBg : root.chipBg
+                border.width: 1
+                border.color: root.chipBorder
 
-                Rectangle {
-                    anchors.fill: parent
-                    color: cpuArea.containsMouse ? root.hoverBg : "transparent"
-                }
-
-                Text {
-                    id: cpuText
+                Row {
+                    id: statsRow
                     anchors.centerIn: parent
-                    text: " " + root.cpuUsage + "%"
-                    font.family: root.barFont
-                    font.pixelSize: root.barFontSize
-                    font.weight: Font.Medium
-                    color: cpuArea.containsMouse ? root.fgPrimary : root.fgSecondary
+                    spacing: 8
+
+                    Row {
+                        spacing: 5
+                        Text {
+                            text: ""
+                            font.family: root.barFont
+                            font.pixelSize: root.iconSize
+                            color: root.accentCyan
+                        }
+                        Text {
+                            text: root.cpuUsage + "%"
+                            font.family: root.barFont
+                            font.pixelSize: root.fontSize
+                            font.weight: Font.Medium
+                            color: root.fgPrimary
+                        }
+                    }
+
+                    Text {
+                        text: "│"
+                        font.family: root.barFont
+                        font.pixelSize: root.fontSize - 1
+                        color: root.fgDivider
+                    }
+
+                    Row {
+                        spacing: 5
+                        Text {
+                            text: ""
+                            font.family: root.barFont
+                            font.pixelSize: root.iconSize
+                            color: root.accentAmber
+                        }
+                        Text {
+                            text: root.ramUsage + "%"
+                            font.family: root.barFont
+                            font.pixelSize: root.fontSize
+                            font.weight: Font.Medium
+                            color: root.fgPrimary
+                        }
+                    }
                 }
 
                 MouseArea {
-                    id: cpuArea
+                    id: statsArea
                     anchors.fill: parent
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
@@ -343,28 +493,33 @@ PlasmoidItem {
                 }
             }
 
-            // Volume
-            Item {
-                width: volText.implicitWidth + 16
-                height: bar.height
+            // Volume chip
+            Rectangle {
+                height: root.chipHeight
+                width: volRow.implicitWidth + 16
+                radius: root.chipRadius
+                color: volArea.containsMouse ? root.chipHoverBg : root.chipBg
+                border.width: 1
+                border.color: root.chipBorder
 
-                Rectangle {
-                    anchors.fill: parent
-                    color: volArea.containsMouse ? root.hoverBg : "transparent"
-                }
-
-                Text {
-                    id: volText
+                Row {
+                    id: volRow
                     anchors.centerIn: parent
-                    text: {
-                        if (root.volumeMuted) return "󰖁 muted"
-                        let icon = root.volumeLevel < 30 ? "󰕿" : (root.volumeLevel < 70 ? "󰖀" : "󰕾")
-                        return icon + " " + root.volumeLevel + "%"
+                    spacing: 6
+
+                    Text {
+                        text: root.volumeMuted ? "󰖁" : (root.volumeLevel < 30 ? "󰕿" : (root.volumeLevel < 70 ? "󰖀" : "󰕾"))
+                        font.family: root.barFont
+                        font.pixelSize: root.iconSize
+                        color: root.volumeMuted ? root.accentRed : root.accentPurple
                     }
-                    font.family: root.barFont
-                    font.pixelSize: root.barFontSize
-                    font.weight: Font.Medium
-                    color: root.volumeMuted ? root.fgMuted : (volArea.containsMouse ? root.fgPrimary : root.fgSecondary)
+                    Text {
+                        text: root.volumeMuted ? "muted" : (root.volumeLevel + "%")
+                        font.family: root.barFont
+                        font.pixelSize: root.fontSize
+                        font.weight: Font.Medium
+                        color: root.volumeMuted ? root.fgMuted : root.fgPrimary
+                    }
                 }
 
                 MouseArea {
@@ -386,82 +541,99 @@ PlasmoidItem {
                 }
             }
 
-            // Network
-            Item {
-                width: netText.implicitWidth + 16
-                height: bar.height
+            // Network + Bluetooth chip
+            Rectangle {
+                height: root.chipHeight
+                width: connRow.implicitWidth + 14
+                radius: root.chipRadius
+                color: root.chipBg
+                border.width: 1
+                border.color: root.chipBorder
 
-                Rectangle {
-                    anchors.fill: parent
-                    color: netArea.containsMouse ? root.hoverBg : "transparent"
-                }
-
-                Text {
-                    id: netText
+                Row {
+                    id: connRow
                     anchors.centerIn: parent
-                    text: root.netState === "wifi" ? "󰤨" : (root.netState === "eth" ? "󰈀" : "󰤭")
-                    font.family: root.barFont
-                    font.pixelSize: root.barFontSize + 1
-                    color: root.netState === "off" ? root.fgMuted : (netArea.containsMouse ? root.fgPrimary : root.fgSecondary)
-                }
+                    spacing: 4
 
-                QQC2.ToolTip.visible: netArea.containsMouse
-                QQC2.ToolTip.text: root.netLabel
+                    Item {
+                        width: 24
+                        height: root.chipHeight - 4
+                        Rectangle {
+                            anchors.fill: parent
+                            radius: 4
+                            color: netArea.containsMouse ? "#18ffffff" : "transparent"
+                        }
+                        Text {
+                            anchors.centerIn: parent
+                            text: root.netState === "wifi" ? "󰤨" : (root.netState === "eth" ? "󰈀" : "󰤭")
+                            font.family: root.barFont
+                            font.pixelSize: root.iconSize + 1
+                            color: root.netState === "off" ? root.fgDim : root.accentGreen
+                        }
+                        QQC2.ToolTip.visible: netArea.containsMouse
+                        QQC2.ToolTip.text: root.netLabel
+                        MouseArea {
+                            id: netArea
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: root.runCmd("systemsettings kcm_networkmanagement &")
+                        }
+                    }
 
-                MouseArea {
-                    id: netArea
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: root.runCmd("systemsettings kcm_networkmanagement &")
+                    Item {
+                        width: btRow.implicitWidth + 8
+                        height: root.chipHeight - 4
+                        Rectangle {
+                            anchors.fill: parent
+                            radius: 4
+                            color: btArea.containsMouse ? "#18ffffff" : "transparent"
+                        }
+                        Row {
+                            id: btRow
+                            anchors.centerIn: parent
+                            spacing: 4
+                            Text {
+                                text: root.btState === "off" ? "󰂲" : (root.btCount > 0 ? "󰂱" : "󰂯")
+                                font.family: root.barFont
+                                font.pixelSize: root.iconSize + 1
+                                color: root.btState === "off" ? root.fgDim : root.accentBlue
+                            }
+                            Text {
+                                visible: root.btCount > 0
+                                text: root.btCount.toString()
+                                font.family: root.barFont
+                                font.pixelSize: root.fontSize
+                                font.weight: Font.Medium
+                                color: root.fgPrimary
+                            }
+                        }
+                        MouseArea {
+                            id: btArea
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: root.runCmd("systemsettings kcm_bluetooth &")
+                        }
+                    }
                 }
             }
 
-            // Bluetooth
-            Item {
-                width: btText.implicitWidth + 16
-                height: bar.height
-
-                Rectangle {
-                    anchors.fill: parent
-                    color: btArea.containsMouse ? root.hoverBg : "transparent"
-                }
-
-                Text {
-                    id: btText
-                    anchors.centerIn: parent
-                    text: root.btState === "off" ? "󰂲" : (root.btCount > 0 ? ("󰂱 " + root.btCount) : "󰂯")
-                    font.family: root.barFont
-                    font.pixelSize: root.barFontSize + 1
-                    color: root.btState === "off" ? root.fgMuted : (root.btCount > 0 ? root.accent : (btArea.containsMouse ? root.fgPrimary : root.fgSecondary))
-                }
-
-                MouseArea {
-                    id: btArea
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: root.runCmd("systemsettings kcm_bluetooth &")
-                }
-            }
-
-            // Power / Session menu
-            Item {
-                width: pwrText.implicitWidth + 14
-                height: bar.height
-
-                Rectangle {
-                    anchors.fill: parent
-                    color: pwrArea.containsMouse ? "#20f7768e" : "transparent"
-                }
+            // Power / Session chip
+            Rectangle {
+                width: 26
+                height: root.chipHeight
+                radius: root.chipRadius
+                color: pwrArea.containsMouse ? "#28f7768e" : root.chipBg
+                border.width: 1
+                border.color: pwrArea.containsMouse ? root.accentRed : root.chipBorder
 
                 Text {
-                    id: pwrText
                     anchors.centerIn: parent
                     text: "󰐥"
                     font.family: root.barFont
-                    font.pixelSize: root.barFontSize + 1
-                    color: pwrArea.containsMouse ? root.urgent : root.fgMuted
+                    font.pixelSize: root.iconSize
+                    color: pwrArea.containsMouse ? root.accentRed : root.fgMuted
                 }
 
                 MouseArea {

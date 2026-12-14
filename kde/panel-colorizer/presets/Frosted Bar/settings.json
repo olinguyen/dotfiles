@@ -8,7 +8,7 @@
           "enabled": true,
           "lightnessValue": 0.5,
           "saturationValue": 0.5,
-          "alpha": 0.94,
+          "alpha": 0.88,
           "systemColor": "backgroundColor",
           "systemColorSet": "View",
           "custom": "#1a1b26",
@@ -90,19 +90,19 @@
         "radius": {
           "enabled": true,
           "corner": {
-            "topLeft": 0,
-            "topRight": 0,
-            "bottomRight": 0,
-            "bottomLeft": 0
+            "topLeft": 10,
+            "topRight": 10,
+            "bottomRight": 10,
+            "bottomLeft": 10
           }
         },
         "margin": {
-          "enabled": false,
+          "enabled": true,
           "side": {
-            "right": 0,
-            "left": 0,
-            "top": 0,
-            "bottom": 0
+            "top": 6,
+            "bottom": 0,
+            "left": 8,
+            "right": 8
           }
         },
         "padding": {
@@ -116,7 +116,7 @@
         },
         "border": {
           "enabled": true,
-          "customSides": true,
+          "customSides": false,
           "custom": {
             "widths": {
               "left": 0,
@@ -147,7 +147,7 @@
           "color": {
             "lightnessValue": 0.5,
             "saturationValue": 0.5,
-            "alpha": 0.16,
+            "alpha": 0.24,
             "systemColor": "highlightColor",
             "systemColorSet": "View",
             "custom": "#7aa2f7",
@@ -174,11 +174,11 @@
         },
         "shadow": {
           "background": {
-            "enabled": false,
+            "enabled": true,
             "color": {
               "lightnessValue": 0.5,
               "saturationValue": 0.5,
-              "alpha": 0.35,
+              "alpha": 0.4,
               "systemColor": "backgroundColor",
               "systemColorSet": "View",
               "custom": "#000000",
