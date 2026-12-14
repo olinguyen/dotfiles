@@ -6,17 +6,57 @@ config-version = 2
 start-at-login = false
 auto-reload-config = false
 
+# Focus border via JankyBorders (brew install FelixKratz/formulae/borders).
+# Tokyo Night blue on the focused window, nothing on the rest.
+after-startup-command = [
+  'exec-and-forget /opt/homebrew/bin/borders active_color=0xff7aa2f7 inactive_color=0x00000000 width=5.0',
+]
+
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
 default-root-container-layout = 'tiles'
 default-root-container-orientation = 'auto'
 
-# Keep normal macOS mouse and Hide behavior.
+# Keep normal macOS mouse behavior; don't auto-unhide apps (Ghostty's `
+# toggle relies on macOS hide/unhide).
 on-focused-monitor-changed = []
 automatically-unhide-macos-hidden-apps = false
 focus-follows-mouse.enabled = false
 
-persistent-workspaces = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
+# For the (disabled) Ghostty scratchpad: if something focuses a hidden
+# scratchpad window, pull it onto the current workspace instead of jumping.
+# exec-on-workspace-change = ['/bin/bash', '-c',
+#   '/opt/homebrew/bin/aerospace-scratchpad hook pull-window $AEROSPACE_PREV_WORKSPACE $AEROSPACE_FOCUSED_WORKSPACE',
+# ]
+
+persistent-workspaces = ['1', '2', '3', '4', '5', '6', '7', '8']
+
+# Ghostty always lives on workspace 2, so Ghostty's own ` show/hide toggle
+# (ghostty/config) always jumps to the same place. Hide = back where you were.
+# Floating, so hiding/showing it never re-tiles the other windows on 2.
+[[on-window-detected]]
+if.app-id = 'com.mitchellh.ghostty'
+run = ['layout floating', 'move-node-to-workspace 2']
+
+# Pin workspaces to screens by name, so they land in the same place whether
+# the laptop lid is open or closed. First matching pattern wins; 'main' is the
+# screen with the menu bar (set in System Settings > Displays).
+#   1-3: main work on the U2717D
+#   4-6: second screen (U2719D)
+#   7-8: side stuff (Slack, music) on the laptop when open, else the U2719D
+[workspace-to-monitor-force-assignment]
+1 = ['U2717D', 'main']
+2 = ['U2717D', 'main']
+3 = ['U2717D', 'main']
+4 = ['U2719D', 'secondary', 'main']
+5 = ['U2719D', 'secondary', 'main']
+6 = ['U2719D', 'secondary', 'main']
+7 = ['built-in', 'U2719D', 'main']
+8 = ['built-in', 'U2719D', 'main']
+# For the (disabled) Ghostty scratchpad below, also pin its workspaces:
+# '.scratchpad.1' = 1
+# '.scratchpad.2' = [2, 1]
+# '.scratchpad.3' = [3, 1]
 
 [gaps]
 inner.horizontal = 8
@@ -27,49 +67,70 @@ outer.top = 8
 outer.bottom = 8
 
 [mode.main.binding]
-# Command substitutes for Super for navigation and moving windows.
-# Leave Cmd+F, Cmd+W, Cmd+Space and Cmd+Tab native; use Option for layout controls.
-# Rectangle's usual Ctrl+Option shortcuts are not bound here.
+# Everything lives on Option, so Command shortcuts (screenshots, text
+# navigation/selection, tabs, Find) stay native. Option+Arrow word navigation
+# is untouched. Cost: Option+1-8 / Option+Shift+1-8 no longer type special
+# characters (e.g. Option+Shift+2 = €).
 
-# Focus and move windows
-cmd-left = 'focus left'
-cmd-down = 'focus down'
-cmd-up = 'focus up'
-cmd-right = 'focus right'
-cmd-shift-left = 'move left'
-cmd-shift-down = 'move down'
-cmd-shift-up = 'move up'
-cmd-shift-right = 'move right'
+# Focus and move windows (vim keys). Crossing a screen edge continues onto the
+# next screen, like Omarchy.
+alt-h = 'focus --boundaries all-monitors-outer-frame left'
+alt-j = 'focus --boundaries all-monitors-outer-frame down'
+alt-k = 'focus --boundaries all-monitors-outer-frame up'
+alt-l = 'focus --boundaries all-monitors-outer-frame right'
+alt-shift-h = 'move --boundaries all-monitors-outer-frame left'
+alt-shift-j = 'move --boundaries all-monitors-outer-frame down'
+alt-shift-k = 'move --boundaries all-monitors-outer-frame up'
+alt-shift-l = 'move --boundaries all-monitors-outer-frame right'
 
-# Workspaces (0 selects workspace 10)
-cmd-1 = 'workspace 1'
-cmd-2 = 'workspace 2'
-cmd-3 = 'workspace 3'
-cmd-4 = 'workspace 4'
-cmd-5 = 'workspace 5'
-cmd-6 = 'workspace 6'
-cmd-7 = 'workspace 7'
-cmd-8 = 'workspace 8'
-cmd-9 = 'workspace 9'
-cmd-0 = 'workspace 10'
+# Workspaces 1-8 (pinned to screens above)
+alt-1 = 'workspace 1'
+alt-2 = 'workspace 2'
+alt-3 = 'workspace 3'
+alt-4 = 'workspace 4'
+alt-5 = 'workspace 5'
+alt-6 = 'workspace 6'
+alt-7 = 'workspace 7'
+alt-8 = 'workspace 8'
 
-cmd-shift-1 = 'move-node-to-workspace 1'
-cmd-shift-2 = 'move-node-to-workspace 2'
-cmd-shift-3 = 'move-node-to-workspace 3'
-cmd-shift-4 = 'move-node-to-workspace 4'
-cmd-shift-5 = 'move-node-to-workspace 5'
-cmd-shift-6 = 'move-node-to-workspace 6'
-cmd-shift-7 = 'move-node-to-workspace 7'
-cmd-shift-8 = 'move-node-to-workspace 8'
-cmd-shift-9 = 'move-node-to-workspace 9'
-cmd-shift-0 = 'move-node-to-workspace 10'
+alt-shift-1 = 'move-node-to-workspace 1'
+alt-shift-2 = 'move-node-to-workspace 2'
+alt-shift-3 = 'move-node-to-workspace 3'
+alt-shift-4 = 'move-node-to-workspace 4'
+alt-shift-5 = 'move-node-to-workspace 5'
+alt-shift-6 = 'move-node-to-workspace 6'
+alt-shift-7 = 'move-node-to-workspace 7'
+alt-shift-8 = 'move-node-to-workspace 8'
+
+alt-tab = 'workspace-back-and-forth'
+# Send the window to the other screen (and follow it)
+alt-shift-tab = 'move-node-to-monitor --wrap-around --focus-follows-window next'
 
 # Layouts and sizing
-alt-f = 'fullscreen'
-alt-shift-space = 'layout floating tiling'
-alt-slash = 'layout tiles horizontal vertical'
+# Option+/ cycles the whole workspace: columns -> rows -> grid ->
+# accordion (side by side) -> accordion (stacked). See cycle-layout.sh.
+alt-slash = 'exec-and-forget ~/.config/aerospace/cycle-layout.sh'
+# Option+G arranges the workspace into a two-row grid (4 windows = quarters);
+# Option+Shift+G flattens back to plain columns. See grid.sh.
+alt-g = 'exec-and-forget ~/.config/aerospace/grid.sh'
+alt-shift-g = 'flatten-workspace-tree'
+alt-t = 'layout floating tiling'                # Omarchy: Super+T
+alt-f = 'fullscreen'                           # Omarchy: Super+F
 alt-minus = 'resize smart -50'
 alt-equal = 'resize smart +50'
+
+# Ghostty scratchpad (disabled: felt slower than Ghostty's own ` toggle;
+# re-enable this binding and the exec-on-workspace-change hook to use it).
+# ` (backtick, no modifier, like Ghostty's old global
+# toggle) shows a dedicated Ghostty window titled "scratchpad" floating on the
+# current workspace, or hides it, launching it if needed. Other Ghostty
+# windows are unaffected. Cost: the key is taken system-wide, so a plain
+# backtick can't be typed while AeroSpace runs (Shift+` for ~ still works).
+# backtick = '''exec-and-forget /opt/homebrew/bin/aerospace-scratchpad show Ghostty -F window-title=scratchpad || open -na Ghostty.app --args --title=scratchpad'''
+
+# Disable Cmd+H app hiding: hidden apps make workspaces look empty
+cmd-h = []
+cmd-alt-h = []
 
 # Reload after editing
 alt-shift-r = 'reload-config'

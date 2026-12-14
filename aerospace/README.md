@@ -1,8 +1,9 @@
 # AeroSpace (macOS)
 
 An opt-in, Omarchy-inspired tiling setup. Keep the native menu bar, Dock,
-Spotlight/Raycast and Rectangle; no additional desktop utilities are required.
-AeroSpace uses an i3-style layout, not Hyprland's dwindle algorithm.
+Spotlight/Raycast and Rectangle; JankyBorders (focus border) is the only
+optional extra. AeroSpace uses an i3-style layout, not Hyprland's dwindle
+algorithm; `Option + /` cycles whole-workspace layouts including a grid.
 
 ## Try it
 
@@ -23,8 +24,23 @@ if [ -e "$HOME/.aerospace.toml" ] || [ -L "$HOME/.aerospace.toml" ] ||
   echo "Existing AeroSpace config found; inspect and back it up first."
 else
   mkdir -p "$cfg_dir" &&
-    ln -s "$(pwd)/aerospace/aerospace.toml" "$cfg_dir/aerospace.toml"
+    ln -s "$(pwd)/aerospace/aerospace.toml" "$cfg_dir/aerospace.toml" &&
+    ln -s "$(pwd)/aerospace/grid.sh" "$cfg_dir/grid.sh" &&
+    ln -s "$(pwd)/aerospace/cycle-layout.sh" "$cfg_dir/cycle-layout.sh"
 fi
+```
+
+For a focus border, also install JankyBorders (AeroSpace starts it via
+`after-startup-command`):
+
+```sh
+brew install FelixKratz/formulae/borders
+```
+
+Optional: a Ghostty scratchpad (disabled in aerospace.toml) needs aerospace-scratchpad:
+
+```sh
+brew install cristianoliveira/tap/aerospace-scratchpad
 ```
 
 Launch AeroSpace manually and grant Accessibility permission in System Settings
@@ -42,26 +58,34 @@ configuration. Login startup and automatic reload are off while testing.
 
 | Action | macOS |
 | --- | --- |
-| Focus a window | Command + Arrow |
-| Move a window | Command + Shift + Arrow |
-| Switch workspace | Command + 1–9 / 0 (10) |
-| Move window to workspace (without following) | Command + Shift + 1–9 / 0 |
+| Focus a window (crosses screens at the edge) | Option + H / J / K / L |
+| Move a window (crosses screens at the edge) | Option + Shift + H / J / K / L |
+| Switch workspace | Option + 1–8 |
+| Move window to workspace (without following) | Option + Shift + 1–8 |
+| Previous workspace | Option + Tab |
+| Send window to the other screen | Option + Shift + Tab |
+| Cycle workspace layout: columns → rows → grid → accordion (side by side, stacked) | Option + / |
+| Grid: two rows (4 windows = quarters) / flatten back to columns | Option + G / Option + Shift + G |
+| Toggle floating / tiling | Option + T |
 | Fullscreen within the workspace | Option + F |
-| Toggle floating / tiling | Option + Shift + Space |
-| Change split orientation | Option + / |
 | Resize focused tile | Option + - / = |
+| Ghostty show / hide (jumps to workspace 2, where Ghostty lives) | ` (set in ghostty/config) |
 | Reload config | Option + Shift + R |
 | Close window | Command + W (native, app-dependent) |
+| Hide app | Command + H is disabled (hidden apps make workspaces look empty) |
 | Open launcher | Command + Space (native / existing launcher) |
 | Switch apps | Command + Tab (native) |
 
-Command substitutes for Omarchy's Super key for navigation and moving windows.
-This intentionally takes over Command+Arrow (line/document navigation),
-Command+Shift+Arrow (text selection), Command+number (browser tab switching),
-and Command+Shift+number (some app shortcuts). Option+Arrow word navigation
-and selection remain native. Layout controls use Option to preserve common
-Command shortcuts such as Command+F (find). Some Option layout bindings may
-still intercept special-character input. Ghostty's Command+S leader is unchanged.
+Workspaces are pinned to screens by name, so the number also picks the
+screen: 1–3 on the main monitor, 4–6 on the second monitor, 7–8 on the laptop
+screen when it is open (else the second monitor). Missing screens fall back to
+the main one. Edit `workspace-to-monitor-force-assignment` for your monitors.
+
+All bindings use Option, so Command shortcuts stay native: screenshots
+(Command+Shift+3/4/5), line/document navigation and selection, tab switching,
+Find, and Ghostty's Command+S leader. Option+Arrow word navigation is
+unaffected. The cost is that Option+1–8, Option+Shift+1–8 and the other bound
+Option keys no longer type special characters (e.g. Option+Shift+2 = €).
 Review any custom Rectangle or application bindings during the trial.
 
 ## Rectangle
@@ -72,7 +96,7 @@ here, but your actual Rectangle shortcuts may differ.
 - For automatic tiling, use AeroSpace and avoid snapping tiled windows with
   Rectangle.
 - For manual snapping, focus a window, toggle it to floating with
-  Option+Shift+Space, then use Rectangle. Toggle again to rejoin the tiling layout.
+  Option+T, then use Rectangle. Toggle again to rejoin the tiling layout.
 - If Rectangle's drag-to-snap fights with tiling, turn off its snapping setting
   and retain its keyboard shortcuts for floating windows.
 - If needed, disable AeroSpace from its menu bar icon (or quit it) to return to
