@@ -17,9 +17,10 @@ enable-normalization-opposite-orientation-for-nested-containers = true
 default-root-container-layout = 'tiles'
 default-root-container-orientation = 'auto'
 
-# Keep normal macOS mouse behavior; don't auto-unhide apps (Ghostty's `
-# toggle relies on macOS hide/unhide).
-on-focused-monitor-changed = []
+# When focus moves to another screen (e.g. Option+H/L across the edge), move
+# the mouse there too -- only if it isn't already on that screen.
+# Don't auto-unhide apps (Ghostty's ` toggle relies on macOS hide/unhide).
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 automatically-unhide-macos-hidden-apps = false
 focus-follows-mouse.enabled = false
 
@@ -134,3 +135,19 @@ cmd-alt-h = []
 
 # Reload after editing
 alt-shift-r = 'reload-config'
+
+# Service mode: Option+Shift+; then a plain key, for rare actions. The menu bar
+# shows [S] and the focus border turns orange while it's active.
+alt-shift-semicolon = ['mode service', 'exec-and-forget /opt/homebrew/bin/borders active_color=0xffff9e64']
+
+[mode.service.binding]
+esc = ['reload-config', 'mode main', 'exec-and-forget /opt/homebrew/bin/borders active_color=0xff7aa2f7']
+r = ['flatten-workspace-tree', 'mode main', 'exec-and-forget /opt/homebrew/bin/borders active_color=0xff7aa2f7']          # reset layout
+f = ['layout floating tiling', 'mode main', 'exec-and-forget /opt/homebrew/bin/borders active_color=0xff7aa2f7']          # toggle floating
+backspace = ['close-all-windows-but-current', 'mode main', 'exec-and-forget /opt/homebrew/bin/borders active_color=0xff7aa2f7']
+# Join the focused window with its neighbor into a group, to build custom
+# layouts (e.g. one big window left, three stacked right).
+alt-shift-h = ['join-with left', 'mode main', 'exec-and-forget /opt/homebrew/bin/borders active_color=0xff7aa2f7']
+alt-shift-j = ['join-with down', 'mode main', 'exec-and-forget /opt/homebrew/bin/borders active_color=0xff7aa2f7']
+alt-shift-k = ['join-with up', 'mode main', 'exec-and-forget /opt/homebrew/bin/borders active_color=0xff7aa2f7']
+alt-shift-l = ['join-with right', 'mode main', 'exec-and-forget /opt/homebrew/bin/borders active_color=0xff7aa2f7']

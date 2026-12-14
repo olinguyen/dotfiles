@@ -71,6 +71,7 @@ configuration. Login startup and automatic reload are off while testing.
 | Resize focused tile | Option + - / = |
 | Ghostty show / hide (jumps to workspace 2, where Ghostty lives) | ` (set in ghostty/config) |
 | Reload config | Option + Shift + R |
+| Service mode (rare actions, see below) | Option + Shift + ; |
 | Close window | Command + W (native, app-dependent) |
 | Hide app | Command + H is disabled (hidden apps make workspaces look empty) |
 | Open launcher | Command + Space (native / existing launcher) |
@@ -87,6 +88,19 @@ Find, and Ghostty's Command+S leader. Option+Arrow word navigation is
 unaffected. The cost is that Option+1–8, Option+Shift+1–8 and the other bound
 Option keys no longer type special characters (e.g. Option+Shift+2 = €).
 Review any custom Rectangle or application bindings during the trial.
+
+### Service mode
+
+Press Option + Shift + ; then a plain key. The menu bar shows `[S]` and the
+focus border turns orange until you leave; most actions leave automatically.
+
+| Key | Action |
+| --- | --- |
+| R | Reset the workspace to plain columns |
+| F | Toggle floating / tiling |
+| Backspace | Close all other windows on the workspace |
+| Option + Shift + H / J / K / L | Join the focused window with its neighbor (custom layouts) |
+| Esc | Leave (and reload the config) |
 
 ## Rectangle
 
