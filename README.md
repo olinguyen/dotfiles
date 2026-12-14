@@ -16,6 +16,18 @@ Personal configuration files for a modern terminal development environment.
 
 ## Quick Start
 
+### Bazzite DX (KDE Plasma 6)
+
+```bash
+git clone https://github.com/olinguyen/dotfiles.git
+cd dotfiles
+
+# Installs CLI tools via Homebrew, JetBrainsMono Nerd Font,
+# KDE widgets (Panel Colorizer, Kspatium, Dockyard + Tela icons),
+# and symlinks all dotfiles + the "Frosted Bar" Panel Colorizer preset.
+./install-bazzite.sh
+```
+
 ### Amazon Linux 2023
 
 ```bash

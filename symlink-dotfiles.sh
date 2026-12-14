@@ -41,6 +41,15 @@ fi
 mkdir -p "$(dirname "$GLOW_CFG")"
 link glow/glow.yml "$GLOW_CFG"
 
+# KDE Plasma Panel Colorizer presets (Linux only).
+# Keep the preset folder a real directory and symlink settings.json inside it,
+# because Panel Colorizer discovers user presets with `find ... -type d` (no -L).
+if [ "$(uname)" = "Linux" ]; then
+  mkdir -p "$HOME/.config/panel-colorizer/presets/Frosted Bar"
+  link "kde/panel-colorizer/presets/Frosted Bar/settings.json" \
+    "$HOME/.config/panel-colorizer/presets/Frosted Bar/settings.json"
+fi
+
 # NOTE: .gitconfig is intentionally NOT symlinked. Git identity is machine-specific
 # (work vs personal). Set up ~/.gitconfig per machine and pull shared settings with:
 #   [include]
