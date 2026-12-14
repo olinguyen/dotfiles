@@ -11,7 +11,11 @@ function dotfile --description 'Edit common dotfiles'
         case claude c
             $EDITOR ~/.claude/CLAUDE.md
         case ghostty gh
-            $EDITOR "$HOME/Library/Application Support/com.mitchellh.ghostty/config"
+            if test (uname) = Darwin
+                $EDITOR "$HOME/Library/Application Support/com.mitchellh.ghostty/config"
+            else
+                $EDITOR ~/.config/ghostty/config
+            end
         case atuin at
             $EDITOR ~/.config/atuin/config.toml
         case starship s
