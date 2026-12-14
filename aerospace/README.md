@@ -42,10 +42,10 @@ configuration. Login startup and automatic reload are off while testing.
 
 | Action | macOS |
 | --- | --- |
-| Focus a window | Option + Arrow |
-| Move a window | Option + Shift + Arrow |
-| Switch workspace | Option + 1–9 / 0 (10) |
-| Move window to workspace (without following) | Option + Shift + 1–9 / 0 |
+| Focus a window | Command + Arrow |
+| Move a window | Command + Shift + Arrow |
+| Switch workspace | Command + 1–9 / 0 (10) |
+| Move window to workspace (without following) | Command + Shift + 1–9 / 0 |
 | Fullscreen within the workspace | Option + F |
 | Toggle floating / tiling | Option + Shift + Space |
 | Change split orientation | Option + / |
@@ -55,11 +55,14 @@ configuration. Login startup and automatic reload are off while testing.
 | Open launcher | Command + Space (native / existing launcher) |
 | Switch apps | Command + Tab (native) |
 
-Option substitutes for Omarchy's Super key. Global Option+Arrow and
-Option+Shift+Arrow will replace macOS word navigation/selection; other Option
-bindings can intercept special-character input. If that is disruptive, consider
-using a different modifier combination after checking Rectangle and app shortcuts.
-Ghostty's Command+S leader is left unchanged.
+Command substitutes for Omarchy's Super key for navigation and moving windows.
+This intentionally takes over Command+Arrow (line/document navigation),
+Command+Shift+Arrow (text selection), Command+number (browser tab switching),
+and Command+Shift+number (some app shortcuts). Option+Arrow word navigation
+and selection remain native. Layout controls use Option to preserve common
+Command shortcuts such as Command+F (find). Some Option layout bindings may
+still intercept special-character input. Ghostty's Command+S leader is unchanged.
+Review any custom Rectangle or application bindings during the trial.
 
 ## Rectangle
 
@@ -80,7 +83,7 @@ here, but your actual Rectangle shortcuts may differ.
 - Open two normal windows and confirm tiling, focus, move and fullscreen.
 - Move a window to another workspace and switch back and forth.
 - Float a window, snap it with Rectangle, then re-tile it.
-- Check native text editing, Ghostty shortcuts, Cmd+Tab and Cmd+Space.
+- Check Option+Arrow text navigation, Ghostty shortcuts, Cmd+F, Cmd+Tab and Cmd+Space.
 - Test with an external display if applicable.
 - Quit AeroSpace and confirm Rectangle still works.
 
