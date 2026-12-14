@@ -13,6 +13,7 @@ Personal configuration files for a modern terminal development environment.
 | [git](.gitconfig) | Git config with delta for diffs |
 | [ghostty](ghostty/) | Ghostty terminal config |
 | [atuin](atuin/) | Shell history sync |
+| [aerospace](aerospace/) | Optional macOS tiling window manager |
 
 ## Quick Start
 
@@ -54,6 +55,8 @@ brew install fish neovim tmux starship zoxide fzf eza bat ripgrep fd sd mise git
 # Copy configs (same as above)
 # ...
 ```
+
+For optional Omarchy-inspired macOS window tiling, see [AeroSpace setup](aerospace/README.md).
 
 ## Tools
 
@@ -119,6 +122,7 @@ dotfiles/
 │   └── lua/
 ├── ghostty/            # Ghostty terminal
 ├── atuin/              # Shell history
+├── aerospace/          # Optional macOS tiling
 ├── .tmux.conf          # Tmux config
 ├── .gitconfig          # Git config
 ├── .bash_aliases       # Bash aliases (fallback)
