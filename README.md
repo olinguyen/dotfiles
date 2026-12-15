@@ -13,6 +13,7 @@ Personal configuration files for a modern terminal development environment.
 | [git](.gitconfig) | Git config with delta for diffs |
 | [ghostty](ghostty/) | Ghostty terminal config |
 | [atuin](atuin/) | Shell history sync |
+| [dinky](dinky/) | Optional macOS tiling and native Spaces |
 
 ## Quick Start
 
