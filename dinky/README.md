@@ -6,7 +6,7 @@ An alternative to AeroSpace, inspired by [Mikkel Malmberg's demo](https://www.yo
 
 | Space | Intended use | Layout | Display |
 | --- | --- | --- | --- |
-| 1 | Ghostty, coding agents, editors, project terminals | Dwindle at desk; accordion on laptop | Primary |
+| 1 | Coding agents, editors, project terminals | Dwindle at desk; accordion on laptop | Primary |
 | 2 | Browser, research, PR reviews | Accordion | Primary |
 | 3 | Slack, Discord, Messages, Telegram | Accordion | Primary |
 | 4 | Miscellaneous or parallel agent experiments | Two fixed columns; overflow accordion in last cell; accordion on laptop | Primary |
@@ -14,7 +14,11 @@ An alternative to AeroSpace, inspired by [Mikkel Malmberg's demo](https://www.yo
 
 Spaces 1–4 prefer U2717D; 5 prefers U2719D (then secondary/main). On a laptop alone all five live on the main display. On a three-display desk the extra display has no numbered Dinky workspace; use it as an ordinary macOS desktop, or customize the mapping. Check actual names with `dinky list-displays`. If the preferred primary is missing, spaces 1–4 use the macOS main display. The fixed grid reserves both cells even with one window; use space 1 for normal work. Space 5 is deliberately manual so a browser or notes window can be moved there when needed.
 
-New normal Ghostty/browser/chat windows are routed to 1/2/3 respectively unless that app already has a visible window on the focused workspace. Existing windows are not migrated by the rules. Editors, Codex and other agent apps can be moved to 1 or 4 manually, avoiding guesses about their bundle IDs and allowing project-specific windows. Use `dinky list-windows --all --format '%{app-name} | %{app-bundle-id}'` to discover additional rules. On macOS 27.3+ upstream documents restrictions on moving windows across Spaces, including rules; check the installed version before relying on routing.
+New normal browser/chat windows are routed to 2/3; a new browser window opened elsewhere still moves to 2. Existing windows are not migrated by the rules. Editors, Codex and other agent apps can be moved to 1 or 4 manually, avoiding guesses about their bundle IDs and allowing project-specific windows. Use `dinky list-windows --all --format '%{app-name} | %{app-bundle-id}'` to discover additional rules. On macOS 27.3+ upstream documents restrictions on moving windows across Spaces, including rules; check the installed version before relying on routing.
+
+### Ghostty on every workspace
+
+Ghostty floats and is never routed. Right-click Ghostty in the Dock > Options > Assign To: **All Desktops**. The existing backtick toggle in `ghostty/config` (`toggle_visibility`) then hides/shows it over whichever workspace is current, with no Space switch. AeroSpace cannot do this (no sticky windows); native Spaces can. Upstream does not document how Dinky treats all-desktops windows, so verify this first.
 
 ## Install / try
 
@@ -46,21 +50,25 @@ On macOS 26, create enough desktops in Mission Control: four on the primary and 
 | Option 1–5 / Option Shift 1–5 | Switch / send window without following |
 | Option Tab | Previous workspace |
 | Option N | Focus next display |
-| Option Shift Tab or N | Send to next display and follow (no workspace number to memorize) |
+| Option Shift Tab | Send to next display and follow (no workspace number to memorize) |
 | Option / | Toggle tiles/accordion in focused container |
+| Option Shift / | Cycle workspace layout: dwindle → master → scrolling |
 | Option T / F | Float or tile / fill workspace |
 | Option - / = | Resize |
 | Option Shift G / R | Reset workspace tree / reload |
 | Option Shift ; | Service mode: R reset, F float, B balance, S resize mode, Option Shift H/J/K/L join, Esc exit |
 | Resize mode | - / = shrink/grow, 0 balance, Enter/Esc exit |
 
-Drag tiled windows to swap them, drag edges to resize, or use Mission Control to navigate. For Rectangle, first float the window with Option T. The configuration does not intercept Command shortcuts or change Ghostty's global backtick visibility toggle; verify the latter with native Spaces and adjust if needed. Unlike the AeroSpace draft, Ghostty is tiled in space 1, not floated in space 2.
+To swap two windows, drag one onto the other; Dinky has no `swap` command, but Option Shift H/J/K/L swaps neighbours in the fixed, master and scrolling layouts. Drag edges to resize, or use Mission Control to navigate. For Rectangle, first float the window with Option T. The configuration does not intercept Command shortcuts or change Ghostty's backtick toggle.
+
+Option chords take over the characters they type (e.g. Option N types ˜). To keep right Option for typing, add `[modifiers]` with `alt = 'left'`.
 
 ## Verify before making it a daily driver
 
 - [ ] `dinky doctor --config ~/.config/dinky/dinky.toml` reports no config errors.
 - [ ] Create required Spaces; verify 1–5, native Mission Control and Ctrl arrows.
-- [ ] Open new Ghostty, browser and chat windows; check placement and move a window to the reference display.
+- [ ] With Ghostty assigned to All Desktops, press backtick on workspaces 1, 3 and 5: it appears over each without a Space switch, floats, and Dinky does not move it.
+- [ ] Open new browser and chat windows; check placement and move a window to the reference display.
 - [ ] Try 3+ windows on space 4 to see overflow; test laptop accordion and desktop dwindle.
 - [ ] Check focus borders, drag/resize, Rectangle floating and Ghostty backtick / Cmd-S.
 - [ ] Dock, undock, sleep and wake; confirm workspace mappings and app focus recover.
