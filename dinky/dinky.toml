@@ -9,26 +9,28 @@ default-tiling = true
 # Keep native Cmd-Tab/Dock behaviour and don't require changing macOS preferences.
 follow-app-activation = false
 
-# 1: coding / agents. Dynamic tiling at the desk, accordion on the laptop.
+# Left = doing, right = glancing, laptop = ambient.
+# 1: code. Dynamic tiling at the desk, accordion on the laptop.
 [workspace.1]
 layout = 'dwindle'
 
 [workspace.1.display.built-in]
 layout = 'accordion'
 
-# 2: browser/research. 3: communication. Both inherit accordion.
-# 4: spare / parallel agents (right display). Two columns, overflow stacks in the last cell.
-[workspace.4]
+# 2: browser/research; inherits accordion.
+# 3: agents (Kiro Crew, extra editor windows). Two columns, overflow stacks in the last cell.
+[workspace.3]
 layout = 'fixed'
 columns = 2
 rows = 1
 expand = 'accordion'
 
-[workspace.4.display.built-in]
+[workspace.3.display.built-in]
 layout = 'accordion'
 
-# 5-6: reference on the right display (notes, docs, media); inherit accordion.
-# Layout mirrors AeroSpace (#3): 1-3 left, 4-6 right.
+# 4: comms, 5: notes/reference (right display); 6: personal/media, on the
+# laptop screen when it is open. All inherit accordion.
+# A workspace lives on the first connected display in its list.
 # Monitor names come from the existing AeroSpace draft; check dinky list-displays.
 [workspace-to-display]
 1 = ['U2717D', 'main']
@@ -36,7 +38,7 @@ layout = 'accordion'
 3 = ['U2717D', 'main']
 4 = ['U2719D', 'secondary', 'main']
 5 = ['U2719D', 'secondary', 'main']
-6 = ['U2719D', 'secondary', 'main']
+6 = ['built-in', 'U2719D', 'secondary', 'main']
 
 [accordion]
 padding = 30
@@ -80,7 +82,7 @@ run = 'move-window-to-workspace 2'
 [[rules]]
 app-id-regex = '^(com\.tinyspeck\.slackmacgap|com\.hnc\.Discord|com\.apple\.MobileSMS|ru\.keepcoder\.Telegram|org\.telegram\.desktop)$'
 kind = 'normal'
-run = 'move-window-to-workspace 3'
+run = 'move-window-to-workspace 4'
 
 [[rules]]
 app-id = 'com.apple.systempreferences'

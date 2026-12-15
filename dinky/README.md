@@ -6,16 +6,25 @@ An alternative to AeroSpace, inspired by [Mikkel Malmberg's demo](https://www.yo
 
 | Space | Intended use | Layout | Display |
 | --- | --- | --- | --- |
-| 1 | Coding agents, editors, project terminals | Dwindle at desk; accordion on laptop | Primary |
-| 2 | Browser, research, PR reviews | Accordion | Primary |
-| 3 | Slack, Discord, Messages, Telegram | Accordion | Primary |
-| 4 | Miscellaneous or parallel agent experiments | Two fixed columns; overflow accordion in last cell; accordion on laptop | Secondary |
-| 5 | Notes, reference docs | Accordion | Secondary |
-| 6 | Music/YouTube, overflow | Accordion | Secondary |
+| 1 | Code: editors, T3 Code, project windows | Dwindle at desk; accordion on laptop | Left (U2717D) |
+| 2 | Browser, research, PR reviews | Accordion | Left |
+| 3 | Agents: Kiro Crew, parallel editor windows | Two fixed columns; overflow accordion in last cell; accordion on laptop | Left |
+| 4 | Comms: Slack, Discord, Messages, Telegram | Accordion | Right (U2719D) |
+| 5 | Notes, reference docs (Obsidian) | Accordion | Right |
+| 6 | Personal/media: Spotify, YouTube, personal browser | Accordion | Laptop when open, else right |
+| backtick | Ghostty | Floating overlay | Every workspace |
 
-Same split as the AeroSpace draft: 1–3 prefer U2717D, 4–6 prefer U2719D (then secondary/main). Each display shows one of its own workspaces; Option N jumps between displays and Ctrl Left/Right steps within one. On a laptop alone all six live on the main display. On a three-display desk the extra display has no numbered Dinky workspace; use it as an ordinary macOS desktop, or customize the mapping. Check actual names with `dinky list-displays`. If the preferred primary is missing, spaces 1–3 use the macOS main display. The fixed grid reserves both cells even with one window; use space 1 for normal work. Spaces 5–6 are deliberately manual so a browser or notes window can be moved there when needed.
+Left is for what you are doing, right for what you glance at (Slack stays visible while coding), the laptop for ambient things.
 
-New normal browser/chat windows are routed to 2/3; a new browser window opened elsewhere still moves to 2. Existing windows are not migrated by the rules. Editors, Codex and other agent apps can be moved to 1 or 4 manually, avoiding guesses about their bundle IDs and allowing project-specific windows. Use `dinky list-windows --all --format '%{app-name} | %{app-bundle-id}'` to discover additional rules. On macOS 27.3+ upstream documents restrictions on moving windows across Spaces, including rules; check the installed version before relying on routing.
+| Setup | Left | Right | Laptop |
+| --- | --- | --- | --- |
+| Desk, lid closed | 1–3 | 4–6 | — |
+| Desk + laptop open | 1–3 | 4–5 | 6 |
+| Laptop only | — | — | 1–6 |
+
+Each workspace lives on the first connected display in its list, keeping its number and windows when it moves; it returns when the display does. Each display shows one of its own workspaces; Option N jumps between displays and Ctrl Left/Right steps within one. On a laptop alone all six live on the main display. Check actual names with `dinky list-displays`. If the preferred primary is missing, spaces 1–3 use the macOS main display. The fixed grid on 3 reserves both cells even with one window; use space 1 for normal work. Spaces 1, 3, 5 and 6 are deliberately manual so a browser or notes window can be moved there when needed.
+
+New normal browser/chat windows are routed to 2/4; a new browser window opened elsewhere still moves to 2. Existing windows are not migrated by the rules. Editors, agents, Obsidian and Spotify are moved once with Option Shift + number, avoiding guesses about their bundle IDs and allowing project-specific windows. Use `dinky list-windows --all --format '%{app-name} | %{app-bundle-id}'` to discover additional rules. On macOS 27.3+ upstream documents restrictions on moving windows across Spaces, including rules; check the installed version before relying on routing.
 
 ### Ghostty on every workspace
 
@@ -39,7 +48,7 @@ dinky doctor --config "$cfg"
 
 Quit AeroSpace and any other tiler first (also stop JankyBorders if running). Open Dinky with `open -a dinky` and grant Accessibility. Keep login startup off until the trial is successful. In Desktop & Dock > Mission Control, use Displays have separate Spaces, turn off automatic rearrangement based on most recent use, and leave the native application Space switching preference on (decline Dinky's offer to turn it off). The config disables Dinky's optional accelerated app activation, but its own workspace shortcuts remain available. Keep the native menu bar visible.
 
-On macOS 26, create enough desktops in Mission Control: three on each display, or six on a single display. They persist across restarts; you only add more when a new display or a laptop-only session is short (`dinky doctor` says how many). Earlier macOS versions also require manual setup according to upstream's desktop-management limits; macOS 27+ can manage them automatically. Run `dinky doctor` for missing desktops and settings. Avoid changing Space order while testing.
+On macOS 26, create enough desktops in Mission Control: three on each Dell with the lid closed; three left, two right and one on the laptop with it open; six on the laptop alone. They persist across restarts; you only add more when a new display or a laptop-only session is short (`dinky doctor` says how many). Earlier macOS versions also require manual setup according to upstream's desktop-management limits; macOS 27+ can manage them automatically. Run `dinky doctor` for missing desktops and settings. Avoid changing Space order while testing.
 
 ## Shortcuts
 
@@ -70,7 +79,7 @@ Option chords take over the characters they type (e.g. Option N types ˜). To ke
 - [ ] Create required Spaces; verify 1–6, native Mission Control and Ctrl arrows.
 - [ ] With Ghostty assigned to All Desktops, press backtick on workspaces 1, 3 and 5: it appears over each without a Space switch, floats, and Dinky does not move it.
 - [ ] Open new browser and chat windows; check placement and move a window to the reference display.
-- [ ] Try 3+ windows on space 4 to see overflow; test laptop accordion and desktop dwindle.
+- [ ] Try 3+ windows on space 3 to see overflow; open the laptop lid and confirm 6 moves to it; test laptop accordion and desktop dwindle.
 - [ ] Check focus borders, drag/resize, Rectangle floating and Ghostty backtick / Cmd-S.
 - [ ] Dock, undock, sleep and wake; confirm workspace mappings and app focus recover.
 - [ ] Disable and quit Dinky; verify windows restore and native app switching still works.
