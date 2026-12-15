@@ -2,7 +2,7 @@
 # Optional macOS tiler; see README.md for installation and rollback.
 # Inspired by Mikkel Malmberg's Dinky demo and the AeroSpace draft (#3).
 start-at-login = false
-workspaces = 5
+workspaces = 6
 follow-space-order = false
 default-layout = 'accordion'
 default-tiling = true
@@ -17,7 +17,7 @@ layout = 'dwindle'
 layout = 'accordion'
 
 # 2: browser/research. 3: communication. Both inherit accordion.
-# 4: spare / parallel agents. Two columns, overflow stacks in the last cell.
+# 4: spare / parallel agents (right display). Two columns, overflow stacks in the last cell.
 [workspace.4]
 layout = 'fixed'
 columns = 2
@@ -27,14 +27,16 @@ expand = 'accordion'
 [workspace.4.display.built-in]
 layout = 'accordion'
 
-# 5: reference monitor (notes, docs, media); inherits accordion.
+# 5-6: reference on the right display (notes, docs, media); inherit accordion.
+# Layout mirrors AeroSpace (#3): 1-3 left, 4-6 right.
 # Monitor names come from the existing AeroSpace draft; check dinky list-displays.
 [workspace-to-display]
 1 = ['U2717D', 'main']
 2 = ['U2717D', 'main']
 3 = ['U2717D', 'main']
-4 = ['U2717D', 'main']
+4 = ['U2719D', 'secondary', 'main']
 5 = ['U2719D', 'secondary', 'main']
+6 = ['U2719D', 'secondary', 'main']
 
 [accordion]
 padding = 30
@@ -103,11 +105,13 @@ alt-2 = 'workspace 2'
 alt-3 = 'workspace 3'
 alt-4 = 'workspace 4'
 alt-5 = 'workspace 5'
+alt-6 = 'workspace 6'
 alt-shift-1 = 'move-window-to-workspace 1'
 alt-shift-2 = 'move-window-to-workspace 2'
 alt-shift-3 = 'move-window-to-workspace 3'
 alt-shift-4 = 'move-window-to-workspace 4'
 alt-shift-5 = 'move-window-to-workspace 5'
+alt-shift-6 = 'move-window-to-workspace 6'
 alt-tab = 'workspace-back-and-forth'
 alt-shift-tab = 'move-window-to-display next --follow'
 alt-n = 'focus-monitor next'
