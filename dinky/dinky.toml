@@ -1,0 +1,147 @@
+#:schema https://dinky.rodeo/schemas/dinky.json
+# Optional macOS tiler; see README.md for installation and rollback.
+# Inspired by Mikkel Malmberg's Dinky demo and the AeroSpace draft (#3).
+start-at-login = false
+workspaces = 6
+follow-space-order = false
+default-layout = 'accordion'
+default-tiling = true
+# Keep native Cmd-Tab/Dock behaviour and don't require changing macOS preferences.
+follow-app-activation = false
+
+# Left = doing, right = glancing, laptop = ambient.
+# 1: code. Dynamic tiling at the desk, accordion on the laptop.
+[workspace.1]
+layout = 'dwindle'
+
+[workspace.1.display.built-in]
+layout = 'accordion'
+
+# 2: browser/research; inherits accordion.
+# 3: agents (Kiro Crew, extra editor windows). Two columns, overflow stacks in the last cell.
+[workspace.3]
+layout = 'fixed'
+columns = 2
+rows = 1
+expand = 'accordion'
+
+[workspace.3.display.built-in]
+layout = 'accordion'
+
+# 4: comms, 5: notes/reference (right display); 6: personal/media, on the
+# laptop screen when it is open. All inherit accordion.
+# A workspace lives on the first connected display in its list.
+# Monitor names come from the existing AeroSpace draft; check dinky list-displays.
+[workspace-to-display]
+1 = ['U2717D', 'main']
+2 = ['U2717D', 'main']
+3 = ['U2717D', 'main']
+4 = ['U2719D', 'secondary', 'main']
+5 = ['U2719D', 'secondary', 'main']
+6 = ['built-in', 'U2719D', 'secondary', 'main']
+
+[accordion]
+padding = 30
+orientation = 'auto'
+
+[gaps]
+inner = 8
+outer = 8
+
+[animations]
+enabled = true
+duration-ms = 150
+
+[borders]
+enabled = true
+width = 1
+active-width = 4
+active-color = '#7aa2f7'
+inactive-color = '#494d6480'
+
+[focus-follows-mouse]
+enabled = false
+
+[drag]
+placeholders = true
+
+# Ghostty: float, never route to a workspace. Pair with macOS Dock > Ghostty >
+# Options > Assign To: All Desktops so the backtick toggle (ghostty/config)
+# shows it over whichever workspace is current, without a Space switch.
+[[rules]]
+app-id = 'com.mitchellh.ghostty'
+run = 'layout floating'
+
+# Route newly opened normal browser and chat windows. Existing windows are left
+# where they are; move exceptions manually.
+[[rules]]
+app-id-regex = '^(com\.apple\.Safari|com\.google\.Chrome|org\.mozilla\.firefox|company\.thebrowser\.Browser|com\.brave\.Browser|com\.microsoft\.edgemac)$'
+kind = 'normal'
+run = 'move-window-to-workspace 2'
+
+[[rules]]
+app-id-regex = '^(com\.tinyspeck\.slackmacgap|com\.hnc\.Discord|com\.apple\.MobileSMS|ru\.keepcoder\.Telegram|org\.telegram\.desktop)$'
+kind = 'normal'
+run = 'move-window-to-workspace 4'
+
+[[rules]]
+app-id = 'com.apple.systempreferences'
+run = 'layout floating'
+
+# Keep Command shortcuts, Ghostty's Cmd-S leader, and its global grave-accent
+# visibility toggle untouched. Option bindings take over their typed characters.
+[mode.main]
+alt-h = 'focus left --boundaries all-monitors-outer-frame'
+alt-j = 'focus down --boundaries-action wrap-around-the-workspace'
+alt-k = 'focus up --boundaries-action wrap-around-the-workspace'
+alt-l = 'focus right --boundaries all-monitors-outer-frame'
+alt-shift-h = 'move left'
+alt-shift-j = 'move down'
+alt-shift-k = 'move up'
+alt-shift-l = 'move right'
+
+ctrl-left = 'workspace prev'
+ctrl-right = 'workspace next'
+alt-1 = 'workspace 1'
+alt-2 = 'workspace 2'
+alt-3 = 'workspace 3'
+alt-4 = 'workspace 4'
+alt-5 = 'workspace 5'
+alt-6 = 'workspace 6'
+alt-shift-1 = 'move-window-to-workspace 1'
+alt-shift-2 = 'move-window-to-workspace 2'
+alt-shift-3 = 'move-window-to-workspace 3'
+alt-shift-4 = 'move-window-to-workspace 4'
+alt-shift-5 = 'move-window-to-workspace 5'
+alt-shift-6 = 'move-window-to-workspace 6'
+alt-tab = 'workspace-back-and-forth'
+alt-shift-tab = 'move-window-to-display next --follow'
+alt-n = 'focus-monitor next'
+
+alt-slash = 'layout tiles accordion'
+alt-shift-slash = 'workspace-layout dwindle master scrolling'
+alt-t = 'layout floating tiling'
+alt-f = 'fullscreen'
+alt-minus = 'resize smart -50'
+alt-equal = 'resize smart +50'
+alt-shift-g = 'flatten-workspace-tree'
+alt-shift-r = 'reload-config'
+alt-shift-semicolon = 'mode service'
+
+[mode.service]
+esc = 'mode main'
+r = ['flatten-workspace-tree', 'mode main']
+f = ['layout floating tiling', 'mode main']
+b = ['balance-sizes', 'mode main']
+s = 'mode resize'
+alt-shift-h = ['join-with left', 'mode main']
+alt-shift-j = ['join-with down', 'mode main']
+alt-shift-k = ['join-with up', 'mode main']
+alt-shift-l = ['join-with right', 'mode main']
+
+[mode.resize]
+minus = 'resize smart -50'
+equal = 'resize smart +50'
+0 = 'balance-sizes'
+esc = 'mode main'
+enter = 'mode main'
