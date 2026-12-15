@@ -61,24 +61,23 @@ enabled = false
 [drag]
 placeholders = true
 
-# Only route newly opened normal windows. Existing windows are left where they
-# are; manually move exceptions. Do not force Ghostty to float.
+# Ghostty: float, never route to a workspace. Pair with macOS Dock > Ghostty >
+# Options > Assign To: All Desktops so the backtick toggle (ghostty/config)
+# shows it over whichever workspace is current, without a Space switch.
 [[rules]]
 app-id = 'com.mitchellh.ghostty'
-kind = 'normal'
-unless-on-focused-workspace = true
-run = 'move-window-to-workspace 1'
+run = 'layout floating'
 
+# Route newly opened normal browser and chat windows. Existing windows are left
+# where they are; move exceptions manually.
 [[rules]]
 app-id-regex = '^(com\.apple\.Safari|com\.google\.Chrome|org\.mozilla\.firefox|company\.thebrowser\.Browser|com\.brave\.Browser|com\.microsoft\.edgemac)$'
 kind = 'normal'
-unless-on-focused-workspace = true
 run = 'move-window-to-workspace 2'
 
 [[rules]]
 app-id-regex = '^(com\.tinyspeck\.slackmacgap|com\.hnc\.Discord|com\.apple\.MobileSMS|ru\.keepcoder\.Telegram|org\.telegram\.desktop)$'
 kind = 'normal'
-unless-on-focused-workspace = true
 run = 'move-window-to-workspace 3'
 
 [[rules]]
@@ -111,10 +110,10 @@ alt-shift-4 = 'move-window-to-workspace 4'
 alt-shift-5 = 'move-window-to-workspace 5'
 alt-tab = 'workspace-back-and-forth'
 alt-shift-tab = 'move-window-to-display next --follow'
-alt-shift-n = 'move-window-to-display next --follow'
 alt-n = 'focus-monitor next'
 
 alt-slash = 'layout tiles accordion'
+alt-shift-slash = 'workspace-layout dwindle master scrolling'
 alt-t = 'layout floating tiling'
 alt-f = 'fullscreen'
 alt-minus = 'resize smart -50'
