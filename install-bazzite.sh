@@ -181,13 +181,13 @@ if has kpackagetool6; then
     kpackagetool6 -t Plasma/Applet --install "$DOTFILES_DIR/kde/plasmoids/dev.olinguyen.omarchybar"
   fi
 
-  # Krohnkite KWin tiling script (pure user-space, 8px gaps + borderless tiled windows).
-  KROHNKITE_URL="$(curl -fsSL "https://api.github.com/repos/anametologin/krohnkite/releases/latest" \
-    | jq -r '.assets[] | select(.name == "krohnkite.kwinscript" or (.name | endswith(".kwinscript"))) | .browser_download_url' \
+  # Krohnkite KWin tiling script from Codeberg (pure user-space, 8px gaps + borderless tiled windows).
+  KROHNKITE_URL="$(curl -fsSL "https://codeberg.org/api/v1/repos/anametologin/Krohnkite/releases?limit=1" \
+    | jq -r '.[0].assets[] | select(.name == "krohnkite.kwinscript" or (.name | endswith(".kwinscript"))) | .browser_download_url' \
     | head -n 1)"
   if [[ -n "$KROHNKITE_URL" && "$KROHNKITE_URL" != "null" ]]; then
     KROHNKITE_FILE="$TMP_DIR/krohnkite.kwinscript"
-    echo "Downloading $(basename "$KROHNKITE_URL") from anametologin/krohnkite..."
+    echo "Downloading $(basename "$KROHNKITE_URL") from codeberg.org/anametologin/Krohnkite..."
     curl -fsSL "$KROHNKITE_URL" -o "$KROHNKITE_FILE"
     if kpackagetool6 -t KWin/Script --show "krohnkite" &>/dev/null; then
       kpackagetool6 -t KWin/Script --upgrade "$KROHNKITE_FILE" || true
@@ -232,6 +232,13 @@ if has kpackagetool6; then
     kwriteconfig6 --file kdeglobals --group General --key XftSubPixel rgb
     kwriteconfig6 --file kwinrc --group Plugins --key blurEnabled true
     kwriteconfig6 --file kwinrc --group Plugins --key krohnkiteEnabled true
+    # Default to Binary Tree layout (closest match to Hyprland's dwindle layout)
+    kwriteconfig6 --file kwinrc --group Script-krohnkite --key binaryTreeLayoutEnabled true
+    kwriteconfig6 --file kwinrc --group Script-krohnkite --key binaryTreeLayoutOrder 1
+    kwriteconfig6 --file kwinrc --group Script-krohnkite --key tileLayoutOrder 2
+    kwriteconfig6 --file kwinrc --group Script-krohnkite --key monocleLayoutOrder 3
+    kwriteconfig6 --file kwinrc --group Script-krohnkite --key threeColumnLayoutOrder 4
+    kwriteconfig6 --file kwinrc --group Script-krohnkite --key spiralLayoutOrder 5
     kwriteconfig6 --file kwinrc --group Script-krohnkite --key noTileBorder true
     kwriteconfig6 --file kwinrc --group Script-krohnkite --key soleWindowNoBorders true
     kwriteconfig6 --file kwinrc --group Script-krohnkite --key soleWindowNoGaps false
@@ -248,6 +255,85 @@ if has kpackagetool6; then
     kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSize None
     kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSizeAuto false
     kwriteconfig6 --file breezerc --group Common --key OutlineIntensity OutlineLow
+
+    # Omarchy-matching global shortcuts (stop kglobalacceld briefly so it doesn't clobber edits)
+    echo "Configuring Omarchy-matching KDE & Krohnkite shortcuts..."
+    KGLOBALACCEL_WAS_ACTIVE=0
+    if has systemctl && systemctl --user is-active --quiet plasma-kglobalaccel.service 2>/dev/null; then
+      KGLOBALACCEL_WAS_ACTIVE=1
+      systemctl --user stop plasma-kglobalaccel.service || true
+    fi
+
+    set_shortcut() {
+      kwriteconfig6 --file kglobalshortcutsrc --group "$1" --key "$2" "$3"
+    }
+    set_service_shortcut() {
+      kwriteconfig6 --file kglobalshortcutsrc --group services --group "$1" --key "$2" "$3"
+    }
+
+    # Unbind conflicting Plasma/KWin/Krohnkite defaults
+    for i in 1 2 3 4 5 6 7 8 9 10; do
+      default_key="Meta+$(( i % 10 ))"
+      set_shortcut plasmashell "activate task manager entry $i" "none,${default_key},Activate Task Manager Entry $i"
+    done
+    set_shortcut plasmashell "next activity"     "none,Meta+A,Walk through activities"
+    set_shortcut plasmashell "previous activity" "none,Meta+Shift+A,Walk through activities (Reverse)"
+    set_shortcut kwin "Window Quick Tile Left"   "none,Meta+Left,Quick Tile Window to the Left"
+    set_shortcut kwin "Window Quick Tile Right"  "none,Meta+Right,Quick Tile Window to the Right"
+    set_shortcut kwin "Window Quick Tile Top"    "none,Meta+Up,Quick Tile Window to the Top"
+    set_shortcut kwin "Window Quick Tile Bottom" "none,Meta+Down,Quick Tile Window to the Bottom"
+    set_shortcut kwin "Overview"                 "none,Meta+W,Toggle Overview"
+    set_shortcut kwin "Edit Tiles"               "none,Meta+T,Toggle Tiles Editor"
+    set_shortcut kwin "KrohnkiteSetMaster"       "none,Meta+Return,Krohnkite: Set master"
+    set_shortcut kwin "KrohnkiteFloatAll"        "none,Meta+Shift+F,Krohnkite: Toggle Float All"
+    set_shortcut kwin "KrohnkiteTileLayout"      "none,Meta+T,Krohnkite: Select Layout - Tile"
+    set_shortcut kwin "KrohnkiteMonocleLayout"   "none,Meta+M,Krohnkite: Select Layout - Monocle"
+    set_shortcut kwin "KrohnkiteRotate"          "none,Meta+R,Krohnkite: Rotate"
+
+    # Launcher, apps & session (matching Omarchy)
+    set_service_shortcut "org.kde.krunner.desktop"      "_launch" $'Meta+Space\tAlt+F2,Alt+Space\tAlt+F2,KRunner'
+    set_service_shortcut "com.mitchellh.ghostty.desktop" "_launch" "Meta+Return,none,Ghostty"
+    set_service_shortcut "org.kde.dolphin.desktop"      "_launch" "Meta+Shift+F,Meta+E,Dolphin"
+    set_shortcut ksmserver "Lock Session" $'Meta+Ctrl+L\tScreensaver,Meta+L\tScreensaver,Lock Session'
+    set_shortcut ksmserver "Log Out"      "Meta+Escape,Ctrl+Alt+Del,Log Out"
+
+    # Window lifecycle & tiling (matching Omarchy)
+    set_shortcut kwin "Window Close"               $'Meta+W\tMeta+Q\tAlt+F4,Alt+F4,Close Window'
+    set_shortcut kwin "Window Fullscreen"          "Meta+F,none,Make Window Fullscreen"
+    set_shortcut kwin "Window Maximize"            "Meta+Alt+F,Meta+PgUp,Maximize Window"
+    set_shortcut kwin "KrohnkiteToggleFloat"       "Meta+T,Meta+F,Krohnkite: Toggle Float"
+    set_shortcut kwin "KrohnkiteRotatePart"        "Meta+J,Meta+Shift+R,Krohnkite: Rotate Part"
+    set_shortcut kwin "Window Above Other Windows" "Meta+O,none,Keep Window Above Others"
+
+    # Focus & swap windows with Meta(+Shift)+Arrows (matching Omarchy)
+    set_shortcut kwin "KrohnkiteFocusLeft"  "Meta+Left,Meta+H,Krohnkite: Focus Left"
+    set_shortcut kwin "KrohnkiteFocusRight" "Meta+Right,Meta+L,Krohnkite: Focus Right"
+    set_shortcut kwin "KrohnkiteFocusUp"    "Meta+Up,Meta+K,Krohnkite: Focus Up"
+    set_shortcut kwin "KrohnkiteFocusDown"  "Meta+Down,Meta+J,Krohnkite: Focus Down"
+    set_shortcut kwin "KrohnkiteShiftLeft"  "Meta+Shift+Left,Meta+Shift+H,Krohnkite: Move Left"
+    set_shortcut kwin "KrohnkiteShiftRight" "Meta+Shift+Right,Meta+Shift+L,Krohnkite: Move Right"
+    set_shortcut kwin "KrohnkiteShiftUp"    "Meta+Shift+Up,Meta+Shift+K,Krohnkite: Move Up/Prev"
+    set_shortcut kwin "KrohnkiteShiftDown"  "Meta+Shift+Down,Meta+Shift+J,Krohnkite: Move Down/Next"
+
+    # Resize windows with Meta+- / Meta+= (and Meta+Shift+- / Meta+Shift+=)
+    set_shortcut kwin "KrohnkiteShrinkWidth"  $'Meta+-\tMeta+Ctrl+Left,Meta+Ctrl+H,Krohnkite: Shrink Width'
+    set_shortcut kwin "KrohnkitegrowWidth"    $'Meta+=\tMeta+Ctrl+Right,Meta+Ctrl+L,Krohnkite: Grow Width'
+    set_shortcut kwin "KrohnkiteShrinkHeight" $'Meta+_\tMeta+Ctrl+Up,Meta+Ctrl+K,Krohnkite: Shrink Height'
+    set_shortcut kwin "KrohnkiteGrowHeight"   $'Meta++\tMeta+Ctrl+Down,Meta+Ctrl+J,Krohnkite: Grow Height'
+
+    # Workspaces: Meta+1..9 switch, Meta+Shift+1..9 move window, Meta(+Shift)+Tab cycle
+    SHIFTED_NUMS=("" "!" "@" "#" "$" "%" "^" "&" "*" "(")
+    for i in 1 2 3 4 5 6 7 8 9; do
+      set_shortcut kwin "Switch to Desktop $i" "Meta+${i},Ctrl+F${i},Switch to Desktop $i"
+      set_shortcut kwin "Window to Desktop $i" "Meta+${SHIFTED_NUMS[$i]}"$'\t'"Meta+Shift+${i},none,Window to Desktop $i"
+    done
+    set_shortcut kwin "Switch One Desktop to the Right" "Meta+Tab,Meta+Ctrl+Right,Switch One Desktop to the Right"
+    set_shortcut kwin "Switch One Desktop to the Left"  $'Meta+Shift+Backtab\tMeta+Shift+Tab,Meta+Ctrl+Left,Switch One Desktop to the Left'
+
+    if (( KGLOBALACCEL_WAS_ACTIVE )); then
+      systemctl --user start plasma-kglobalaccel.service || true
+    fi
+
     [[ -n "$QDBUS_BIN" ]] && "$QDBUS_BIN" org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
   fi
 else
@@ -262,8 +348,8 @@ echo ""
 echo "=== Bazzite DX setup complete! ==="
 echo ""
 echo "Next steps:"
-echo "1. Restart Plasma (or log out and back in) to pick up the new widgets and theme:"
-echo "   systemctl --user restart plasma-plasmashell"
+echo "1. Log out and back in (recommended) so KWin, Krohnkite, and all global shortcuts reload cleanly."
+echo "   (For widget-only updates: systemctl --user restart plasma-plasmashell)"
 echo ""
 echo "2. Configure the Omarchy-Style Top Bar (Right-click desktop -> Enter Edit Mode -> Add Panel -> Empty Panel at Top):"
 echo "   - Height: 30px, Floating: OFF (flush edge-to-edge)"
