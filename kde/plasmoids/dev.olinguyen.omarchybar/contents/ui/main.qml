@@ -160,6 +160,10 @@ PlasmoidItem {
         execSource.connectSource(cmd)
     }
 
+    function runDetached(cmd) {
+        runCmd("(" + cmd + ") </dev/null >/dev/null 2>&1 &")
+    }
+
     function refreshStatus() {
         runCmd("bash \"" + statusScript + "\"")
     }
@@ -178,8 +182,9 @@ PlasmoidItem {
     }
 
     function mediaAction(method) {
-        if (!mediaPlayer) return
-        runCmd("(qdbus-qt6 " + mediaPlayer + " /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player." + method + " 2>/dev/null || qdbus6 " + mediaPlayer + " /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player." + method + ") && sleep 0.2 && bash \"" + statusScript + "\"")
+        if (!mediaPlayer || !/^[A-Za-z0-9._:-]+$/.test(mediaPlayer)) return
+        let safePlayer = "'" + mediaPlayer + "'"
+        runCmd("(qdbus-qt6 " + safePlayer + " /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player." + method + " 2>/dev/null || qdbus6 " + safePlayer + " /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player." + method + ") && sleep 0.2 && bash \"" + statusScript + "\"")
     }
 
     Timer {
@@ -196,7 +201,7 @@ PlasmoidItem {
         refreshStatus()
     }
 
-    // --- Visual Bar (fills full panel width; Panel Colorizer renders outer rounded glass bar) ---
+    // --- Visual Bar (fills full panel width; Panel Colorizer renders outer flush matte bar) ---
     fullRepresentation: Item {
         id: bar
         Layout.fillWidth: true
@@ -468,7 +473,7 @@ PlasmoidItem {
                     anchors.fill: parent
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: root.runCmd("/home/olinguyen/.local/bin/ghostty -e btop &")
+                    onClicked: root.runDetached("PATH=\"$HOME/.local/bin:/home/linuxbrew/.linuxbrew/bin:$PATH\"; ghostty -e btop")
                 }
             }
 
@@ -514,7 +519,7 @@ PlasmoidItem {
                     cursorShape: Qt.PointingHandCursor
                     onClicked: function(mouse) {
                         if (mouse.button === Qt.RightButton) {
-                            root.runCmd("systemsettings kcm_pulseaudio &")
+                            root.runDetached("systemsettings kcm_pulseaudio")
                         } else {
                             root.toggleMute()
                         }
@@ -557,7 +562,7 @@ PlasmoidItem {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: root.runCmd("systemsettings kcm_networkmanagement &")
+                        onClicked: root.runDetached("systemsettings kcm_networkmanagement")
                     }
                 }
 
@@ -591,7 +596,7 @@ PlasmoidItem {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: root.runCmd("systemsettings kcm_bluetooth &")
+                        onClicked: root.runDetached("systemsettings kcm_bluetooth")
                     }
                 }
             }

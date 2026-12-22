@@ -42,6 +42,7 @@ BREW_PACKAGES=(
   jq
   lazygit
   sesh
+  btop
 )
 
 # Disable interactive confirmation prompts from Homebrew (e.g. HOMEBREW_ASK on Bazzite).
@@ -141,7 +142,7 @@ EOF
 fi
 
 echo ""
-echo "--- 4. Installing KDE Plasma 6 widgets & Dockyard (user-space, no sudo) ---"
+echo "--- 4. Installing KDE Plasma 6 widgets, Krohnkite & theme (user-space, no sudo) ---"
 
 install_plasmoid_from_github() {
   local repo="$1"
@@ -273,6 +274,7 @@ echo "   - Height: 48px, Floating: ON, Length: Fit content, Visibility: Dodge Wi
 echo "   - Add 'Icons-Only Task Manager' + 'Panel Colorizer' (hidden, preset: 'Tokyo Night Dock')"
 echo ""
 echo "4. Optional:"
-echo "   - Set fish as your shell: sudo usermod -s /usr/bin/fish \"\$USER\""
+echo "   - Set fish as your shell: ensure \$(command -v fish) is in /etc/shells, then run:"
+echo "     sudo usermod -s \"\$(command -v fish)\" \"\$USER\""
 echo "   - Start tmux and press 'Ctrl-f + I' to install tmux plugins."
 echo "   - Ghostty is installed at ~/.local/bin/ghostty and set as default KDE terminal."

@@ -9,11 +9,13 @@ idle=$((i + iw))
 total=$((u + n + s + i + iw + irq + sirq + st))
 cpu=0
 if [[ -f "$CPU_STATE" ]]; then
-  read -r prev_idle prev_total < "$CPU_STATE"
-  d_idle=$((idle - prev_idle))
-  d_total=$((total - prev_total))
-  if (( d_total > 0 )); then
-    cpu=$(( (100 * (d_total - d_idle)) / d_total ))
+  if read -r prev_idle prev_total < "$CPU_STATE" \
+    && [[ "${prev_idle:-}" =~ ^[0-9]+$ && "${prev_total:-}" =~ ^[0-9]+$ ]]; then
+    d_idle=$((idle - prev_idle))
+    d_total=$((total - prev_total))
+    if (( d_total > 0 )); then
+      cpu=$(( (100 * (d_total - d_idle)) / d_total ))
+    fi
   fi
 fi
 printf '%s %s\n' "$idle" "$total" > "$CPU_STATE"
@@ -88,8 +90,10 @@ json_escape() {
   local s="$1"
   s="${s//\\/\\\\}"
   s="${s//\"/\\\"}"
+  s="${s//$'\t'/ }"
   s="${s//$'\n'/ }"
   s="${s//$'\r'/ }"
+  s="$(printf '%s' "$s" | tr -d '\000-\037')"
   printf '%s' "$s"
 }
 

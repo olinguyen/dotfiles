@@ -11,9 +11,11 @@ mkdir -p "$HOME/.config"
 link() {
   local src="$DOTFILES_DIR/$1" dest="$2"
   if [ -e "$dest" ] && [ ! -L "$dest" ]; then
-    mkdir -p "$BACKUP_DIR"
-    mv "$dest" "$BACKUP_DIR/"
-    echo "backed up $dest -> $BACKUP_DIR/"
+    local rel="${dest#"$HOME"/}"
+    local backup_dest="$BACKUP_DIR/$rel"
+    mkdir -p "$(dirname "$backup_dest")"
+    mv "$dest" "$backup_dest"
+    echo "backed up $dest -> $backup_dest"
   fi
   ln -sfn "$src" "$dest"
   echo "linked $dest -> $src"
