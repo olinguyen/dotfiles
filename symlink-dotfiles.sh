@@ -28,9 +28,11 @@ link opencode      "$HOME/.config/opencode"
 link .tmux.conf    "$HOME/.tmux.conf"
 link .bash_aliases "$HOME/.bash_aliases"
 
-mkdir -p "$HOME/.config/bat" "$HOME/.claude"
+mkdir -p "$HOME/.config/bat" "$HOME/.claude" "$HOME/.config/skillshare"
 link bat/config    "$HOME/.config/bat/config"
 link .claude/scripts/file-suggestion.sh "$HOME/.claude/file-suggestion.sh"
+link skillshare/global-config.yaml "$HOME/.config/skillshare/config.yaml"
+link skillshare/skills "$HOME/.config/skillshare/skills"
 
 # glow config path differs by OS: macOS uses ~/Library/Preferences, Linux uses XDG.
 if [ "$(uname)" = "Darwin" ]; then
@@ -45,5 +47,9 @@ link glow/glow.yml "$GLOW_CFG"
 # (work vs personal). Set up ~/.gitconfig per machine and pull shared settings with:
 #   [include]
 #       path = <path-to-this-repo>/.gitconfig
+
+if command -v skillshare >/dev/null 2>&1; then
+  skillshare sync -g
+fi
 
 echo "Dotfiles linked successfully!"

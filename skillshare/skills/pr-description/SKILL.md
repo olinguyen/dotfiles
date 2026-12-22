@@ -1,3 +1,10 @@
+---
+name: pr-description
+description: Generate a concise pull request description (Summary, Changes, Testing) by inspecting the current git branch commits and diff against main. Use when the user asks for a PR description, pull request summary, or to draft a PR body.
+---
+
+# PR Description
+
 Generate a PR description for the current branch.
 
 Steps:
@@ -8,7 +15,7 @@ Steps:
 
 Write a PR description with this format:
 
-```
+```markdown
 ## Summary
 <2-3 sentences explaining what this PR does and why>
 
