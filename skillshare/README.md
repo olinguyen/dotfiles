@@ -16,7 +16,7 @@ Cross-provider AI coding agent skills managed by [skillshare](https://github.com
    # or on macOS / Homebrew:
    # brew install runkids/tap/skillshare
    ```
-2. Link dotfiles (links `~/.config/skillshare` and runs `skillshare sync`):
+2. Link dotfiles (links `~/.config/skillshare/{config.yaml,skills}` and runs `skillshare sync -g`):
    ```bash
    ./symlink-dotfiles.sh
    ```
