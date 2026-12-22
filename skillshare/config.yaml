@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/runkids/skillshare/main/schemas/config.schema.json
+
+sources:
+  skills: ~/.config/skillshare/skills
+
+mode: merge
+
+targets:
+  antigravity:
+    skills:
+      path: ~/.gemini/config/skills
+  claude:
+    skills:
+      path: ~/.claude/skills
+  universal:
+    skills:
+      path: ~/.agents/skills
+
+ignore:
+  - .DS_Store
+  - .git/
+  - __pycache__/
+
+audit:
+  block_threshold: CRITICAL

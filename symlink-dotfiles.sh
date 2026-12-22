@@ -25,6 +25,7 @@ link starship.toml "$HOME/.config/starship.toml"
 link ghostty       "$HOME/.config/ghostty"
 link atuin         "$HOME/.config/atuin"
 link opencode      "$HOME/.config/opencode"
+link skillshare    "$HOME/.config/skillshare"
 link .tmux.conf    "$HOME/.tmux.conf"
 link .bash_aliases "$HOME/.bash_aliases"
 
@@ -45,5 +46,9 @@ link glow/glow.yml "$GLOW_CFG"
 # (work vs personal). Set up ~/.gitconfig per machine and pull shared settings with:
 #   [include]
 #       path = <path-to-this-repo>/.gitconfig
+
+if command -v skillshare >/dev/null 2>&1; then
+  skillshare sync
+fi
 
 echo "Dotfiles linked successfully!"

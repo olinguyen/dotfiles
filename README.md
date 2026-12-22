@@ -13,6 +13,7 @@ Personal configuration files for a modern terminal development environment.
 | [git](.gitconfig) | Git config with delta for diffs |
 | [ghostty](ghostty/) | Ghostty terminal config |
 | [atuin](atuin/) | Shell history sync |
+| [skillshare](skillshare/) | Cross-provider AI agent skills sync (Claude, Codex, Antigravity) & T3 Code MCP docs |
 
 ## Quick Start
 
