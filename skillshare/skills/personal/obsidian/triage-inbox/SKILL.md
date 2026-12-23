@@ -23,6 +23,10 @@ Read every file in `+Inbox/`. For each file, determine:
 - **Substance level**: stub (< 5 lines), medium, full
 - **Staleness**: check `created` date in frontmatter, or file modification time
 
+Inspect image attachments visually. Propose keeping them under descriptive names or attaching them to the relevant note. If you cannot inspect an image, leave it in place and flag it for review.
+
+Use the `defuddle` skill to read the page behind each link-only stub before deciding whether to expand it into a note, consolidate it, or propose deletion. If the page is unavailable, keep the stub and flag it for review.
+
 ### Step 2: Categorize
 
 Assign each file to one of these actions:
@@ -37,7 +41,8 @@ Assign each file to one of these actions:
 | Atomic ideas | `Ideas/` | Single insights, rename to idea-as-title format |
 | Idea braindumps | Cluster by theme, keep in `+Inbox/` or move to relevant project | Multi-idea lists |
 | Personal | `Personal/` (with subfolders: Travel/, etc.) | Non-work items |
-| Bookmark stubs | Consolidate into existing bookmark files | Just a URL with no context |
+| Bookmark stubs | Expand into a note or consolidate into existing bookmark files | Decide after reading the linked page |
+| Image attachments | Keep with a descriptive name or attach to a relevant note | Inspect the image before proposing a change |
 | Credentials | Flag to user — should not live in vault | API keys, tokens, passwords |
 | Stale/done | `Archive/` | Completed work, outdated notes |
 | Junk | Delete | Placeholders, duplicates, empty files |
@@ -58,7 +63,7 @@ Use AskUserQuestion to walk through the plan in batches. Ask clarifying question
 - Ask you to read a file's content before deciding
 - Mark items as "skip for now"
 
-**Never move files without explicit approval.**
+**Get explicit approval before moving, renaming, or deleting files.**
 
 ### Step 5: Execute
 
@@ -87,10 +92,9 @@ Show final state:
 ## Rules
 
 - Always read a file before categorizing it
-- Ask the user before deleting anything substantial
 - Consolidate bookmark stubs rather than creating many tiny files
 - When renaming, follow vault conventions (descriptive names with spaces, no date prefix unless temporal)
 - If a file contains credentials, flag it immediately — do not move it
 - Prefer merging related stubs over creating many small files
-- Files with links: use the `defuddle` skill to fetch link content cleanly (prefer over WebFetch)
+- For other files with links, use the `defuddle` skill to fetch linked content (prefer over WebFetch)
 - Use `obsidian-cli` search to check if similar content already exists in the vault before creating duplicates
