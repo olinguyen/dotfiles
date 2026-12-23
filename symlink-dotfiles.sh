@@ -33,6 +33,7 @@ link bat/config    "$HOME/.config/bat/config"
 link .claude/scripts/file-suggestion.sh "$HOME/.claude/file-suggestion.sh"
 link skillshare/global-config.yaml "$HOME/.config/skillshare/config.yaml"
 link skillshare/skills "$HOME/.config/skillshare/skills"
+link skillshare/agents "$HOME/.config/skillshare/agents"
 
 # glow config path differs by OS: macOS uses ~/Library/Preferences, Linux uses XDG.
 if [ "$(uname)" = "Darwin" ]; then
@@ -49,7 +50,7 @@ link glow/glow.yml "$GLOW_CFG"
 #       path = <path-to-this-repo>/.gitconfig
 
 if command -v skillshare >/dev/null 2>&1; then
-  skillshare sync -g
+  skillshare sync --all -g
 fi
 
 echo "Dotfiles linked successfully!"

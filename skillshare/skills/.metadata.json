@@ -1,0 +1,302 @@
+{
+  "version": 1,
+  "entries": {
+    "vendor/obsidian/defuddle": {
+      "source": "https://github.com/obsidianmd/obsidian-skills.git/plugins/obsidian/skills/defuddle",
+      "type": "github",
+      "group": "vendor/obsidian",
+      "into": "vendor/obsidian",
+      "installed_at": "2026-12-23T04:41:19.104702222Z",
+      "repo_url": "https://github.com/obsidianmd/obsidian-skills.git",
+      "subdir": "plugins/obsidian/skills/defuddle",
+      "version": "1.2.4",
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "file_hashes": {
+        "SKILL.md": "sha256:03f6b519e691cc79290369f05305c1608c0d9f2cfd82e1a8ca430d339b9f862f"
+      },
+      "bundle": "obsidian"
+    },
+    "vendor/obsidian/json-canvas": {
+      "source": "https://github.com/obsidianmd/obsidian-skills.git/plugins/obsidian/skills/json-canvas",
+      "type": "github",
+      "group": "vendor/obsidian",
+      "into": "vendor/obsidian",
+      "installed_at": "2026-12-23T04:41:19.105004209Z",
+      "repo_url": "https://github.com/obsidianmd/obsidian-skills.git",
+      "subdir": "plugins/obsidian/skills/json-canvas",
+      "version": "1.2.4",
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "file_hashes": {
+        "SKILL.md": "sha256:4db4e69eea910b598c249e41bcdda85a70856348adaf11c35371198e258d50a6",
+        "references/EXAMPLES.md": "sha256:f5ce15a4b74643122396265e8c37c828874a4005794de2aee7030662968768eb"
+      },
+      "bundle": "obsidian"
+    },
+    "vendor/obsidian/knap": {
+      "source": "https://github.com/obsidianmd/obsidian-skills.git/plugins/obsidian/skills/knap",
+      "type": "github",
+      "group": "vendor/obsidian",
+      "into": "vendor/obsidian",
+      "installed_at": "2026-12-23T04:41:19.105157268Z",
+      "repo_url": "https://github.com/obsidianmd/obsidian-skills.git",
+      "subdir": "plugins/obsidian/skills/knap",
+      "version": "1.2.4",
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "file_hashes": {
+        "SKILL.md": "sha256:3245ee279c7936e55136454a4a9231ce7eea16c3a1fdbd36e1a1a77c17de789b"
+      },
+      "bundle": "obsidian"
+    },
+    "vendor/obsidian/obsidian-bases": {
+      "source": "https://github.com/obsidianmd/obsidian-skills.git/plugins/obsidian/skills/obsidian-bases",
+      "type": "github",
+      "group": "vendor/obsidian",
+      "into": "vendor/obsidian",
+      "installed_at": "2026-12-23T04:41:19.105456472Z",
+      "repo_url": "https://github.com/obsidianmd/obsidian-skills.git",
+      "subdir": "plugins/obsidian/skills/obsidian-bases",
+      "version": "1.2.4",
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "file_hashes": {
+        "SKILL.md": "sha256:8146863c4b5cfee9174f6cb81f97347a356ab1a4c4c3f33475493c709457521c",
+        "references/FUNCTIONS_REFERENCE.md": "sha256:511f0fbf268ca44315659f64b313b3409bfe405f3cc9913d7d41e8f9262ee299"
+      },
+      "bundle": "obsidian"
+    },
+    "vendor/obsidian/obsidian-cli": {
+      "source": "https://github.com/obsidianmd/obsidian-skills.git/plugins/obsidian/skills/obsidian-cli",
+      "type": "github",
+      "group": "vendor/obsidian",
+      "into": "vendor/obsidian",
+      "installed_at": "2026-12-23T04:41:19.105616665Z",
+      "repo_url": "https://github.com/obsidianmd/obsidian-skills.git",
+      "subdir": "plugins/obsidian/skills/obsidian-cli",
+      "version": "1.2.4",
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "file_hashes": {
+        "SKILL.md": "sha256:d7220e9734270cfcca254b6b92412c41aa07e5301d11bc34602fb6d205386833"
+      },
+      "bundle": "obsidian"
+    },
+    "vendor/obsidian/obsidian-headless": {
+      "source": "https://github.com/obsidianmd/obsidian-skills.git/plugins/obsidian/skills/obsidian-headless",
+      "type": "github",
+      "group": "vendor/obsidian",
+      "into": "vendor/obsidian",
+      "installed_at": "2026-12-23T04:41:19.105768724Z",
+      "repo_url": "https://github.com/obsidianmd/obsidian-skills.git",
+      "subdir": "plugins/obsidian/skills/obsidian-headless",
+      "version": "1.2.4",
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "file_hashes": {
+        "SKILL.md": "sha256:4d940d53788b7665d786486bc7119cb7e86e6d8ccaeec49afa72fa73885dab21"
+      },
+      "bundle": "obsidian"
+    },
+    "vendor/obsidian/obsidian-markdown": {
+      "source": "https://github.com/obsidianmd/obsidian-skills.git/plugins/obsidian/skills/obsidian-markdown",
+      "type": "github",
+      "group": "vendor/obsidian",
+      "into": "vendor/obsidian",
+      "installed_at": "2026-12-23T04:41:19.106133809Z",
+      "repo_url": "https://github.com/obsidianmd/obsidian-skills.git",
+      "subdir": "plugins/obsidian/skills/obsidian-markdown",
+      "version": "1.2.4",
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "file_hashes": {
+        "SKILL.md": "sha256:e70f4cff55c6dacb83eeb81853abd3b4521c5414d3ff6696146573fefc553792",
+        "references/CALLOUTS.md": "sha256:9912ec2e3f8711f65b8ceb82cc19cbffc5e6f8ccf2ab627e18926c522c383d8b",
+        "references/EMBEDS.md": "sha256:63b6205507e28fb58cf200bc348a2b139e50ae739743e2e6316732148973cb7a",
+        "references/PROPERTIES.md": "sha256:f2d01b096a1c981a675e86b6a8c46bab271b278497646d465467b8120043b87c"
+      },
+      "bundle": "obsidian"
+    },
+    "vendor/pstack/blast-radius": {
+      "source": "https://github.com/cursor/plugins.git/pstack/skills/blast-radius",
+      "type": "github",
+      "group": "vendor/pstack",
+      "into": "vendor/pstack",
+      "installed_at": "2026-12-23T05:22:52.580938343Z",
+      "repo_url": "https://github.com/cursor/plugins.git",
+      "subdir": "pstack/skills/blast-radius",
+      "version": "0.15.51",
+      "commit": "48669ee2546d78385e7ef9373fa389050f03b910",
+      "file_hashes": {
+        "SKILL.md": "sha256:4248d03e22365207d2e5f90c9542720f80a88a6b42fd542ef88dde3cf9f9223f"
+      },
+      "bundle": "pstack"
+    },
+    "vendor/pstack/bro": {
+      "source": "https://github.com/cursor/plugins.git/pstack/skills/bro",
+      "type": "github",
+      "group": "vendor/pstack",
+      "into": "vendor/pstack",
+      "installed_at": "2026-12-23T05:22:52.58108393Z",
+      "repo_url": "https://github.com/cursor/plugins.git",
+      "subdir": "pstack/skills/bro",
+      "version": "0.15.51",
+      "commit": "48669ee2546d78385e7ef9373fa389050f03b910",
+      "file_hashes": {
+        "SKILL.md": "sha256:aa329d0ceeeecb6822a7174ad76bb07a7826a3c52ceb6a588dec4138815084bb"
+      },
+      "bundle": "pstack"
+    },
+    "vendor/pstack/correct": {
+      "source": "https://github.com/cursor/plugins.git/pstack/skills/correct",
+      "type": "github",
+      "group": "vendor/pstack",
+      "into": "vendor/pstack",
+      "installed_at": "2026-12-23T05:26:44.921032632Z",
+      "repo_url": "https://github.com/cursor/plugins.git",
+      "subdir": "pstack/skills/correct",
+      "version": "0.15.51",
+      "commit": "48669ee2546d78385e7ef9373fa389050f03b910",
+      "file_hashes": {
+        "SKILL.md": "sha256:e347045d00c967a0b831ef883cc6ac79d21329aa10b5968637df95de7febf0ba"
+      },
+      "bundle": "pstack"
+    },
+    "vendor/pstack/how": {
+      "source": "https://github.com/cursor/plugins.git/pstack/skills/how",
+      "type": "github",
+      "group": "vendor/pstack",
+      "into": "vendor/pstack",
+      "installed_at": "2026-12-23T05:22:52.581227477Z",
+      "repo_url": "https://github.com/cursor/plugins.git",
+      "subdir": "pstack/skills/how",
+      "version": "0.15.51",
+      "commit": "48669ee2546d78385e7ef9373fa389050f03b910",
+      "file_hashes": {
+        "SKILL.md": "sha256:23d5cc79a449b9838242e7af5563aa8a4f0417bab136bbcc054b4bebc7284680"
+      },
+      "bundle": "pstack"
+    },
+    "vendor/pstack/ketchup": {
+      "source": "https://github.com/cursor/plugins.git/pstack/skills/ketchup",
+      "type": "github",
+      "group": "vendor/pstack",
+      "into": "vendor/pstack",
+      "installed_at": "2026-12-23T05:26:44.921200621Z",
+      "repo_url": "https://github.com/cursor/plugins.git",
+      "subdir": "pstack/skills/ketchup",
+      "version": "0.15.51",
+      "commit": "48669ee2546d78385e7ef9373fa389050f03b910",
+      "file_hashes": {
+        "SKILL.md": "sha256:f2923ffd14f6fc778f75a47aaed1f317fb5fd00b5701ca769d6446c74106dead"
+      },
+      "bundle": "pstack"
+    },
+    "vendor/pstack/reframe": {
+      "source": "https://github.com/cursor/plugins.git/pstack/skills/reframe",
+      "type": "github",
+      "group": "vendor/pstack",
+      "into": "vendor/pstack",
+      "installed_at": "2026-12-23T05:22:52.58136982Z",
+      "repo_url": "https://github.com/cursor/plugins.git",
+      "subdir": "pstack/skills/reframe",
+      "version": "0.15.51",
+      "commit": "48669ee2546d78385e7ef9373fa389050f03b910",
+      "file_hashes": {
+        "SKILL.md": "sha256:1e2e8a11da838c9169dae6fb71257041cf4e91d58862d1629354648b9bd458f3"
+      },
+      "bundle": "pstack"
+    },
+    "vendor/pstack/sharpen": {
+      "source": "https://github.com/cursor/plugins.git/pstack/skills/sharpen",
+      "type": "github",
+      "group": "vendor/pstack",
+      "into": "vendor/pstack",
+      "installed_at": "2026-12-23T05:22:52.581508164Z",
+      "repo_url": "https://github.com/cursor/plugins.git",
+      "subdir": "pstack/skills/sharpen",
+      "version": "0.15.51",
+      "commit": "48669ee2546d78385e7ef9373fa389050f03b910",
+      "file_hashes": {
+        "SKILL.md": "sha256:aac4f8e6a1ffd70e3763314db37d3c2eb0cfea08bc63e98907aca6dae0343031"
+      },
+      "bundle": "pstack"
+    },
+    "vendor/pstack/teach": {
+      "source": "https://github.com/cursor/plugins.git/pstack/skills/teach",
+      "type": "github",
+      "group": "vendor/pstack",
+      "into": "vendor/pstack",
+      "installed_at": "2026-12-23T05:22:52.581780793Z",
+      "repo_url": "https://github.com/cursor/plugins.git",
+      "subdir": "pstack/skills/teach",
+      "version": "0.15.51",
+      "commit": "48669ee2546d78385e7ef9373fa389050f03b910",
+      "file_hashes": {
+        "SKILL.md": "sha256:2c17f3c0a79536ca2fa3c20983def027ffd8abb4063d9bb3c97778b77557600d"
+      },
+      "bundle": "pstack"
+    },
+    "vendor/pstack/technical-writing": {
+      "source": "https://github.com/cursor/plugins.git/pstack/skills/technical-writing",
+      "type": "github",
+      "group": "vendor/pstack",
+      "into": "vendor/pstack",
+      "installed_at": "2026-12-23T05:22:52.582003417Z",
+      "repo_url": "https://github.com/cursor/plugins.git",
+      "subdir": "pstack/skills/technical-writing",
+      "version": "0.15.51",
+      "commit": "48669ee2546d78385e7ef9373fa389050f03b910",
+      "file_hashes": {
+        "SKILL.md": "sha256:0a620885599cdde5a0a31fa39878144c10f61c894b56bf4a9ff779496e718b14"
+      },
+      "bundle": "pstack"
+    },
+    "vendor/pstack/unslop": {
+      "source": "https://github.com/cursor/plugins.git/pstack/skills/unslop",
+      "type": "github",
+      "group": "vendor/pstack",
+      "into": "vendor/pstack",
+      "installed_at": "2026-12-23T05:22:52.582205401Z",
+      "repo_url": "https://github.com/cursor/plugins.git",
+      "subdir": "pstack/skills/unslop",
+      "version": "0.15.51",
+      "commit": "48669ee2546d78385e7ef9373fa389050f03b910",
+      "file_hashes": {
+        "SKILL.md": "sha256:2b823fd069e031c1420180be8e0d4f5e2fd25bf2c428049e5c835c59a489b5e0"
+      },
+      "bundle": "pstack"
+    },
+    "vendor/pstack/why": {
+      "source": "https://github.com/cursor/plugins.git/pstack/skills/why",
+      "type": "github",
+      "group": "vendor/pstack",
+      "into": "vendor/pstack",
+      "installed_at": "2026-12-23T05:22:52.582412963Z",
+      "repo_url": "https://github.com/cursor/plugins.git",
+      "subdir": "pstack/skills/why",
+      "version": "0.15.51",
+      "commit": "48669ee2546d78385e7ef9373fa389050f03b910",
+      "file_hashes": {
+        "SKILL.md": "sha256:6b65b3180f1f1bd3b696d7933daf900747410c82931d220a3f57a98addb1c0fd"
+      },
+      "bundle": "pstack"
+    },
+    "vendor/socratic-tutor": {
+      "source": "github.com/janestreet/agent_skills/socratic-tutor",
+      "type": "github-subdir",
+      "group": "vendor",
+      "installed_at": "2026-12-22T21:23:20.59991527-08:00",
+      "repo_url": "https://github.com/janestreet/agent_skills.git",
+      "subdir": "socratic-tutor",
+      "version": "45a7e47",
+      "tree_hash": "13f2666c7b404ce5a0a4b93a3613b99e415a48bc",
+      "commit": "45a7e47ad18b692e0df94df5619bc38b482f3d51",
+      "file_hashes": {
+        "SKILL.md": "sha256:9190b68440ad99be4d865c63b87939f23a362efac0776c5a67c93d1498bb5e37"
+      }
+    }
+  },
+  "source_baselines": [
+    {
+      "repo_url": "https://github.com/janestreet/agent_skills.git",
+      "skills": [
+        "socratic-tutor"
+      ]
+    }
+  ]
+}
