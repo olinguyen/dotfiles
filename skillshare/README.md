@@ -6,12 +6,12 @@ Cross-provider AI coding agent skills and agents managed by [skillshare](https:/
 
 - `global-config.yaml` → symlinked to `~/.config/skillshare/config.yaml` (keep `~/` paths portable across macOS and Linux)
 - `skills/` → symlinked to `~/.config/skillshare/skills`
-  - Personal skills live at top level or topic folders (e.g., `obsidian/ingest-paper/`, `pr-description/`, `1password-vault-cleanup/`)
+  - Personal skills live under `skills/personal/` (e.g., `personal/obsidian/ingest-paper/`, `personal/pr-description/`, `personal/1password-vault-cleanup/`)
   - Upstream bundles & third-party skills live under `skills/vendor/` (tracked via `bundles:` in `global-config.yaml` and `skills/.metadata.json`, no nested `.git` repos)
 - `agents/` → symlinked to `~/.config/skillshare/agents` (shared subagents synced to targets that support them, e.g., `~/.claude/agents`)
 - `update.sh` → check or update all upstream skills/bundles and re-sync targets
 
-> **Naming convention (`target_naming: standard`):** Every skill's leaf folder name must match the `name:` field in its `SKILL.md` frontmatter (e.g., `skills/obsidian/ingest-paper/SKILL.md` has `name: ingest-paper`). That lets nested folders like `vendor/obsidian/defuddle` link cleanly as `~/.claude/skills/defuddle`.
+> **Naming convention (`target_naming: standard`):** Every skill's leaf folder name must match the `name:` field in its `SKILL.md` frontmatter (e.g., `skills/personal/obsidian/ingest-paper/SKILL.md` has `name: ingest-paper`). That lets nested folders like `vendor/obsidian/defuddle` link cleanly as `~/.claude/skills/defuddle`.
 
 ## Targets
 
