@@ -1,6 +1,6 @@
 ---
 name: pr-description
-description: Generate a concise pull request description (Summary, Changes, Testing) by inspecting the current git branch commits and diff against main. Use when the user asks for a PR description, pull request summary, or to draft a PR body.
+description: Generate a concise pull request description (Summary, Changes, Testing) by inspecting the current git branch commits and diff against the repository's default branch. Use when the user asks for a PR description, pull request summary, or to draft a PR body.
 ---
 
 # PR Description
@@ -8,10 +8,11 @@ description: Generate a concise pull request description (Summary, Changes, Test
 Generate a PR description for the current branch.
 
 Steps:
-1. Run `git branch --show-current` to get current branch name
-2. Run `git log main..HEAD --oneline` to see commits on this branch
-3. Run `git diff main...HEAD --stat` to see changed files
-4. Run `git diff main...HEAD` to see actual changes
+1. Run `git branch --show-current` to get the current branch name
+2. Detect the default base branch (e.g. `git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null | sed 's|^origin/||'`, falling back to `main` or `master`)
+3. Run `git log <base>..HEAD --oneline` to see commits on this branch
+4. Run `git diff <base>...HEAD --stat` to see changed files
+5. Run `git diff <base>...HEAD` to see actual changes
 
 Write a PR description with this format:
 

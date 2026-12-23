@@ -10,15 +10,10 @@ Process a research paper and integrate it into the Obsidian vault knowledge syst
 
 ## Vault context
 
-! `cat /Users/nguyolij/Documents/Obsidian-Vault/AGENTS.md`
-
-## Current papers
-
-! `ls /Users/nguyolij/Documents/Obsidian-Vault/Knowledge/Papers/`
-
-## Current Ideas index
-
-! `grep -c '^\- \[\[' /Users/nguyolij/Documents/Obsidian-Vault/Ideas/Ideas\ MOC.md || echo "0 ideas"`
+Locate the vault root using `$OBSIDIAN_VAULT` if set, otherwise check `~/Documents/Obsidian-Vault` (or query via `obsidian-cli`). Before starting, read:
+- `<vault>/AGENTS.md` for vault conventions
+- `<vault>/Knowledge/Papers/` for existing paper notes
+- `<vault>/Ideas/Ideas MOC.md` for existing atomic ideas
 
 ## Instructions
 

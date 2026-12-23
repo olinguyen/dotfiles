@@ -9,15 +9,10 @@ Audit and organize the `+Inbox/` folder in the Obsidian vault.
 
 ## Vault context
 
-! `cat /Users/nguyolij/Documents/Obsidian-Vault/AGENTS.md`
-
-## Current inbox
-
-! `ls -la /Users/nguyolij/Documents/Obsidian-Vault/+Inbox/`
-
-## Current vault structure
-
-! `ls /Users/nguyolij/Documents/Obsidian-Vault/`
+Locate the vault root using `$OBSIDIAN_VAULT` if set, otherwise check `~/Documents/Obsidian-Vault` (or query via `obsidian-cli`). Before starting, inspect:
+- `<vault>/AGENTS.md` for vault conventions
+- `<vault>/+Inbox/` for current inbox files
+- `<vault>/` top-level folders for the current vault structure
 
 ## Instructions
 

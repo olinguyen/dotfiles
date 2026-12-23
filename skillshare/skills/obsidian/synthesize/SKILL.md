@@ -10,19 +10,11 @@ Read broadly across the vault and generate a synthesis wiki page on a given topi
 
 ## Vault context
 
-! `cat /Users/nguyolij/Documents/Obsidian-Vault/AGENTS.md`
-
-## Available papers
-
-! `ls /Users/nguyolij/Documents/Obsidian-Vault/Knowledge/Papers/`
-
-## Available ideas
-
-! `grep '^\- \[\[' /Users/nguyolij/Documents/Obsidian-Vault/Ideas/Ideas\ MOC.md`
-
-## Project MOCs
-
-! `find /Users/nguyolij/Documents/Obsidian-Vault/Projects -name "*MOC*" 2>/dev/null`
+Locate the vault root using `$OBSIDIAN_VAULT` if set, otherwise check `~/Documents/Obsidian-Vault` (or query via `obsidian-cli`). Before starting, inspect:
+- `<vault>/AGENTS.md` for vault conventions
+- `<vault>/Knowledge/Papers/` for available paper notes
+- `<vault>/Ideas/Ideas MOC.md` for available ideas
+- `<vault>/Projects/` (`*MOC*`) for project MOCs
 
 ## Instructions
 
@@ -101,7 +93,7 @@ created: {today's date}
 ### Step 5: Optional visualizations
 
 When the synthesis involves comparing approaches, showing evolution, or mapping relationships:
-- Use the `mermaid-visualizer` skill to embed a Mermaid diagram in the synthesis page (e.g., a flowchart of how papers build on each other, a comparison matrix of approaches)
+- Embed a Mermaid diagram directly in a fenced `mermaid` code block (e.g., a flowchart of how papers build on each other, or a comparison structure)
 - Use the `obsidian-bases` skill to create a `.base` file if a structured table view would be useful (e.g., papers by approach/year/dataset/result)
 
 Only add these if they genuinely aid understanding — don't add visuals for the sake of it.
