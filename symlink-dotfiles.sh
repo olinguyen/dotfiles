@@ -11,9 +11,11 @@ mkdir -p "$HOME/.config"
 link() {
   local src="$DOTFILES_DIR/$1" dest="$2"
   if [ -e "$dest" ] && [ ! -L "$dest" ]; then
-    mkdir -p "$BACKUP_DIR"
-    mv "$dest" "$BACKUP_DIR/"
-    echo "backed up $dest -> $BACKUP_DIR/"
+    local rel="${dest#"$HOME"/}"
+    local backup_dest="$BACKUP_DIR/$rel"
+    mkdir -p "$(dirname "$backup_dest")"
+    mv "$dest" "$backup_dest"
+    echo "backed up $dest -> $backup_dest"
   fi
   ln -sfn "$src" "$dest"
   echo "linked $dest -> $src"
@@ -43,6 +45,20 @@ else
 fi
 mkdir -p "$(dirname "$GLOW_CFG")"
 link glow/glow.yml "$GLOW_CFG"
+
+# KDE Plasma Panel Colorizer presets (Linux only).
+# Keep the preset folder a real directory and symlink settings.json inside it,
+# because Panel Colorizer discovers user presets with `find ... -type d` (no -L).
+if [ "$(uname)" = "Linux" ]; then
+  for preset in "Frosted Bar" "Tokyo Night Dock"; do
+    mkdir -p "$HOME/.config/panel-colorizer/presets/$preset"
+    link "kde/panel-colorizer/presets/$preset/settings.json" \
+      "$HOME/.config/panel-colorizer/presets/$preset/settings.json"
+  done
+  mkdir -p "$HOME/.local/share/color-schemes"
+  link "kde/color-schemes/TokyoNight.colors" \
+    "$HOME/.local/share/color-schemes/TokyoNight.colors"
+fi
 
 # NOTE: .gitconfig is intentionally NOT symlinked. Git identity is machine-specific
 # (work vs personal). Set up ~/.gitconfig per machine and pull shared settings with:

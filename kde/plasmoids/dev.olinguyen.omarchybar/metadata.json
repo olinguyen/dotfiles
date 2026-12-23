@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "nguyenolive@gmail.com",
+                "Name": "Olivier Nguyen"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Unified Omarchy-inspired matte Tokyo Night top bar for KDE Plasma 6",
+        "EnabledByDefault": true,
+        "Icon": "utilities-terminal",
+        "Id": "dev.olinguyen.omarchybar",
+        "License": "MIT",
+        "Name": "Omarchy Bar",
+        "Version": "1.0.1"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
