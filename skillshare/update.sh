@@ -71,7 +71,7 @@ case "$MODE" in
     ;;
   apply)
     echo "==> Updating standalone/tracked skills..."
-    skillshare update --all --discover --prune --diff -g
+    skillshare update --all --prune --diff -g
     while IFS= read -r name; do
       [ -z "$name" ] && continue
       echo
