@@ -75,12 +75,15 @@ After updating, review changes with `git diff skillshare/` before committing.
 
 ## T3 Code MCP Servers (Per Machine)
 
-T3 Code stores MCP servers per machine/environment rather than syncing them globally. Enable **Settings → Labs → MCP gateway**, then add these in **Settings → Tools**:
+MCP servers are intentionally managed in **T3 Code's MCP Gateway** rather than Skillshare MCP: the gateway provides lazy on-demand stdio startup (so `google-workspace` only spawns on first call), centralized OAuth/secret storage across all providers, per-project/thread toggles, and avoids writing `~/.gemini/config/mcp_config.json` (which adds up to a 10s Antigravity boot wait and disables Antigravity title/commit generation). Avoid registering the same server in both T3 Code and native agent configs.
+
+Enable **Settings → Labs → MCP gateway**, then add these in **Settings → Tools**:
 
 | Server | Type | Config |
 | :--- | :--- | :--- |
 | `context7` | HTTP | `https://mcp.context7.com/mcp` |
+| `deepwiki` | HTTP | `https://mcp.deepwiki.com/mcp` |
 | `parallel` | HTTP | `https://mcp.parallel.ai/mcp` |
 | `google-workspace` | stdio | Command: `uvx`, Args: `workspace-mcp --tool-tier core`, Env: `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `OAUTHLIB_INSECURE_TRANSPORT=1` |
 
-*(Reuse the same Google Cloud Desktop OAuth Client ID/Secret from your password manager across machines; complete the browser sign-in once on first use.)*
+*(Reuse the same Google Cloud Desktop OAuth Client ID/Secret from your password manager across machines; complete the browser sign-in once on first use. On non-Omarchy machines, copy the `## Research & Docs` rules from `.claude/CLAUDE.md` into your global `~/.agents/AGENTS.md` or `~/.claude/CLAUDE.md` so agents prefer `parallel` and `deepwiki` MCPs over built-in search/cloning.)*

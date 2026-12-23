@@ -1,22 +1,13 @@
-# Global Claude Code Instructions
+# Global Agent Instructions
 
-## Installed CLI Tools
+## Working Habits
 
-Use: `fd` (find), `sd` (sed), `rg` (ripgrep), `jq` (JSON)
+- Keep changes tightly scoped to the request — don't refactor unrelated code or touch pre-existing uncommitted files.
+- Run the relevant build, test, or check command after edits and report exact results; don't claim a fix works without verifying it.
+- Prefer built-in file/search tools; when shell pipelines are needed, `fd`, `rg`, `sd`, `jq`, and `gh` are installed.
 
-## Bash Tool Exceptions
+## Research & Docs
 
-Always prefer built-in tools (Glob, Grep, Read, Edit). Use Bash only for:
-
-| Scenario | Tool | Example |
-|----------|------|---------|
-| Filter files by time | `fd` | `fd . --changed-within 1d` |
-| Filter files by size | `fd` | `fd . --size +10m` |
-| Execute on found files | `fd` | `fd -e pyc -x rm` |
-| Bulk find/replace | `sd` | `fd -e py \| xargs sd 'old' 'new'` |
-| Search results in pipeline | `rg` | `rg -l 'pattern' \| xargs sd 'old' 'new'` |
-| JSON processing in pipeline | `jq` | `rg -l 'config' \| xargs cat \| jq '.key'` |
-
-## Web Research
-
-- When the `parallel` MCP server is available, prefer `parallel:web_search` and `parallel:web_fetch` over built-in web search/fetch tools for research, documentation lookups, reviews, and comparisons.
+- **Library/framework API docs:** prefer `context7` MCP over guessing or generic search.
+- **Public GitHub repo internals/architecture:** prefer `deepwiki` MCP — call `read_wiki_structure` first (~0.5s), then `ask_wiki_question` for deeper cross-file questions instead of cloning locally.
+- **Open-web research, reviews, comparisons, and page fetches:** prefer `parallel:web_search` and `parallel:web_fetch` over built-in web tools.
