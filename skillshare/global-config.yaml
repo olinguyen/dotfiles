@@ -2,6 +2,7 @@
 
 sources:
   skills: ~/.config/skillshare/skills
+  agents: ~/.config/skillshare/agents
 
 mode: merge
 
@@ -9,12 +10,15 @@ targets:
   antigravity:
     skills:
       path: ~/.gemini/config/skills
+      target_naming: standard
   claude:
     skills:
       path: ~/.claude/skills
+      target_naming: standard
   universal:
     skills:
       path: ~/.agents/skills
+      target_naming: standard
 
 ignore:
   - .DS_Store
@@ -23,3 +27,28 @@ ignore:
 
 audit:
   block_threshold: CRITICAL
+
+bundles:
+  - name: obsidian
+    source: https://github.com/obsidianmd/obsidian-skills.git
+    plugin: obsidian
+    into: vendor/obsidian
+    skills:
+      exclude: []
+  - name: pstack
+    source: https://github.com/cursor/plugins/tree/main/pstack
+    plugin: pstack
+    into: vendor/pstack
+    skills:
+      include:
+        - unslop
+        - technical-writing
+        - bro
+        - sharpen
+        - reframe
+        - how
+        - why
+        - teach
+        - blast-radius
+        - correct
+        - ketchup
