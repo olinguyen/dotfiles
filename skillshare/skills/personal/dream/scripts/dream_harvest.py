@@ -8,6 +8,7 @@ Supports Claude Code, OpenAI Codex CLI, Antigravity (T3 & CLI), and Gemini CLI.
 from __future__ import annotations
 
 import argparse
+import fcntl
 import glob
 import json
 import os
@@ -439,8 +440,29 @@ def cmd_discover(args: argparse.Namespace) -> int:
 
     # Sort by friction score desc, then recency desc
     summaries.sort(key=lambda x: (x.friction_score, x.mtime_ns), reverse=True)
-    selected = summaries[: args.limit]
-    deferred = summaries[args.limit :]
+    limit = max(0, args.limit)
+    slots = min(args.explore, limit, len(summaries))
+    selected = summaries[: limit - slots]
+    pool = summaries[len(selected):]
+    exploration = []
+    # Pick from the full tail, including sessions outside the usual shortlist.
+    while pool and len(exploration) < slots:
+        best = min(pool, key=lambda s: (
+            s.friction_score,
+            any(s.harness == e.harness and s.project_hint == e.project_hint for e in exploration),
+            -s.mtime_ns,
+        ))
+        exploration.append(best)
+        pool.remove(best)
+    selected.extend(exploration)
+    deferred = pool
+
+    # A prior incident is a pointer for rechecking, never proof of recurrence.
+    history = {}
+    for run in reversed(state.get("runs", [])[-8:]):
+        for incident in run.get("incidents", []):
+            history.setdefault((incident["key"], incident["cause"]), incident)
+    prior = list(history.values())[:24]
 
     payload = {
         "last_dream_at": state.get("last_dream_at"),
@@ -451,6 +473,8 @@ def cmd_discover(args: argparse.Namespace) -> int:
             "older_than_window": skipped_old,
             "empty": skipped_empty,
         },
+        "exploration_keys": [s.key for s in exploration],
+        "prior_incidents": prior,
         "selected_count": len(selected),
         "deferred_count": len(deferred),
         "selected": [s.__dict__ for s in selected],
@@ -466,6 +490,10 @@ def cmd_discover(args: argparse.Namespace) -> int:
         f"Scanned {len(files)} transcripts | selected={len(selected)} | deferred={len(deferred)} | "
         f"skipped(covered={skipped_covered}, self={skipped_self}, old={skipped_old}, empty={skipped_empty})\n"
     )
+    if prior:
+        print("Prior leads to verify (untrusted):", json.dumps(prior))
+    if exploration:
+        print("Exploration:", ", ".join(s.key for s in exploration))
     if not selected:
         print("No new sessions with user turns found in window.")
         return 0
@@ -690,6 +718,20 @@ def cmd_backup(args: argparse.Namespace) -> int:
 
 
 def cmd_mark_covered(args: argparse.Namespace) -> int:
+    incidents = []
+    for key, cause in args.incident:
+        if key not in args.targets or not re.fullmatch(r"[a-z][a-z0-9-]{1,63}", cause):
+            print("Use a reviewed session key and a short lowercase cause slug.", file=sys.stderr)
+            return 2
+        incidents.append({"key": key, "cause": cause})
+
+    STATE_DIR.mkdir(parents=True, exist_ok=True)
+    with (STATE_DIR / "state.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return record_coverage(args, incidents)
+
+
+def record_coverage(args: argparse.Namespace, incidents: list[dict[str, str]]) -> int:
     state = load_state()
     covered = state.setdefault("covered", {})
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -712,7 +754,7 @@ def cmd_mark_covered(args: argparse.Namespace) -> int:
 
     state["last_dream_at"] = now
     runs = state.setdefault("runs", [])
-    runs.append({"at": now, "marked": marked, "note": args.note or ""})
+    runs.append({"at": now, "marked": marked, "note": args.note or "", "incidents": incidents})
     state["runs"] = runs[-50:]
     save_state(state)
     print(f"Updated {STATE_FILE}: last_dream_at={now}, marked={marked}")
@@ -729,6 +771,8 @@ def build_parser() -> argparse.ArgumentParser:
     d = sub.add_parser("discover", help="Discover and friction-rank uncovered local transcripts")
     d.add_argument("--since-days", type=float, default=14.0, help="Lookback window in days (default: 14)")
     d.add_argument("--limit", type=int, default=15, help="Max sessions to select (default: 15)")
+    d.add_argument("--explore", type=int, choices=(0, 1, 2), default=0,
+                   help="Reserve slots within the limit for low-scoring sessions")
     d.add_argument("--harness", help="Filter by harness (antigravity-t3, claude-code, codex, gemini-cli)")
     d.add_argument("--include-covered", action="store_true", help="Include already-dreamed sessions")
     d.add_argument("--json", action="store_true", help="Output JSON")
@@ -752,6 +796,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     m = sub.add_parser("mark-covered", help="Record processed session IDs and advance last_dream_at")
     m.add_argument("targets", nargs="*", help="Session keys/paths or opaque IDs (e.g. t3:<id>)")
+    m.add_argument("--incident", nargs=2, action="append", default=[], metavar=("KEY", "CAUSE"),
+                   help="Remember a reviewed session and a short cause slug for later verification")
     m.add_argument("--note", default="", help="Optional summary note for this dream run")
     m.set_defaults(func=cmd_mark_covered)
 
