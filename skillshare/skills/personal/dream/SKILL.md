@@ -37,7 +37,7 @@ Use **both** sources when available, deduplicating overlapping sessions:
 
 1. **Local transcripts across harnesses** (Claude Code, Codex, Antigravity, Gemini CLI):
    ```bash
-   python3 -B <skill_dir>/scripts/dream_harvest.py discover --since-days 14 --limit 15
+   python3 -B <skill_dir>/scripts/dream_harvest.py discover --since-days 14 --limit 30
    ```
    This automatically skips unchanged already-covered sessions, skips `[dream-run]` / `/dream` self-sessions, and ranks sessions by **friction score** (user corrections, repeated tool failures, error count, recency).
 2. **T3 Code threads (if `t3_thread_list` is available):**
@@ -46,7 +46,12 @@ Use **both** sources when available, deduplicating overlapping sessions:
    - Skip the current Dream thread itself and any earlier Dream threads.
    - Preserve each thread's exact `link` verbatim for citations.
 
-Cap deep inspection at **10–15 highest-friction sessions** per run; note deferred sessions in the report.
+Cap deep inspection at **10–15 distinct sessions total** per run across both sources. Reserve **two slots** for exploration and fill the other slots with the highest-priority friction candidates.
+
+- Fill exploration slots from recent eligible sessions outside the priority set. Prefer zero-score local sessions or completed T3 threads with few friction signals. Prefer different projects or providers when available.
+- Select exploration sessions before reading their content. If fewer than two eligible exploration candidates remain after deduplication, use the spare slots for priority candidates.
+- In each exploration session, compare the user's requested outcome with the assistant's final response or the last observable outcome. Look for understated corrections, unfinished work, and unresolved requests. Apply the same evidence and approval gates as for priority sessions.
+- Report how many exploration sessions you inspected, whether they yielded any cited friction, and how many sessions were deferred.
 
 ### Phase 3 — Harvest Failure & Correction Evidence
 
