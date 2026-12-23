@@ -478,6 +478,33 @@
       "file_hashes": {
         "SKILL.md": "sha256:9190b68440ad99be4d865c63b87939f23a362efac0776c5a67c93d1498bb5e37"
       }
+    },
+    "vendor/watch": {
+      "source": "github.com/bradautomates/claude-video/skills/watch",
+      "type": "github-subdir",
+      "group": "vendor",
+      "installed_at": "2026-12-23T08:48:51.319127115-08:00",
+      "repo_url": "https://github.com/bradautomates/claude-video.git",
+      "subdir": "skills/watch",
+      "version": "03ceb42",
+      "tree_hash": "971a4557746b7fbdefadc11023a83549ca7b7609",
+      "commit": "03ceb42f7fa2c4439aca01752118044baabffb8f",
+      "file_hashes": {
+        ".gitattributes": "sha256:0673dc00c7231dddbea81599b7e596977ec6ca1fa92b770aaf979e17a1adc4d0",
+        ".skillignore": "sha256:deb8b437cf99c00617d9ee8f9ea920289c412469f7f6e85b55baceae43c94d17",
+        "SKILL.md": "sha256:04bfa3b0d1240d5474b03869907202a3459879e9835e688149458a74320a55cb",
+        "scripts/build-skill.sh": "sha256:209155ca460d65daaf2d08c92b22701d083474a59e61d0c651d839d05f72b9d1",
+        "scripts/config.py": "sha256:3f660c726d4fcfd1e3c6fbbea4097ae1768460e2b7ce78c5c603984dcf5d2385",
+        "scripts/download.py": "sha256:aa4a01ff7fb61e05d5c97941cb9113205bc7600626ec68a732332128bd9e4fbb",
+        "scripts/frames.py": "sha256:c41071f65baf39e043c8ad8bf6895adf351e4da9ef9ce2a6237fc9e456bb2309",
+        "scripts/gemini.py": "sha256:e0f29cdfc1f64b6535b6c01a6f21e33493abc240ab18aeac2c85f2f24d3c850e",
+        "scripts/local_whisperx.py": "sha256:123155ca69e188c44e2dcd1297c52558c477ae96be6238338f4f654c04b5e9cd",
+        "scripts/runtime.py": "sha256:70f9741d7b863380840da602f9311eb118572c33e083cfdea99524bd282eadbd",
+        "scripts/setup.py": "sha256:76d6f9e94918c01b8d9bb5210bb0e253ac96d3816e2db9e8a421248bd63eac9f",
+        "scripts/transcribe.py": "sha256:ceba832c36c0dd64cab8f3ef87d0a6dcc0472d8469c30dbc9e54f73028de4c3f",
+        "scripts/watch.py": "sha256:d6996d1afab2079ddd497fbbbde772f61fd86b5e71d93e6e8c55b9311cb4af94",
+        "scripts/whisper.py": "sha256:0ea4910e093dda680267a1e99e98ccdc8d541c9e2a314260f5db90b330145ed3"
+      }
     }
   },
   "source_baselines": [
@@ -695,6 +722,12 @@
       "skills": [
         "bench/audit-variants/lean",
         "skills/security-audit"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/bradautomates/claude-video.git",
+      "skills": [
+        "skills/watch"
       ]
     }
   ]
