@@ -44,10 +44,11 @@ fi
 mkdir -p "$(dirname "$GLOW_CFG")"
 link glow/glow.yml "$GLOW_CFG"
 
-# Omarchy Hyprland bindings (uses Omarchy's Lua API, so only link on Omarchy).
+# Omarchy Hyprland overrides (uses Omarchy's Lua API, so only link on Omarchy).
 if [ -d "$HOME/.config/omarchy" ] || command -v omarchy >/dev/null 2>&1; then
   mkdir -p "$HOME/.config/hypr"
   link hypr/bindings.lua "$HOME/.config/hypr/bindings.lua"
+  link hypr/looknfeel.lua "$HOME/.config/hypr/looknfeel.lua"
 fi
 
 # NOTE: .gitconfig is intentionally NOT symlinked. Git identity is machine-specific
