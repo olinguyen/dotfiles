@@ -94,6 +94,12 @@ link .claude/CLAUDE.md "$HOME/.codex/AGENTS.md"
 link .claude/CLAUDE.md "$HOME/.gemini/config/GEMINI.md"
 link .claude/scripts/file-suggestion.sh "$HOME/.claude/file-suggestion.sh"
 
+# Kiro (and AIM's Kiro agents) load every file under ~/.kiro/steering.
+if [ -d "$HOME/.kiro" ]; then
+  mkdir -p "$HOME/.kiro/steering"
+  link .claude/CLAUDE.md "$HOME/.kiro/steering/dotfiles.md"
+fi
+
 # NOTE: .gitconfig is intentionally NOT symlinked. Git identity is machine-specific
 # (work vs personal). Set up ~/.gitconfig per machine and pull shared settings with:
 #   [include]
