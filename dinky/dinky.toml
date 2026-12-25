@@ -60,6 +60,10 @@ active-width = 4
 active-color = '#7aa2f7'
 inactive-color = '#494d6480'
 
+# Bring Ghostty to the current workspace when its backtick toggle shows it.
+[hooks]
+focus-changed = ['exec-and-forget ~/.config/dinky/ghostty-follow.sh']
+
 [focus-follows-mouse]
 enabled = false
 

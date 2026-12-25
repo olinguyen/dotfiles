@@ -39,7 +39,7 @@ New normal browser and chat windows are routed to 2 and 4. Existing windows are 
 
 ### Ghostty
 
-Ghostty floats, is never routed, and is excluded from `[follow-app-activation]`, so the backtick toggle in `ghostty/config` (`toggle_visibility`) does not make Dinky switch workspaces. Dinky cannot pin a window to every workspace. On 0.34, macOS's Dock menu (Ghostty → Options → Assign To: All Desktops) may do it; this is untested with Dinky. In the next release a floating window belongs to one workspace and is parked when you leave it.
+Ghostty floats and is never routed. Its backtick toggle in `ghostty/config` (`toggle_visibility`) shows the window on whichever workspace it was last on, and macOS's "Assign To: All Desktops" does not change that under Dinky. Instead, a `focus-changed` hook runs `ghostty-follow.sh`, which moves Ghostty's window to the workspace showing on the focused display whenever Ghostty takes focus. Ghostty is excluded from `[follow-app-activation]` so the toggle never switches workspaces. The script uses only Dinky commands, so it should keep working when Dinky drops native Spaces.
 
 ## Install / try (0.34, native Spaces)
 
@@ -56,6 +56,7 @@ if [ -e "$cfg" ] || [ -L "$cfg" ]; then
   mv -i "$cfg" "$cfg.backup.$(date +%Y%m%d-%H%M%S)" || exit 1
 fi
 ln -s "$PWD/dinky/dinky.toml" "$cfg"
+ln -s "$PWD/dinky/ghostty-follow.sh" "$HOME/.config/dinky/ghostty-follow.sh"
 
 # Mission Control: no Space switch on Cmd-Tab, and keep Space order fixed.
 defaults write com.apple.dock workspaces-auto-swoosh -bool false
@@ -108,7 +109,7 @@ To swap two windows, drag one onto the other, or use Option Shift H/J/K/L in the
 
 - [ ] `dinky doctor --config ~/.config/dinky/dinky.toml` reports 0 errors.
 - [ ] Verify workspaces 1–6, `Option+Tab` / `Option+Shift+Tab`, `Option+B`, `Ctrl+Option+Tab`, and native `Ctrl+Arrows` Mission Control.
-- [ ] Press backtick on workspaces 1, 3 and 5: verify Ghostty appears and hides cleanly, stays floating, and does not trigger a workspace switch.
+- [ ] Press backtick on workspaces 1, 3 and 5: verify Ghostty appears on the current workspace, hides cleanly, stays floating, and does not trigger a workspace switch.
 - [ ] Open new browser and chat windows; check placement and move a window across displays with `Ctrl+Option+Shift+L/H`.
 - [ ] Open 5 browser windows on workspace 2 and 3+ windows on workspace 3 to see overflow; open the laptop lid and confirm 6 moves to it.
 - [ ] Check focus borders, drag/resize, Right Option special characters (`—`, `–`), Rectangle floating (`Option+T` then `Ctrl+Option+Arrows`), and Ghostty `Cmd+S`.
@@ -119,7 +120,7 @@ Tried with Dinky 0.34 on macOS 26.7.5, laptop display only. Multi-monitor dockin
 
 ## Rollback
 
-Run `dinky enable off` and quit from its menu; this brings managed windows back. Remove only the symlink installed above (`test -L ~/.config/dinky/dinky.toml && rm ~/.config/dinky/dinky.toml`) and restore your backup if you had one. Restore the Mission Control settings:
+Run `dinky enable off` and quit from its menu; this brings managed windows back. Remove only the symlinks installed above (`for f in dinky.toml ghostty-follow.sh; do test -L ~/.config/dinky/$f && rm ~/.config/dinky/$f; done`) and restore your backup if you had one. Restore the Mission Control settings:
 
 ```sh
 defaults write com.apple.dock workspaces-auto-swoosh -bool true
