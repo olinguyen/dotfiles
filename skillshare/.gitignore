@@ -3,5 +3,5 @@
 # END SKILLSHARE MANAGED
 __pycache__/
 *.pyc
-# Private work skills: a clone of a private repo, never committed here.
-skills/work/
+# Private skill folders linked in by `skillshare link` (dotfiles-work, work repos).
+skills/_*

@@ -406,54 +406,6 @@
         "scripts/verify_problem_investigation.py": "sha256:46af101d9b2e3729cfa0d81bad77a924c4e2e7d4ef39d174c492f13d676ae57d"
       }
     },
-    "vendor/geekbot/geekbot-run": {
-      "source": "github.com/geekbot-com/geekbot-cli/skills/geekbot-run",
-      "type": "github-subdir",
-      "group": "vendor/geekbot",
-      "installed_at": "2026-12-25T22:26:50.796707914Z",
-      "repo_url": "https://github.com/geekbot-com/geekbot-cli.git",
-      "subdir": "skills/geekbot-run",
-      "version": "de49759",
-      "tree_hash": "79212d290d2a8a935fbbdd44697e8ce5af94889b",
-      "commit": "de497591aaee9036f28cd9591723291b563f891c",
-      "file_hashes": {
-        "SKILL.md": "sha256:9ac58867cc5b5580a510307da862193c604613e5e9f08feec9207f0a39bb5e9e",
-        "check-cli.sh": "sha256:8ba7806b1775062181dadb2493c4240d399cbbda47f5e8c6e984c4ff19e060ad",
-        "cli-commands.md": "sha256:26ef00ed7ac031022a544dde8441660f57c629a69ba0d228fa6116b244e9699c",
-        "error-recovery.md": "sha256:02b1f854796a5315e01c4d7be0b559f8eaf69a834264a5b79f5759ebf3f6bcc8",
-        "manager-workflows.md": "sha256:90ec1ec7fe91629a9966146fbc8fef9a0e6d5c0f53faed5f04e4e61f15e88f3b",
-        "reporter-workflows.md": "sha256:d7ae66b4d7c6f77d20760aa95e8503542e73a6c9f19a64101ddf2151fc00c507",
-        "standup-templates.json": "sha256:0dce6d1475bb69c13b74093acd979c69661c656ee998421bcb20f9e9d8a78c2c"
-      }
-    },
-    "vendor/geekbot/geekbot-setup": {
-      "source": "github.com/geekbot-com/geekbot-cli/skills/geekbot-setup",
-      "type": "github-subdir",
-      "group": "vendor/geekbot",
-      "installed_at": "2026-12-25T22:26:50.828255217Z",
-      "repo_url": "https://github.com/geekbot-com/geekbot-cli.git",
-      "subdir": "skills/geekbot-setup",
-      "version": "de49759",
-      "tree_hash": "62b45ed384235eba3a1fc0e72f67d6f8685d3aba",
-      "commit": "de497591aaee9036f28cd9591723291b563f891c",
-      "file_hashes": {
-        "SKILL.md": "sha256:461e3189e65890acca691b8c4e96d9088dbfc750210ef2c8413471c1c70a3685"
-      }
-    },
-    "vendor/geekbot/geekbot-status": {
-      "source": "github.com/geekbot-com/geekbot-cli/skills/geekbot-status",
-      "type": "github-subdir",
-      "group": "vendor/geekbot",
-      "installed_at": "2026-12-25T22:26:50.851598869Z",
-      "repo_url": "https://github.com/geekbot-com/geekbot-cli.git",
-      "subdir": "skills/geekbot-status",
-      "version": "de49759",
-      "tree_hash": "ac98f63896decaa53a91d9004245d5ed0f436ce4",
-      "commit": "de497591aaee9036f28cd9591723291b563f891c",
-      "file_hashes": {
-        "SKILL.md": "sha256:0e7b7417e6926d0547e7d33fd949893067f87e2e1f8f6baf33ebb6cb137a948e"
-      }
-    },
     "vendor/impeccable": {
       "source": "https://github.com/pbakaus/impeccable/tree/main/plugin/skills/impeccable",
       "type": "github-subdir",
@@ -1172,17 +1124,6 @@
       "repo_url": "https://github.com/cathrynlavery/diagram-design.git",
       "skills": [
         "skills/diagram-design"
-      ]
-    },
-    {
-      "repo_url": "https://github.com/geekbot-com/geekbot-cli.git",
-      "skills": [
-        "plugins/geekbot/skills/geekbot-run",
-        "plugins/geekbot/skills/geekbot-setup",
-        "plugins/geekbot/skills/geekbot-status",
-        "skills/geekbot-run",
-        "skills/geekbot-setup",
-        "skills/geekbot-status"
       ]
     },
     {

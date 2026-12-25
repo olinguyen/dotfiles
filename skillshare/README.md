@@ -10,7 +10,8 @@ Each skill has exactly one owner, so nothing is installed twice.
 | :--- | :--- | :--- | :--- |
 | Team / Amazon agents and skills | AIM packages | `aim` only; skillshare never touches them | Work |
 | Personal skills, public | `skills/personal/`, `skills/vendor/` | skillshare | All |
-| Personal skills, work-only | `skills/work/` — a clone of a private repo, gitignored here | skillshare | Work (absent elsewhere) |
+| Personal skills, work-only | `dotfiles-work/skills/` (private repo), linked in as `skills/_work` | skillshare | Work (absent elsewhere) |
+| Skills owned by a work repo | a repo's `.claude/skills`, linked in as `skills/_<repo>` | skillshare | Work |
 | Plugins with hooks, MCP or subagents | Native Claude plugin, declared under `plugins:` | `skillshare sync --plugins` | All |
 
 Skill-only plugins go through `skillshare install`, not the Claude marketplace, so they reach every agent. If a skill exists in both skillshare and AIM, exclude it from the target AIM already serves (see the `kiro` target).
@@ -50,7 +51,13 @@ Target `include`/`exclude` patterns match the flat name (source path joined with
    ./symlink-dotfiles.sh --agents-only
    ```
    *(If you sign into Antigravity in T3 Code after running this, re-run `./symlink-dotfiles.sh --agents-only` once so the new T3 profile gets the `GEMINI.md` and `skills` symlinks.)*
-3. Verify:
+3. On a work machine, link the private skill folders (the `skills/_*` links are gitignored):
+   ```bash
+   skillshare link ~/workspace/personal/dotfiles-work/skills --name _work --enable -g
+   skillshare link <work-repo>/.claude/skills --name _<repo> -g   # repo-owned skills, if any
+   skillshare sync --all -g
+   ```
+4. Verify:
    ```bash
    skillshare status --no-tui
    skillshare doctor

@@ -6,8 +6,6 @@ sources:
 
 mode: merge
 
-preserve_tilde_on_save: true
-
 targets:
   antigravity:
     skills:
@@ -38,6 +36,16 @@ targets:
     skills:
       path: ~/.agents/skills
       target_naming: standard
+
+plugins:
+  version: 2
+  packages:
+    impeccable:
+      bindings:
+        claude:
+          imported: true
+          native: impeccable@impeccable
+          marketplace: pbakaus/impeccable
 
 ignore:
   - .DS_Store
@@ -72,12 +80,6 @@ bundles:
         - correct
         - ketchup
 
-plugins:
-  version: 2
-  packages:
-    impeccable:
-      bindings:
-        claude:
-          imported: true
-          native: impeccable@impeccable
-          marketplace: pbakaus/impeccable
+follow_source_links: true
+
+preserve_tilde_on_save: true
