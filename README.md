@@ -130,12 +130,11 @@ dotfiles/
 
 ## Private Config
 
-For machine-specific or work config, create:
-```
-~/.config/fish.private/
-├── conf.d/
-│   └── work.fish
-└── functions/
-```
+Every config here works on its own and loads a private layer only if it exists. On work machines a separate private repo supplies that layer with its own `link.sh`:
 
-These are automatically sourced by fish if present.
+| Public config | Loads if present |
+|---|---|
+| `fish/config.fish` | `~/.config/fish.private/{conf.d,functions}` |
+| `.tmux.conf` | `~/.tmux.private.conf` |
+| `.claude/CLAUDE.md` (agent rules) | Claude: `~/.claude/rules/*.md`; Kiro: `~/.kiro/steering/*.md` |
+| `skillshare/` (agent skills) | Folders linked in as `skillshare/skills/_*` (gitignored), see [skillshare/README.md](skillshare/README.md) |
