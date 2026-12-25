@@ -27,10 +27,13 @@ Cross-provider AI coding agent skills and agents managed by [skillshare](https:/
    # or on macOS / Homebrew:
    # brew install runkids/tap/skillshare
    ```
-2. Link dotfiles (links `~/.config/skillshare/{config.yaml,skills,agents}` and runs `skillshare sync --all -g`):
+2. Link dotfiles (links `~/.config/skillshare/{config.yaml,skills,agents}`, global agent instructions `.claude/CLAUDE.md` to `~/.agents/AGENTS.md`, `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/config/GEMINI.md`, runs `skillshare sync --all -g`, and links `GEMINI.md` + `skills` into any initialized T3 Code Antigravity profiles under `~/.t3/userdata/providers/antigravity/*/config/`):
    ```bash
    ./symlink-dotfiles.sh
+   # or on a headless/minimal machine without shell/editor configs:
+   ./symlink-dotfiles.sh --agents-only
    ```
+   *(If you sign into Antigravity in T3 Code after running this, re-run `./symlink-dotfiles.sh --agents-only` once so the new T3 profile gets the `GEMINI.md` and `skills` symlinks.)*
 3. Verify:
    ```bash
    skillshare status --no-tui
@@ -86,4 +89,4 @@ Enable **Settings → Labs → MCP gateway**, then add these in **Settings → T
 | `parallel` | HTTP | `https://mcp.parallel.ai/mcp` |
 | `google-workspace` | stdio | Command: `uvx`, Args: `workspace-mcp --tool-tier core`, Env: `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `OAUTHLIB_INSECURE_TRANSPORT=1` |
 
-*(Reuse the same Google Cloud Desktop OAuth Client ID/Secret from your password manager across machines; complete the browser sign-in once on first use. On non-Omarchy machines, copy the `## Research & Docs` rules from `.claude/CLAUDE.md` into your global `~/.agents/AGENTS.md` or `~/.claude/CLAUDE.md` so agents prefer `parallel` and `deepwiki` MCPs over built-in search/cloning.)*
+*(Reuse the same Google Cloud Desktop OAuth Client ID/Secret from your password manager across machines; complete the browser sign-in once on first use. Global agent rules — including `## Research & Docs` — are linked automatically from `.claude/CLAUDE.md` by `./symlink-dotfiles.sh`.)*
