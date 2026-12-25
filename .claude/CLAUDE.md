@@ -5,6 +5,7 @@
 - Keep changes tightly scoped to the request — don't refactor unrelated code or touch pre-existing uncommitted files.
 - Run the relevant build, test, or check command after edits and report exact results; don't claim a fix works without verifying it.
 - Prefer built-in file/search tools; when shell pipelines are needed, `fd`, `rg`, `sd`, `jq`, and `gh` are installed.
+- **Browser automation:** use `playwright-cli` if installed. Run `playwright-cli --help` first; it lists the commands and the path to its full guide.
 
 ## Research & Docs
 
