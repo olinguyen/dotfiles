@@ -12,8 +12,8 @@ Read broadly across the vault and generate a synthesis wiki page on a given topi
 
 Locate the vault root using `$OBSIDIAN_VAULT` if set, otherwise check `~/Documents/Obsidian-Vault` (or query via `obsidian-cli`). Before starting, inspect:
 - `<vault>/AGENTS.md` for vault conventions
-- `<vault>/Knowledge/Papers/` for available paper notes
-- `<vault>/Ideas/Ideas MOC.md` for available ideas
+- `<vault>/Knowledge/Papers/` (or `Papers.base`) for available paper notes
+- `<vault>/Ideas/` (or `obsidian base:query path="Ideas/Ideas.base"`) for available ideas
 - `<vault>/Projects/` (`*MOC*`) for project MOCs
 
 ## Instructions

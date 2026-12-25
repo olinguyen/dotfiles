@@ -76,11 +76,10 @@ For each approved batch:
 
 ### Step 6: Update MOCs
 
-After all moves are complete, update relevant MOCs:
-- `Ideas/Ideas MOC.md` for new Ideas
+After all moves are complete, update relevant curated MOCs / project READMEs:
 - `Knowledge/Tools/Tools MOC.md` for new tool docs
 - `Knowledge/AI & ML/AI & ML MOC.md` for new ML references
-- Any project MOCs that gained new files
+- Any project `README.md` or curated MOC section that gained new files (no need to manually list `#type/idea` notes in `Ideas MOC.md` — `Ideas.base` indexes them automatically)
 
 ### Step 7: Report
 

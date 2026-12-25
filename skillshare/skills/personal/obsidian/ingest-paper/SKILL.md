@@ -12,8 +12,8 @@ Process a research paper and integrate it into the Obsidian vault knowledge syst
 
 Locate the vault root using `$OBSIDIAN_VAULT` if set, otherwise check `~/Documents/Obsidian-Vault` (or query via `obsidian-cli`). Before starting, read:
 - `<vault>/AGENTS.md` for vault conventions
-- `<vault>/Knowledge/Papers/` for existing paper notes
-- `<vault>/Ideas/Ideas MOC.md` for existing atomic ideas
+- `<vault>/Knowledge/Papers/` (or `obsidian base:query path="Knowledge/Papers/Papers.base"`) for existing paper notes
+- `<vault>/Ideas/` (or `obsidian base:query path="Ideas/Ideas.base"`) for existing atomic ideas
 
 ## Instructions
 
@@ -117,9 +117,8 @@ Source: [[{Paper Title}]]
 
 ### Step 5: Update MOCs
 
-- Add the paper to `Knowledge/AI & ML/AI & ML MOC.md` under the appropriate section
-- If it's a safety paper, also add to `Projects/LLM Safety Research/LLM Safety Research MOC.md` under Literature
-- Add any new Ideas to `Ideas/Ideas MOC.md`
+- Add the paper (with a concise 1-line takeaway) to `Knowledge/AI & ML/AI & ML MOC.md` under the appropriate section
+- Do **not** manually append bare links to `Ideas/Ideas MOC.md` or `Projects/LLM Safety Research/LLM Safety Research MOC.md` — both embed live Bases (`Ideas.base` and `Papers.base`) and update automatically as long as frontmatter tags (`type/idea`, `type/reference`, `safety`, `status/hypothesis` or `status/validated`) are set properly
 
 ### Step 6: Surface connections
 
