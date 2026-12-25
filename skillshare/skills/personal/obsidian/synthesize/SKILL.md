@@ -10,10 +10,10 @@ Read broadly across the vault and generate a synthesis wiki page on a given topi
 
 ## Vault context
 
-Locate the vault root using `$OBSIDIAN_VAULT` if set, otherwise check `~/Documents/Obsidian-Vault` (or query via `obsidian-cli`). Before starting, inspect:
+Locate the vault root using `$OBSIDIAN_VAULT` if set, otherwise check `~/Documents/Obsidian-Vault/Main` (or `~/Documents/Obsidian-Vault`, or query via `obsidian-cli`). On headless hosts without the Obsidian desktop app/`obsidian` CLI, read and search files directly on disk. Before starting, inspect:
 - `<vault>/AGENTS.md` for vault conventions
 - `<vault>/Knowledge/Papers/` (or `Papers.base`) for available paper notes
-- `<vault>/Ideas/` (or `obsidian base:query path="Ideas/Ideas.base"`) for available ideas
+- `<vault>/Ideas/` (or `obsidian base:query path="Ideas/Ideas.base"` when desktop CLI is available) for available ideas
 - `<vault>/Projects/` (`*MOC*`) for project MOCs
 
 ## Instructions
@@ -23,14 +23,14 @@ The user has asked you to synthesize notes on: `$ARGUMENTS`
 ### Step 1: Gather sources
 
 Search the vault broadly for relevant content:
-- Use the `obsidian-cli` skill's search command to find notes semantically related to the topic
+- Use the `obsidian-cli` skill's search command when available (or direct vault grep on headless hosts) to find notes related to the topic
 - Read paper notes in `Knowledge/Papers/` that relate to the topic
 - Read atomic ideas in `Ideas/` that connect
 - Read project notes in `Projects/` if the topic relates to active work
 - Read reference material in `Knowledge/` (AI & ML, LLM Infra, Tools)
 - Check MOC files for links you might have missed
 
-Use both `obsidian-cli` search and Grep to cast a wide net — synthesis value comes from connecting things the user hasn't connected yet.
+Use both `obsidian-cli` search (when available) and Grep to cast a wide net — synthesis value comes from connecting things the user hasn't connected yet.
 
 ### Step 2: Analyze connections
 

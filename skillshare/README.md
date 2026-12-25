@@ -90,3 +90,18 @@ Enable **Settings → Labs → MCP gateway**, then add these in **Settings → T
 | `google-workspace` | stdio | Command: `uvx`, Args: `workspace-mcp --tool-tier core`, Env: `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `OAUTHLIB_INSECURE_TRANSPORT=1` |
 
 *(Reuse the same Google Cloud Desktop OAuth Client ID/Secret from your password manager across machines; complete the browser sign-in once on first use. Global agent rules — including `## Research & Docs` — are linked automatically from `.claude/CLAUDE.md` by `./symlink-dotfiles.sh`.)*
+
+## Obsidian Headless Sync (Linux Servers)
+
+On headless Linux servers (without the Obsidian desktop app), sync your vault with [Obsidian Headless](https://help.obsidian.md/headless) (`ob`, requires Node.js 22+):
+
+```bash
+npm install -g obsidian-headless --allow-scripts=better-sqlite3
+# If global npm bin isn't on PATH, symlink `ob` into ~/.local/bin/ob
+ob login
+mkdir -p ~/Documents/Obsidian-Vault/Main
+ob sync-setup --vault Main --path ~/Documents/Obsidian-Vault/Main --device-name "$(hostname -s)"
+ob sync --path ~/Documents/Obsidian-Vault/Main
+```
+
+Run `ob sync --path ~/Documents/Obsidian-Vault/Main --continuous` as a `systemd --user` service (with `loginctl enable-linger "$USER"`) and export `OBSIDIAN_VAULT=~/Documents/Obsidian-Vault/Main` in `~/.config/environment.d/20-obsidian.conf` so synced Obsidian skills find the vault automatically.

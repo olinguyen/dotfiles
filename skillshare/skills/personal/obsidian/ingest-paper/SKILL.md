@@ -10,10 +10,10 @@ Process a research paper and integrate it into the Obsidian vault knowledge syst
 
 ## Vault context
 
-Locate the vault root using `$OBSIDIAN_VAULT` if set, otherwise check `~/Documents/Obsidian-Vault` (or query via `obsidian-cli`). Before starting, read:
+Locate the vault root using `$OBSIDIAN_VAULT` if set, otherwise check `~/Documents/Obsidian-Vault/Main` (or `~/Documents/Obsidian-Vault`, or query via `obsidian-cli`). On headless hosts without the Obsidian desktop app/`obsidian` CLI, read and search files directly on disk. Before starting, read:
 - `<vault>/AGENTS.md` for vault conventions
-- `<vault>/Knowledge/Papers/` (or `obsidian base:query path="Knowledge/Papers/Papers.base"`) for existing paper notes
-- `<vault>/Ideas/` (or `obsidian base:query path="Ideas/Ideas.base"`) for existing atomic ideas
+- `<vault>/Knowledge/Papers/` (or `obsidian base:query path="Knowledge/Papers/Papers.base"` when desktop CLI is available) for existing paper notes
+- `<vault>/Ideas/` (or `obsidian base:query path="Ideas/Ideas.base"` when desktop CLI is available) for existing atomic ideas
 
 ## Instructions
 
@@ -122,7 +122,7 @@ Source: [[{Paper Title}]]
 
 ### Step 6: Surface connections
 
-Use the `obsidian-cli` skill's search command to find related notes across the vault beyond what's in the MOCs. Then tell the user:
+Use the `obsidian-cli` skill's search command when available (or direct vault grep on headless hosts) to find related notes across the vault beyond what's in the MOCs. Then tell the user:
 - Which existing papers in the vault relate to this one (and how)
 - Whether this paper contradicts, supports, or extends existing notes
 - Potential follow-up papers to read based on the citations
