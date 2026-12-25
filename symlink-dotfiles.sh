@@ -106,8 +106,10 @@ fi
 # T3 Code runs each Antigravity provider with an isolated --gemini-dir under
 # ~/.t3/userdata/providers/antigravity/<hash>/, so link global rules and
 # synced skills into every initialized profile's config/ directory.
-T3_AGY_DIR="${T3CODE_HOME:-$HOME/.t3}/userdata/providers/antigravity"
-if [ -d "$T3_AGY_DIR" ]; then
+# The Amazon build of T3 Code keeps its home under ~/.local/state/t3code-amazon.
+for T3_HOME in "${T3CODE_HOME:-$HOME/.t3}" "$HOME/.local/state/t3code-amazon/t3-home"; do
+  T3_AGY_DIR="$T3_HOME/userdata/providers/antigravity"
+  [ -d "$T3_AGY_DIR" ] || continue
   for profile in "$T3_AGY_DIR"/*/; do
     [ -d "$profile" ] || continue
     profile="${profile%/}"
@@ -116,6 +118,6 @@ if [ -d "$T3_AGY_DIR" ]; then
       link_path "$HOME/.gemini/config/skills" "$profile/config/skills"
     fi
   done
-fi
+done
 
 echo "Dotfiles linked successfully!"

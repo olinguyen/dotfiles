@@ -6,6 +6,8 @@ sources:
 
 mode: merge
 
+preserve_tilde_on_save: true
+
 targets:
   antigravity:
     skills:
@@ -15,6 +17,23 @@ targets:
     skills:
       path: ~/.claude/skills
       target_naming: standard
+      # Claude gets impeccable from its native plugin (hooks + subagents).
+      # Patterns match the flat name (source path joined with __).
+      exclude:
+        - '*impeccable'
+  kiro:
+    skills:
+      # Read by kiro-cli and KiroCrew. Copy, since kiro-cli may skip symlinked skill dirs.
+      path: ~/.kiro/skills
+      mode: copy
+      target_naming: standard
+      # AIM already publishes skills with these names to Kiro.
+      # Patterns match the flat name (source path joined with __).
+      exclude:
+        - '*pr-description'
+        - '*correct'
+        - '*unslop'
+        - '*why'
   universal:
     skills:
       path: ~/.agents/skills
@@ -52,3 +71,13 @@ bundles:
         - blast-radius
         - correct
         - ketchup
+
+plugins:
+  version: 2
+  packages:
+    impeccable:
+      bindings:
+        claude:
+          imported: true
+          native: impeccable@impeccable
+          marketplace: pbakaus/impeccable

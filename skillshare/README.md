@@ -2,6 +2,19 @@
 
 Cross-provider AI coding agent skills and agents managed by [skillshare](https://github.com/runkids/skillshare) (`mode: merge`, `target_naming: standard`, preserving system/distro skills like Omarchy).
 
+## Who Publishes What
+
+Each skill has exactly one owner, so nothing is installed twice.
+
+| Kind | Lives in | Published by | Machines |
+| :--- | :--- | :--- | :--- |
+| Team / Amazon agents and skills | AIM packages | `aim` only; skillshare never touches them | Work |
+| Personal skills, public | `skills/personal/`, `skills/vendor/` | skillshare | All |
+| Personal skills, work-only | `skills/work/` — a clone of a private repo, gitignored here | skillshare | Work (absent elsewhere) |
+| Plugins with hooks, MCP or subagents | Native Claude plugin, declared under `plugins:` | `skillshare sync --plugins` | All |
+
+Skill-only plugins go through `skillshare install`, not the Claude marketplace, so they reach every agent. If a skill exists in both skillshare and AIM, exclude it from the target AIM already serves (see the `kiro` target).
+
 ## Layout
 
 - `global-config.yaml` → symlinked to `~/.config/skillshare/config.yaml` (keep `~/` paths portable across macOS and Linux)
@@ -18,6 +31,9 @@ Cross-provider AI coding agent skills and agents managed by [skillshare](https:/
 - `universal` (`~/.agents/skills`) — Codex, OpenCode, Pi, Gemini, Cursor
 - `claude` (`~/.claude/skills`, `~/.claude/agents`) — Claude Code
 - `antigravity` (`~/.gemini/config/skills`) — Antigravity in T3 Code
+- `kiro` (`~/.kiro/skills`, copy mode) — kiro-cli and KiroCrew
+
+Target `include`/`exclude` patterns match the flat name (source path joined with `__`, e.g. `vendor__impeccable`), so use globs like `'*impeccable'`.
 
 ## Setup on a New Machine
 

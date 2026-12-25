@@ -3,3 +3,5 @@
 # END SKILLSHARE MANAGED
 __pycache__/
 *.pyc
+# Private work skills: a clone of a private repo, never committed here.
+skills/work/

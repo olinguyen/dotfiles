@@ -16,6 +16,34 @@
         "SKILL.md": "sha256:1cddd028d24ece48cd538fc1d84e49f5922dc8d04ee88caf12666b0557575e09"
       }
     },
+    "vendor/dashboard-design": {
+      "source": "github.com/abdiraimov-otabek/dashboard-design-skill/skills/dashboard-design",
+      "type": "github-subdir",
+      "group": "vendor",
+      "installed_at": "2026-12-25T22:26:51.966362514Z",
+      "repo_url": "https://github.com/abdiraimov-otabek/dashboard-design-skill.git",
+      "subdir": "skills/dashboard-design",
+      "version": "16253ae",
+      "tree_hash": "033e50e943be669cee1d36e9d2687a284b01d666",
+      "commit": "16253ae8fdb9a04c397baa3f58afc1de90b82d06",
+      "file_hashes": {
+        "SKILL.md": "sha256:1d7b903074315b084d1b38987488db5e6c913986c65db90b19f2f96bbb99754b",
+        "references/case-study-datafast.md": "sha256:62c018b049f84099e1ca346d9b0b79abdc5a0e3646bbce9e2fd9a98c079d66f7",
+        "references/case-study-school-dashboard.md": "sha256:8433e5882177cf500ddf7e6efdba628764f0f0b78aefe8611e1c908129163c13",
+        "references/components.md": "sha256:9b14ae4107511386032cb86092a4f181ec969e00120fa740c6c63dcc8e17cae8",
+        "references/inspiration.md": "sha256:e6fe2edf0ea46fdd64be9bee51c8d773d43376617bd7c8f10283016e29bbb9f2",
+        "references/layout-ideas.md": "sha256:ec966f9394f8de72cbaf8b788dd0335ece6b14d58905f073412ec3651ebf006e",
+        "references/layout.md": "sha256:7fb2a5b9c0e153ff3209e1fdaccf944fc303eeaf82c3fcca937083a98d0faf61",
+        "references/motion.md": "sha256:ee436545ce671ff94833520156472796c10abb465da028beb9f8f0021c12cf1c",
+        "references/perception.md": "sha256:3fb8c857828f4f2cbd2680ff4c21bc5550cc2f8cfd9661010a038d6b4e72493a",
+        "references/playbooks.md": "sha256:a5ab924630a533e0420e72656db51b44843a7792909d6e3dd5f925bb2080f3c5",
+        "references/qa.md": "sha256:29b0c6b8609ef82d77618e310ab0c1ce1d4d304f91b63c843a10d3ab35e6596b",
+        "references/snippets.md": "sha256:227b77834f7fe6f90c485d2019d96f91913f5260f138b4fa65a7d46afd56f0ff",
+        "references/sources.md": "sha256:6f831b9fd52f36b1855461e136ebfcf01c3cc666fe3f4e33e8f88670f36469f2",
+        "references/swiftui.md": "sha256:3b07eabe3665fea39f3a66ec9829c5e0831b9c572737eae644b5c135c3b0deca",
+        "references/tokens.md": "sha256:adea7d6215915fce1310b32cb015334c06d0e92aeff8782c3c43a90186486b43"
+      }
+    },
     "vendor/diagram-design": {
       "source": "github.com/cathrynlavery/diagram-design/skills/diagram-design",
       "type": "github-subdir",
@@ -376,6 +404,54 @@
         "scripts/self_check.py": "sha256:6da7988d442a4d74720ad74f1c1444068d34da8504c447ba6fd7b119f6c3b412",
         "scripts/verify_geometry.py": "sha256:e0ad60538977dfc0e3d81ba35aa1cd2626b06b34983da8d54b660ff0390b8526",
         "scripts/verify_problem_investigation.py": "sha256:46af101d9b2e3729cfa0d81bad77a924c4e2e7d4ef39d174c492f13d676ae57d"
+      }
+    },
+    "vendor/geekbot/geekbot-run": {
+      "source": "github.com/geekbot-com/geekbot-cli/skills/geekbot-run",
+      "type": "github-subdir",
+      "group": "vendor/geekbot",
+      "installed_at": "2026-12-25T22:26:50.796707914Z",
+      "repo_url": "https://github.com/geekbot-com/geekbot-cli.git",
+      "subdir": "skills/geekbot-run",
+      "version": "de49759",
+      "tree_hash": "79212d290d2a8a935fbbdd44697e8ce5af94889b",
+      "commit": "de497591aaee9036f28cd9591723291b563f891c",
+      "file_hashes": {
+        "SKILL.md": "sha256:9ac58867cc5b5580a510307da862193c604613e5e9f08feec9207f0a39bb5e9e",
+        "check-cli.sh": "sha256:8ba7806b1775062181dadb2493c4240d399cbbda47f5e8c6e984c4ff19e060ad",
+        "cli-commands.md": "sha256:26ef00ed7ac031022a544dde8441660f57c629a69ba0d228fa6116b244e9699c",
+        "error-recovery.md": "sha256:02b1f854796a5315e01c4d7be0b559f8eaf69a834264a5b79f5759ebf3f6bcc8",
+        "manager-workflows.md": "sha256:90ec1ec7fe91629a9966146fbc8fef9a0e6d5c0f53faed5f04e4e61f15e88f3b",
+        "reporter-workflows.md": "sha256:d7ae66b4d7c6f77d20760aa95e8503542e73a6c9f19a64101ddf2151fc00c507",
+        "standup-templates.json": "sha256:0dce6d1475bb69c13b74093acd979c69661c656ee998421bcb20f9e9d8a78c2c"
+      }
+    },
+    "vendor/geekbot/geekbot-setup": {
+      "source": "github.com/geekbot-com/geekbot-cli/skills/geekbot-setup",
+      "type": "github-subdir",
+      "group": "vendor/geekbot",
+      "installed_at": "2026-12-25T22:26:50.828255217Z",
+      "repo_url": "https://github.com/geekbot-com/geekbot-cli.git",
+      "subdir": "skills/geekbot-setup",
+      "version": "de49759",
+      "tree_hash": "62b45ed384235eba3a1fc0e72f67d6f8685d3aba",
+      "commit": "de497591aaee9036f28cd9591723291b563f891c",
+      "file_hashes": {
+        "SKILL.md": "sha256:461e3189e65890acca691b8c4e96d9088dbfc750210ef2c8413471c1c70a3685"
+      }
+    },
+    "vendor/geekbot/geekbot-status": {
+      "source": "github.com/geekbot-com/geekbot-cli/skills/geekbot-status",
+      "type": "github-subdir",
+      "group": "vendor/geekbot",
+      "installed_at": "2026-12-25T22:26:50.851598869Z",
+      "repo_url": "https://github.com/geekbot-com/geekbot-cli.git",
+      "subdir": "skills/geekbot-status",
+      "version": "de49759",
+      "tree_hash": "ac98f63896decaa53a91d9004245d5ed0f436ce4",
+      "commit": "de497591aaee9036f28cd9591723291b563f891c",
+      "file_hashes": {
+        "SKILL.md": "sha256:0e7b7417e6926d0547e7d33fd949893067f87e2e1f8f6baf33ebb6cb137a948e"
       }
     },
     "vendor/impeccable": {
@@ -1096,6 +1172,23 @@
       "repo_url": "https://github.com/cathrynlavery/diagram-design.git",
       "skills": [
         "skills/diagram-design"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/geekbot-com/geekbot-cli.git",
+      "skills": [
+        "plugins/geekbot/skills/geekbot-run",
+        "plugins/geekbot/skills/geekbot-setup",
+        "plugins/geekbot/skills/geekbot-status",
+        "skills/geekbot-run",
+        "skills/geekbot-setup",
+        "skills/geekbot-status"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/abdiraimov-otabek/dashboard-design-skill.git",
+      "skills": [
+        "skills/dashboard-design"
       ]
     }
   ]
