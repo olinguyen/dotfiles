@@ -91,6 +91,11 @@ run = 'move-window-to-workspace 4'
 app-id = 'com.apple.systempreferences'
 run = 'layout floating'
 
+# VPN client: a small status window that shouldn't take a tile.
+[[rules]]
+app-id = 'com.cisco.secureclient.gui'
+run = 'layout floating'
+
 # Left Option drives Dinky bindings; Right Option keeps typing macOS symbols/accents.
 [modifiers]
 alt = 'left'
