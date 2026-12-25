@@ -17,3 +17,7 @@
 - Lead with the main point in 1-3 sentences. Keep explanations, drafts and review comments short by default; expand only when asked.
 - For designs, reports and analyses, show a table, chart or HTML preview page before prose. First drafts hold only what I need to decide.
 - Avoid introducing jargon (e.g. 'effective reviews', 'resample sessions') without a plain-language definition.
+
+## Pull requests
+
+- Propose the fewest PRs that stay reviewable, one by default. Ask before splitting further.
