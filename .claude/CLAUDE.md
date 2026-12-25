@@ -11,7 +11,8 @@
 
 - **Library/framework API docs:** prefer `context7` MCP over guessing or generic search.
 - **Public GitHub repo internals/architecture:** prefer `deepwiki` MCP — call `read_wiki_structure` first (~0.5s), then `ask_wiki_question` for deeper cross-file questions instead of cloning locally.
-- **Open-web research, reviews, comparisons, and page fetches:** prefer `parallel:web_search` and `parallel:web_fetch` over built-in web tools. Parallel is a third party that may keep queries, so send it only public information — never private code, data, names or URLs.
+- **Open-web research, reviews, comparisons, and page fetches:** prefer `parallel:web_search` and `parallel:web_fetch` over built-in web tools.
+- **Privacy:** `context7`, `deepwiki` and Parallel are third parties that may keep queries, so send them only public information — never private code, data, names or URLs.
 
 ## Communication style
 
