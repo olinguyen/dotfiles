@@ -3,11 +3,14 @@
 # Inspired by Mikkel Malmberg's Dinky demo and the AeroSpace draft (#3).
 start-at-login = false
 workspaces = 6
-follow-space-order = false
 default-layout = 'accordion'
 default-tiling = true
-# Keep native Cmd-Tab/Dock behaviour and don't require changing macOS preferences.
-follow-app-activation = false
+
+# Follow Cmd-Tab and Dock clicks to an app's workspace, except Ghostty so its
+# backtick overlay does not pull focus to another workspace.
+[follow-app-activation]
+enabled = true
+exclude-apps = ['com.mitchellh.ghostty']
 
 # Left = doing, right = glancing, laptop = ambient.
 # 1: code. Dynamic tiling at the desk, accordion on the laptop.
@@ -65,9 +68,9 @@ enabled = false
 [drag]
 placeholders = true
 
-# Ghostty: float, never route to a workspace. Pair with macOS Dock > Ghostty >
-# Options > Assign To: All Desktops so the backtick toggle (ghostty/config)
-# shows it over whichever workspace is current, without a Space switch.
+# Ghostty: float, never route to a workspace. Excluded from follow-app-activation
+# above so the backtick toggle (ghostty/config) can show/hide it without pulling
+# focus to another workspace.
 [[rules]]
 app-id = 'com.mitchellh.ghostty'
 run = 'layout floating'
@@ -88,8 +91,14 @@ run = 'move-window-to-workspace 4'
 app-id = 'com.apple.systempreferences'
 run = 'layout floating'
 
-# Keep Command shortcuts, Ghostty's Cmd-S leader, and its global grave-accent
-# visibility toggle untouched. Option bindings take over their typed characters.
+# Left Option drives Dinky bindings; Right Option keeps typing macOS symbols/accents.
+[modifiers]
+alt = 'left'
+
+# Omarchy-aligned Option bindings (Super -> Left Option).
+# Leaves Command shortcuts, Option+Arrow word nav, Ctrl+Arrow Mission Control,
+# Ctrl+Option+Arrow Rectangle snaps, Ghostty's Cmd-S leader & backtick toggle,
+# and tmux bindings untouched.
 [mode.main]
 alt-h = 'focus left --boundaries all-monitors-outer-frame'
 alt-j = 'focus down --boundaries-action wrap-around-the-workspace'
@@ -100,31 +109,50 @@ alt-shift-j = 'move down'
 alt-shift-k = 'move up'
 alt-shift-l = 'move right'
 
-ctrl-left = 'workspace prev'
-ctrl-right = 'workspace next'
+# Workspaces: switch, move & follow (Omarchy Super+Shift+N), or move silently
+# (Omarchy Super+Shift+Alt+N -> Ctrl+Option+Shift+N).
 alt-1 = 'workspace 1'
 alt-2 = 'workspace 2'
 alt-3 = 'workspace 3'
 alt-4 = 'workspace 4'
 alt-5 = 'workspace 5'
 alt-6 = 'workspace 6'
-alt-shift-1 = 'move-window-to-workspace 1'
-alt-shift-2 = 'move-window-to-workspace 2'
-alt-shift-3 = 'move-window-to-workspace 3'
-alt-shift-4 = 'move-window-to-workspace 4'
-alt-shift-5 = 'move-window-to-workspace 5'
-alt-shift-6 = 'move-window-to-workspace 6'
-alt-tab = 'workspace-back-and-forth'
-alt-shift-tab = 'move-window-to-display next --follow'
-alt-n = 'focus-monitor next'
+alt-shift-1 = 'move-window-to-workspace 1 --follow'
+alt-shift-2 = 'move-window-to-workspace 2 --follow'
+alt-shift-3 = 'move-window-to-workspace 3 --follow'
+alt-shift-4 = 'move-window-to-workspace 4 --follow'
+alt-shift-5 = 'move-window-to-workspace 5 --follow'
+alt-shift-6 = 'move-window-to-workspace 6 --follow'
+ctrl-alt-shift-1 = 'move-window-to-workspace 1'
+ctrl-alt-shift-2 = 'move-window-to-workspace 2'
+ctrl-alt-shift-3 = 'move-window-to-workspace 3'
+ctrl-alt-shift-4 = 'move-window-to-workspace 4'
+ctrl-alt-shift-5 = 'move-window-to-workspace 5'
+ctrl-alt-shift-6 = 'move-window-to-workspace 6'
 
-alt-slash = 'layout tiles accordion'
+alt-tab = 'workspace next'
+alt-shift-tab = 'workspace prev'
+alt-b = 'workspace-back-and-forth'
+
+# Monitors: matches Omarchy Ctrl+Alt+Tab and Super+Shift+Ctrl+Dir without
+# colliding with Rectangle's Ctrl+Option+Arrows.
+ctrl-alt-tab = 'focus-monitor next'
+ctrl-alt-shift-tab = 'focus-monitor prev'
+ctrl-alt-shift-l = 'move-window-to-display next --follow'
+ctrl-alt-shift-h = 'move-window-to-display prev --follow'
+
+# Layouts & sizing: matches Omarchy Super+G (group/accordion), T, F, -/=.
+alt-g = 'layout tiles accordion'
+alt-shift-g = 'flatten-workspace-tree'
+alt-slash = 'layout horizontal vertical'
 alt-shift-slash = 'workspace-layout dwindle master scrolling'
 alt-t = 'layout floating tiling'
 alt-f = 'fullscreen'
 alt-minus = 'resize smart -50'
 alt-equal = 'resize smart +50'
-alt-shift-g = 'flatten-workspace-tree'
+alt-shift-minus = 'resize height -50'
+alt-shift-equal = 'resize height +50'
+
 alt-shift-r = 'reload-config'
 alt-shift-semicolon = 'mode service'
 
@@ -134,10 +162,10 @@ r = ['flatten-workspace-tree', 'mode main']
 f = ['layout floating tiling', 'mode main']
 b = ['balance-sizes', 'mode main']
 s = 'mode resize'
-alt-shift-h = ['join-with left', 'mode main']
-alt-shift-j = ['join-with down', 'mode main']
-alt-shift-k = ['join-with up', 'mode main']
-alt-shift-l = ['join-with right', 'mode main']
+h = ['join-with left', 'mode main']
+j = ['join-with down', 'mode main']
+k = ['join-with up', 'mode main']
+l = ['join-with right', 'mode main']
 
 [mode.resize]
 minus = 'resize smart -50'
