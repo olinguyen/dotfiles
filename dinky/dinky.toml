@@ -1,7 +1,7 @@
 #:schema https://dinky.rodeo/schemas/dinky.json
 # Optional macOS tiler; see README.md for installation and rollback.
 # Inspired by Mikkel Malmberg's Dinky demo and the AeroSpace draft (#3).
-start-at-login = false
+start-at-login = true
 workspaces = 6
 default-layout = 'dwindle'  # Hyprland-style splits, no overlap
 default-tiling = true

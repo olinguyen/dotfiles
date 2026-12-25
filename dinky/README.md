@@ -46,33 +46,24 @@ Backtick is bound in Dinky to `ghostty-toggle.sh`: it hides Ghostty when it is f
 Quit AeroSpace and any other tiler first, and stop JankyBorders if running. From the repository root:
 
 ```sh
-brew tap mikker/tap
-brew trust --cask mikker/tap/dinky   # Homebrew refuses casks from untrusted taps
-brew install --cask mikker/tap/dinky
-mkdir -p "$HOME/.config/dinky"
-# Back up any existing file or symlink; do not overwrite it.
-cfg="$HOME/.config/dinky/dinky.toml"
-if [ -e "$cfg" ] || [ -L "$cfg" ]; then
-  mv -i "$cfg" "$cfg.backup.$(date +%Y%m%d-%H%M%S)" || exit 1
-fi
-ln -s "$PWD/dinky/dinky.toml" "$cfg"
-for f in ghostty-follow.sh ghostty-toggle.sh; do ln -s "$PWD/dinky/$f" "$HOME/.config/dinky/$f"; done
-# Optional: native hide/show helper, about 100 ms faster than osascript/open.
-swiftc -O dinky/ghostty-vis.swift -o "$HOME/.config/dinky/ghostty-vis"
-
-# Mission Control: no Space switch on Cmd-Tab, and keep Space order fixed.
-defaults write com.apple.dock workspaces-auto-swoosh -bool false
-defaults write com.apple.dock mru-spaces -bool false
-killall Dock
+./dinky/install.sh
 ```
 
-Then:
+It is safe to re-run. It:
 
-1. Open Mission Control (`Ctrl+↑`) and click **+** at the top right until each display has enough desktops for its workspaces. On the laptop alone that is 6.
-2. Run `open -a dinky` and grant Accessibility.
-3. Run `dinky doctor --config "$cfg"`. It should report 0 errors; the warning about automatic desktop creation on macOS before 27 is expected.
+- installs Dinky with Homebrew if missing (`brew tap mikker/tap`, `brew trust --cask mikker/tap/dinky`, `brew install --cask mikker/tap/dinky`);
+- links `dinky.toml`, `ghostty-follow.sh` and `ghostty-toggle.sh` into `~/.config/dinky`, moving anything else already there to a timestamped backup;
+- builds the `ghostty-vis` helper with `swiftc` (Xcode Command Line Tools), about 100 ms faster than the `osascript` fallback;
+- turns off "When switching to an application, switch to a Space with open windows" and "Automatically rearrange Spaces based on most recent use", then restarts the Dock.
 
-Keep login startup off until the trial is successful. `Cmd+Tab` and Dock clicks follow apps to their workspace via `[follow-app-activation]` (except Ghostty).
+Then, by hand:
+
+1. Open Mission Control (`Ctrl+↑`) and click **+** at the top right until each display has one desktop per workspace it shows: 6 on the laptop alone; at the desk, 3 on the U2717D and 3 on the U2719D (2 with the lid open, when 6 moves to the laptop). Keep "Displays have separate Spaces" on.
+2. Run `open -a dinky` and grant Accessibility. `start-at-login = true` registers Dinky as a login item.
+3. In Ghostty, reload the config (`Cmd+S`, `R`) so its own backtick keybind is released.
+4. Run `dinky doctor`. It should report 0 errors; the warning about automatic desktop creation on macOS before 27 is expected. When docked, check display names with `dinky list-displays`.
+
+The links point into this checkout, so keep it on a branch that has `dinky/`. `Cmd+Tab` and Dock clicks follow apps to their workspace via `[follow-app-activation]` (except Ghostty).
 
 ## Shortcuts
 
@@ -123,7 +114,7 @@ Tried with Dinky 0.34 on macOS 26.7.5, laptop display only. Multi-monitor dockin
 
 ## Rollback
 
-Run `dinky enable off` and quit from its menu; this brings managed windows back. Remove only the symlinks installed above (`for f in dinky.toml ghostty-follow.sh ghostty-toggle.sh; do test -L ~/.config/dinky/$f && rm ~/.config/dinky/$f; done; rm -f ~/.config/dinky/ghostty-vis`) and restore your backup if you had one. Uncomment the backtick keybind in `ghostty/config`. Restore the Mission Control settings:
+Run `dinky enable off` and quit from its menu; this brings managed windows back. Remove only the symlinks installed above (`for f in dinky.toml ghostty-follow.sh ghostty-toggle.sh; do test -L ~/.config/dinky/$f && rm ~/.config/dinky/$f; done; rm -f ~/.config/dinky/ghostty-vis`) and restore your backup if you had one. Set `start-at-login = false` or remove dinky from Login Items, and uncomment the backtick keybind in `ghostty/config`. Restore the Mission Control settings:
 
 ```sh
 defaults write com.apple.dock workspaces-auto-swoosh -bool true

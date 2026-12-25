@@ -82,8 +82,10 @@ keybind = cmd+s>l=goto_split:right
 keybind = cmd+s>z=toggle_split_zoom
 keybind = cmd+s>e=equalize_splits
 
-# Global hotkey (backtick to show/hide)
-keybind = global:grave_accent=toggle_visibility
+# Global hotkey (backtick to show/hide). macOS only. Disabled because Dinky
+# binds backtick (dinky/ghostty-toggle.sh) to show Ghostty on the current
+# workspace; re-enable it if you don't use Dinky.
+# keybind = global:grave_accent=toggle_visibility
 
 # Shift+Enter sends escape before carriage return (useful for some TUIs)
 keybind = shift+enter=text:\x1b\r
