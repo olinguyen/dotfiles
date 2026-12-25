@@ -39,7 +39,7 @@ New normal browser and chat windows are routed to 2 and 4. Existing windows are 
 
 ### Ghostty
 
-Ghostty floats and is never routed. Its backtick toggle in `ghostty/config` (`toggle_visibility`) shows the window on whichever workspace it was last on, and macOS's "Assign To: All Desktops" does not change that under Dinky. Instead, a `focus-changed` hook runs `ghostty-follow.sh`, which moves Ghostty's window to the workspace showing on the focused display whenever Ghostty takes focus. Ghostty is excluded from `[follow-app-activation]` so the toggle never switches workspaces. The script uses only Dinky commands, so it should keep working when Dinky drops native Spaces.
+Backtick is bound in Dinky to `ghostty-toggle.sh`: it hides Ghostty when it is frontmost, and otherwise shows it and moves its window to the workspace you are looking at, empty ones included. Ghostty's own `global:grave_accent=toggle_visibility` keybind is commented out in `ghostty/config`, since both would react to the same key; re-enable it if you stop using Dinky. macOS's "Assign To: All Desktops" does not work under Dinky. A `focus-changed` hook (`ghostty-follow.sh`) also brings Ghostty along when you reach it with Cmd-Tab. Ghostty floats, is never routed, and is excluded from `[follow-app-activation]`. The first hide asks to let dinky control System Events; allow it.
 
 ## Install / try (0.34, native Spaces)
 
@@ -56,7 +56,7 @@ if [ -e "$cfg" ] || [ -L "$cfg" ]; then
   mv -i "$cfg" "$cfg.backup.$(date +%Y%m%d-%H%M%S)" || exit 1
 fi
 ln -s "$PWD/dinky/dinky.toml" "$cfg"
-ln -s "$PWD/dinky/ghostty-follow.sh" "$HOME/.config/dinky/ghostty-follow.sh"
+for f in ghostty-follow.sh ghostty-toggle.sh; do ln -s "$PWD/dinky/$f" "$HOME/.config/dinky/$f"; done
 
 # Mission Control: no Space switch on Cmd-Tab, and keep Space order fixed.
 defaults write com.apple.dock workspaces-auto-swoosh -bool false
@@ -93,6 +93,7 @@ Bindings mirror Omarchy's tiling shortcuts with `Super` mapped to **Left Option*
 | Option T / F | Float or tile / fill workspace (Omarchy `Super+T` / `Super+F`) |
 | Option - / = | Resize smart (-/+50) |
 | Option Shift - / = | Resize height (-/+50) |
+| Backtick | Show Ghostty on the current workspace / hide it |
 | Option Shift R | Reload config |
 | Option Shift ; | Service mode: R reset, F float, B balance, S resize mode, H/J/K/L join-with, Esc exit |
 | Resize mode | - / = shrink/grow, 0 balance, Enter/Esc exit |
@@ -120,7 +121,7 @@ Tried with Dinky 0.34 on macOS 26.7.5, laptop display only. Multi-monitor dockin
 
 ## Rollback
 
-Run `dinky enable off` and quit from its menu; this brings managed windows back. Remove only the symlinks installed above (`for f in dinky.toml ghostty-follow.sh; do test -L ~/.config/dinky/$f && rm ~/.config/dinky/$f; done`) and restore your backup if you had one. Restore the Mission Control settings:
+Run `dinky enable off` and quit from its menu; this brings managed windows back. Remove only the symlinks installed above (`for f in dinky.toml ghostty-follow.sh ghostty-toggle.sh; do test -L ~/.config/dinky/$f && rm ~/.config/dinky/$f; done`) and restore your backup if you had one. Uncomment the backtick keybind in `ghostty/config`. Restore the Mission Control settings:
 
 ```sh
 defaults write com.apple.dock workspaces-auto-swoosh -bool true

@@ -160,6 +160,9 @@ alt-equal = 'resize smart +50'
 alt-shift-minus = 'resize height -50'
 alt-shift-equal = 'resize height +50'
 
+# Ghostty show/hide on the current workspace (replaces Ghostty's global keybind).
+backtick = 'exec-and-forget ~/.config/dinky/ghostty-toggle.sh'
+
 alt-shift-r = 'reload-config'
 alt-shift-semicolon = 'mode service'
 
