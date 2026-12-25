@@ -39,7 +39,7 @@ New normal browser and chat windows are routed to 2 and 4. Existing windows are 
 
 ### Ghostty
 
-Backtick is bound in Dinky to `ghostty-toggle.sh`: it hides Ghostty when it is frontmost, and otherwise shows it and moves its window to the workspace you are looking at, empty ones included. Ghostty's own `global:grave_accent=toggle_visibility` keybind is commented out in `ghostty/config`, since both would react to the same key; re-enable it if you stop using Dinky. macOS's "Assign To: All Desktops" does not work under Dinky. A `focus-changed` hook (`ghostty-follow.sh`) also brings Ghostty along when you reach it with Cmd-Tab. Ghostty floats, is never routed, and is excluded from `[follow-app-activation]`. The first hide asks to let dinky control System Events; allow it.
+Backtick is bound in Dinky to `ghostty-toggle.sh`: it hides Ghostty when it is frontmost, and otherwise shows it and moves its window to the workspace you are looking at, empty ones included. Ghostty's own `global:grave_accent=toggle_visibility` keybind is commented out in `ghostty/config`, since both would react to the same key; re-enable it if you stop using Dinky. macOS's "Assign To: All Desktops" does not work under Dinky. A `focus-changed` hook (`ghostty-follow.sh`) also brings Ghostty along when you reach it with Cmd-Tab. Ghostty floats, is never routed, and is excluded from `[follow-app-activation]`. With the `ghostty-vis` helper built (see install), hiding takes about 50 ms and showing about 100–150 ms; without it the script falls back to `osascript`, and the first hide asks to let dinky control System Events.
 
 ## Install / try (0.34, native Spaces)
 
@@ -57,6 +57,8 @@ if [ -e "$cfg" ] || [ -L "$cfg" ]; then
 fi
 ln -s "$PWD/dinky/dinky.toml" "$cfg"
 for f in ghostty-follow.sh ghostty-toggle.sh; do ln -s "$PWD/dinky/$f" "$HOME/.config/dinky/$f"; done
+# Optional: native hide/show helper, about 100 ms faster than osascript/open.
+swiftc -O dinky/ghostty-vis.swift -o "$HOME/.config/dinky/ghostty-vis"
 
 # Mission Control: no Space switch on Cmd-Tab, and keep Space order fixed.
 defaults write com.apple.dock workspaces-auto-swoosh -bool false
@@ -121,7 +123,7 @@ Tried with Dinky 0.34 on macOS 26.7.5, laptop display only. Multi-monitor dockin
 
 ## Rollback
 
-Run `dinky enable off` and quit from its menu; this brings managed windows back. Remove only the symlinks installed above (`for f in dinky.toml ghostty-follow.sh ghostty-toggle.sh; do test -L ~/.config/dinky/$f && rm ~/.config/dinky/$f; done`) and restore your backup if you had one. Uncomment the backtick keybind in `ghostty/config`. Restore the Mission Control settings:
+Run `dinky enable off` and quit from its menu; this brings managed windows back. Remove only the symlinks installed above (`for f in dinky.toml ghostty-follow.sh ghostty-toggle.sh; do test -L ~/.config/dinky/$f && rm ~/.config/dinky/$f; done; rm -f ~/.config/dinky/ghostty-vis`) and restore your backup if you had one. Uncomment the backtick keybind in `ghostty/config`. Restore the Mission Control settings:
 
 ```sh
 defaults write com.apple.dock workspaces-auto-swoosh -bool true
