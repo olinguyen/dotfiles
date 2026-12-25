@@ -14,6 +14,7 @@ Personal configuration files for a modern terminal development environment.
 | [ghostty](ghostty/) | Ghostty terminal config |
 | [atuin](atuin/) | Shell history sync |
 | [skillshare](skillshare/) | Cross-provider AI agent skills sync (Claude, Codex, Antigravity) & T3 Code MCP docs |
+| [dinky](dinky/) | Optional macOS tiling and workspaces |
 
 ## Quick Start
 

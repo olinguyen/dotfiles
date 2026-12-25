@@ -1,0 +1,185 @@
+#:schema https://dinky.rodeo/schemas/dinky.json
+# Optional macOS tiler; see README.md for installation and rollback.
+# Inspired by Mikkel Malmberg's Dinky demo and the AeroSpace draft (#3).
+start-at-login = true
+workspaces = 6
+default-layout = 'dwindle'  # Hyprland-style splits, no overlap
+default-tiling = true
+
+# Follow Cmd-Tab and Dock clicks to an app's workspace, except Ghostty so its
+# backtick overlay does not pull focus to another workspace.
+[follow-app-activation]
+enabled = true
+exclude-apps = ['com.mitchellh.ghostty']
+
+# Left = doing, right = glancing, laptop = ambient.
+# 1: code; dwindle (the default).
+# 2: browser/research. Quarters; a fifth window stacks in the last cell, since
+# browsers can't shrink below ~500 pt wide.
+[workspace.2]
+layout = 'fixed'
+columns = 2
+rows = 2
+expand = 'accordion'
+
+# 3: agents (Kiro Crew, extra editor windows). Two columns, overflow stacks in the last cell.
+[workspace.3]
+layout = 'fixed'
+columns = 2
+rows = 1
+expand = 'accordion'
+
+# 4: comms, 5: notes/reference (right display); 6: personal/media, on the
+# laptop screen when it is open. All dwindle.
+# A workspace lives on the first connected display in its list.
+# Monitor names come from the existing AeroSpace draft; check dinky list-displays.
+[workspace-to-display]
+1 = ['U2717D', 'main']
+2 = ['U2717D', 'main']
+3 = ['U2717D', 'main']
+4 = ['U2719D', 'secondary', 'main']
+5 = ['U2719D', 'secondary', 'main']
+6 = ['built-in', 'U2719D', 'secondary', 'main']
+
+[accordion]
+padding = 30
+orientation = 'auto'
+
+[gaps]
+inner = 8
+outer = 8
+
+[animations]
+enabled = true
+duration-ms = 150
+
+[borders]
+enabled = true
+width = 1
+active-width = 4
+active-color = '#7aa2f7'
+inactive-color = '#494d6480'
+
+# Bring Ghostty to the current workspace when its backtick toggle shows it.
+[hooks]
+focus-changed = ['exec-and-forget ~/.config/dinky/ghostty-follow.sh']
+
+[focus-follows-mouse]
+enabled = false
+
+[drag]
+placeholders = true
+
+# Ghostty: float, never route to a workspace. Excluded from follow-app-activation
+# above so the backtick toggle (ghostty/config) can show/hide it without pulling
+# focus to another workspace.
+[[rules]]
+app-id = 'com.mitchellh.ghostty'
+run = 'layout floating'
+
+# Route newly opened normal browser and chat windows. Existing windows are left
+# where they are; move exceptions manually.
+[[rules]]
+app-id-regex = '^(com\.apple\.Safari|com\.google\.Chrome|org\.mozilla\.firefox|company\.thebrowser\.Browser|com\.brave\.Browser|com\.microsoft\.edgemac)$'
+kind = 'normal'
+run = 'move-window-to-workspace 2'
+
+[[rules]]
+app-id-regex = '^(com\.tinyspeck\.slackmacgap|com\.hnc\.Discord|com\.apple\.MobileSMS|ru\.keepcoder\.Telegram|org\.telegram\.desktop)$'
+kind = 'normal'
+run = 'move-window-to-workspace 4'
+
+[[rules]]
+app-id = 'com.apple.systempreferences'
+run = 'layout floating'
+
+# VPN client: a small status window that shouldn't take a tile.
+[[rules]]
+app-id = 'com.cisco.secureclient.gui'
+run = 'layout floating'
+
+# Left Option drives Dinky bindings; Right Option keeps typing macOS symbols/accents.
+[modifiers]
+alt = 'left'
+
+# Omarchy-aligned Option bindings (Super -> Left Option).
+# Leaves Command shortcuts, Option+Arrow word nav, Ctrl+Arrow Mission Control,
+# Ctrl+Option+Arrow Rectangle snaps, Ghostty's Cmd-S leader & backtick toggle,
+# and tmux bindings untouched.
+[mode.main]
+alt-h = 'focus left --boundaries all-monitors-outer-frame'
+alt-j = 'focus down --boundaries-action wrap-around-the-workspace'
+alt-k = 'focus up --boundaries-action wrap-around-the-workspace'
+alt-l = 'focus right --boundaries all-monitors-outer-frame'
+alt-shift-h = 'move left'
+alt-shift-j = 'move down'
+alt-shift-k = 'move up'
+alt-shift-l = 'move right'
+
+# Workspaces: switch, move & follow (Omarchy Super+Shift+N), or move silently
+# (Omarchy Super+Shift+Alt+N -> Ctrl+Option+Shift+N).
+alt-1 = 'workspace 1'
+alt-2 = 'workspace 2'
+alt-3 = 'workspace 3'
+alt-4 = 'workspace 4'
+alt-5 = 'workspace 5'
+alt-6 = 'workspace 6'
+alt-shift-1 = 'move-window-to-workspace 1 --follow'
+alt-shift-2 = 'move-window-to-workspace 2 --follow'
+alt-shift-3 = 'move-window-to-workspace 3 --follow'
+alt-shift-4 = 'move-window-to-workspace 4 --follow'
+alt-shift-5 = 'move-window-to-workspace 5 --follow'
+alt-shift-6 = 'move-window-to-workspace 6 --follow'
+ctrl-alt-shift-1 = 'move-window-to-workspace 1'
+ctrl-alt-shift-2 = 'move-window-to-workspace 2'
+ctrl-alt-shift-3 = 'move-window-to-workspace 3'
+ctrl-alt-shift-4 = 'move-window-to-workspace 4'
+ctrl-alt-shift-5 = 'move-window-to-workspace 5'
+ctrl-alt-shift-6 = 'move-window-to-workspace 6'
+
+alt-tab = 'workspace next'
+alt-shift-tab = 'workspace prev'
+alt-b = 'workspace-back-and-forth'
+
+# Monitors: matches Omarchy Ctrl+Alt+Tab and Super+Shift+Ctrl+Dir without
+# colliding with Rectangle's Ctrl+Option+Arrows.
+ctrl-alt-tab = 'focus-monitor next'
+ctrl-alt-shift-tab = 'focus-monitor prev'
+ctrl-alt-shift-l = 'move-window-to-display next --follow'
+ctrl-alt-shift-h = 'move-window-to-display prev --follow'
+
+# Layouts & sizing: matches Omarchy Super+G (group/accordion), T, F, -/=.
+alt-g = 'layout tiles accordion'
+alt-shift-g = 'flatten-workspace-tree'
+alt-slash = 'layout horizontal vertical'
+alt-shift-slash = 'workspace-layout dwindle master scrolling'
+alt-t = 'layout floating tiling'
+alt-f = 'fullscreen'
+alt-minus = 'resize smart -50'
+alt-equal = 'resize smart +50'
+alt-shift-minus = 'resize height -50'
+alt-shift-equal = 'resize height +50'
+
+# Ghostty show/hide on the current workspace (replaces Ghostty's global keybind).
+backtick = 'exec-and-forget ~/.config/dinky/ghostty-toggle.sh'
+
+alt-shift-r = 'reload-config'
+alt-shift-semicolon = 'mode service'
+
+[mode.service]
+esc = 'mode main'
+r = ['flatten-workspace-tree', 'mode main']
+f = ['layout floating tiling', 'mode main']
+b = ['balance-sizes', 'mode main']
+s = 'mode resize'
+h = ['join-with left', 'mode main']
+j = ['join-with down', 'mode main']
+k = ['join-with up', 'mode main']
+l = ['join-with right', 'mode main']
+
+[mode.resize]
+minus = 'resize smart -50'
+equal = 'resize smart +50'
+0 = 'balance-sizes'
+esc = 'mode main'
+enter = 'mode main'
