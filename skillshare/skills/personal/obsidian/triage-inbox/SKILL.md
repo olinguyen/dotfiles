@@ -9,7 +9,7 @@ Audit and organize the `+Inbox/` folder in the Obsidian vault.
 
 ## Vault context
 
-Locate the vault root using `$OBSIDIAN_VAULT` if set, otherwise check `~/Documents/Obsidian-Vault/Main` (or `~/Documents/Obsidian-Vault`, or query via `obsidian-cli`). On headless hosts without the Obsidian desktop app/`obsidian` CLI, read, search, and edit files directly on disk. Before starting, inspect:
+The vault is `$OBSIDIAN_VAULT`, or `~/Documents/Obsidian-Vault/Main`, or `~/Documents/Obsidian-Vault`. Without the `obsidian` CLI, work on the files directly. Read first:
 - `<vault>/AGENTS.md` for vault conventions
 - `<vault>/+Inbox/` for current inbox files
 - `<vault>/` top-level folders for the current vault structure
@@ -91,9 +91,7 @@ Show final state:
 ## Rules
 
 - Always read a file before categorizing it
-- Consolidate bookmark stubs rather than creating many tiny files
 - When renaming, follow vault conventions (descriptive names with spaces, no date prefix unless temporal)
 - If a file contains credentials, flag it immediately — do not move it
-- Prefer merging related stubs over creating many small files
 - For other files with links, use the `defuddle` skill to fetch linked content (prefer over WebFetch)
 - Use `obsidian-cli` search when available (or direct vault grep on headless hosts) to check if similar content already exists in the vault before creating duplicates

@@ -10,14 +10,12 @@ Process a research paper and integrate it into the Obsidian vault knowledge syst
 
 ## Vault context
 
-Locate the vault root using `$OBSIDIAN_VAULT` if set, otherwise check `~/Documents/Obsidian-Vault/Main` (or `~/Documents/Obsidian-Vault`, or query via `obsidian-cli`). On headless hosts without the Obsidian desktop app/`obsidian` CLI, read and search files directly on disk. Before starting, read:
+The vault is `$OBSIDIAN_VAULT`, or `~/Documents/Obsidian-Vault/Main`, or `~/Documents/Obsidian-Vault`. Without the `obsidian` CLI, work on the files directly. Read first:
 - `<vault>/AGENTS.md` for vault conventions
 - `<vault>/Knowledge/Papers/` (or `obsidian base:query path="Knowledge/Papers/Papers.base"` when desktop CLI is available) for existing paper notes
 - `<vault>/Ideas/` (or `obsidian base:query path="Ideas/Ideas.base"` when desktop CLI is available) for existing atomic ideas
 
 ## Instructions
-
-You are ingesting a paper into an Obsidian vault. Follow these steps:
 
 ### Step 1: Read the paper
 
@@ -130,7 +128,6 @@ Use the `obsidian-cli` skill's search command when available (or direct vault gr
 
 ## Important
 
-- Always read the paper thoroughly before writing notes
 - Do NOT copy-paste from the paper. Summarize in your own words.
 - Ask the user for guidance on emphasis and which ideas to extract
 - If the paper is behind a paywall and can't be fetched, ask the user to paste the content

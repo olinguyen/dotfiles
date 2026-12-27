@@ -10,7 +10,7 @@ Read broadly across the vault and generate a synthesis wiki page on a given topi
 
 ## Vault context
 
-Locate the vault root using `$OBSIDIAN_VAULT` if set, otherwise check `~/Documents/Obsidian-Vault/Main` (or `~/Documents/Obsidian-Vault`, or query via `obsidian-cli`). On headless hosts without the Obsidian desktop app/`obsidian` CLI, read and search files directly on disk. Before starting, inspect:
+The vault is `$OBSIDIAN_VAULT`, or `~/Documents/Obsidian-Vault/Main`, or `~/Documents/Obsidian-Vault`. Without the `obsidian` CLI, work on the files directly. Read first:
 - `<vault>/AGENTS.md` for vault conventions
 - `<vault>/Knowledge/Papers/` (or `Papers.base`) for available paper notes
 - `<vault>/Ideas/` (or `obsidian base:query path="Ideas/Ideas.base"` when desktop CLI is available) for available ideas
@@ -96,7 +96,7 @@ When the synthesis involves comparing approaches, showing evolution, or mapping 
 - Embed a Mermaid diagram directly in a fenced `mermaid` code block (e.g., a flowchart of how papers build on each other, or a comparison structure)
 - Use the `obsidian-bases` skill to create a `.base` file if a structured table view would be useful (e.g., papers by approach/year/dataset/result)
 
-Only add these if they genuinely aid understanding — don't add visuals for the sake of it.
+Only add these if they aid understanding.
 
 ### Step 6: Update MOCs
 
@@ -117,5 +117,4 @@ Tell the user:
 - **Your own words.** Synthesis is interpretation, not concatenation. The value is in the connections YOU draw.
 - **Be honest about confidence.** If a connection is speculative, say so. If a gap exists, name it.
 - **Cite everything.** Every claim should trace back to a specific note via [[wikilink]].
-- **Make it useful.** A synthesis page should answer a question or illuminate a relationship that wasn't obvious from reading individual notes.
 - **Don't duplicate.** If a good synthesis already exists, update it rather than creating a new one.
