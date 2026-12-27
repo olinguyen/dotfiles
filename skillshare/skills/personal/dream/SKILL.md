@@ -70,7 +70,7 @@ Lead with the proposals. Keep the report under 600 words, not counting diffs: on
 
 ## 1. <The change, as an instruction>
 **Why:** <what kept happening and what it cost, in one or two sentences>
-**Seen:** <N> times in <M> sessions since <date>. "<short exact quote>" (`<session>` `<ref>`), "<another>" (`<session>` `<ref>`)
+**Seen:** <N> times in <M> sessions since <date>. "<short exact quote>" (<date>, `<session>` `<ref>`), "<another>" (<date>, `<session>` `<ref>`)
 **Cause:** <what led the agent to do it, and where you confirmed that>
 **Change:** `<file or setting>`
 ```diff
@@ -86,12 +86,20 @@ Lead with the proposals. Keep the report under 600 words, not counting diffs: on
 ## Watching
 <Up to three weaker patterns, one line each: what was seen and what would make it worth a change.>
 
-Reply `apply all`, `apply 1`, or `skip`.
+Reply `try 1` to test it on fresh agents first, `apply 1`, `apply all`, or `skip`.
 ````
+
+For a wording change, say in one line whether you would try it first.
 
 In a scheduled run, post the report and stop there. Do not apply anything.
 
-## 6. Record
+## 6. Try what the user picked
+
+On `try`, follow [the trial guide](references/trials.md). It runs fresh agents with and without the change in scratch folders, six short runs per case, and takes a few minutes. Do not try every proposal unasked.
+
+Report the table, the verdict and one short reply from each side. Then recommend: apply, reword or drop. Trying is not approval to apply. Record the outcome once the user decides.
+
+## 7. Record
 
 Skip this for a dry run or a replay of past dates.
 
@@ -101,9 +109,9 @@ python3 -B <skill_dir>/scripts/dream_harvest.py record status <short-name> appli
 python3 -B <skill_dir>/scripts/dream_harvest.py record run --until <the end date in the evidence file>
 ```
 
-Record every proposal, then its status once the user answers. Record each Watching line too, with `--status watching`, so the next run can add to it. Describe mistakes in general words, with no quotes, names or internal details. `record run` deletes the evidence file.
+Put a trial's counts in the note, such as "trial: 6/6 before, 0/6 after". Record every proposal, then its status once the user answers. Record each Watching line too, with `--status watching`, so the next run can add to it. Describe mistakes in general words, with no quotes, names or internal details. `record run` deletes the evidence file.
 
-## 7. Apply what was approved
+## 8. Apply what was approved
 
 1. Run `dream_harvest.py backup <file>...` for files outside git.
 2. Edit the real file (`realpath`), never through a symlink. Leave unrelated changes alone.
