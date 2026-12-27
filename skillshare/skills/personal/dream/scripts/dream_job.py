@@ -2,7 +2,7 @@
 """Run dream unattended in Claude Code, for a scheduler. Prints a short message to send to the user.
 
     dream_job.py          review the time since the last run, save the report, record the run
-    dream_job.py check    only prove that Claude Code can sign in and run the scripts (a few seconds)
+    dream_job.py check    only prove that Claude Code can sign in, run the scripts and save files (a few seconds)
 
 The agent can run dream's own scripts and read files. It can write only to the report and trial folders,
 so it cannot apply its own proposals.
@@ -24,6 +24,7 @@ from dream_trial import sign_in_settings  # noqa: E402
 
 SKILL = Path(__file__).resolve().parent.parent
 STATE = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local/state")) / "agent-dream"
+TMP = "/tmp"  # not TMPDIR: a scheduler may put that under the home folder, where trials could load the live CLAUDE.md
 READ_ONLY = ("ls", "cat", "rg", "wc", "head", "tail", "sed -n", "jq", "mkdir", "cp")
 
 
@@ -33,7 +34,8 @@ def prompt(report: Path, work: Path) -> str:
 Do every step up to and including Record. Never apply a change.
 Run the scripts exactly as `{py}/dream_harvest.py ...` and `{py}/dream_trial.py ...`, in the foreground. One plain command at a time;
 only these others will run: {', '.join(READ_ONLY)}. Put trial folders under {work}, not in mktemp.
-Write the full report to {report}.
+Write the full report to {report}. Do this before Record. If a write is refused, stop there: do not
+run `record run`, because this period would then be skipped next time.
 Your last message goes to the user's phone, so keep it under 100 words, with no private details: one line on what cost them
 the most time, then each proposal as a number, a title and its trial counts, then any earlier fix that came back. If there
 is nothing to propose, say so in one line."""
@@ -48,7 +50,7 @@ def claude(text: str, work: Path, writable: list[Path], timeout: int) -> str:
     allow += [f"{tool}(/{folder}/**)" for folder in writable for tool in ("Write", "Edit")]
     cli = shutil.which("claude") or str(Path.home() / ".toolbox/bin/claude")
     env = {**os.environ, "PATH": f"{Path(cli).parent}{os.pathsep}{os.environ.get('PATH', '/usr/bin:/bin')}",
-           "BASH_DEFAULT_TIMEOUT_MS": "900000", "BASH_MAX_TIMEOUT_MS": "1200000"}
+           "TMPDIR": TMP, "BASH_DEFAULT_TIMEOUT_MS": "900000", "BASH_MAX_TIMEOUT_MS": "1200000"}
     done = subprocess.run(
         [cli, "-p", text, "--setting-sources", "project", "--settings", str(settings), "--strict-mcp-config",
          "--no-session-persistence", "--tools", "Bash,Read,Write,Edit", "--allowedTools", *allow,
@@ -66,14 +68,23 @@ def claude(text: str, work: Path, writable: list[Path], timeout: int) -> str:
 def main(mode: str = "") -> str:
     """The message to send. Says so plainly if the run failed."""
     os.umask(0o077)
-    reports = STATE / "reports"
+    # Claude Code matches write rules against the real path, so a symlinked home folder must be resolved.
+    reports = (STATE / "reports").resolve()
     reports.mkdir(parents=True, exist_ok=True)
     report = reports / f"{datetime.now():%Y-%m-%d}.md"
-    work = Path(tempfile.mkdtemp(prefix="dream-job-"))
+    work = Path(tempfile.mkdtemp(prefix="dream-job-", dir=TMP)).resolve()
     try:
         if mode == "check":
             harvest = f"python3 -B {SKILL}/scripts/dream_harvest.py"
-            reply = claude(f"Run `{harvest} fixes`, then reply with only the number of fixes it lists.", work, [work], 300)
+            probes = [folder / "write-check.txt" for folder in (reports, work)]
+            try:
+                reply = claude(f"Use the Write tool to write `ok` to {probes[0]} and to {probes[1]}. Then run `{harvest} fixes` "
+                               "and reply with only the number of fixes it lists.", work, [reports, work], 300)
+                refused = [str(p.parent) for p in probes if not p.exists()]
+            finally:
+                probes[0].unlink(missing_ok=True)
+            if refused:
+                return f"**Dream check failed.** Claude Code could not write to {' or '.join(refused)}"
             return f"dream check: Claude Code signed in and ran the script. Fixes on record: {reply[:40]}"
         report.unlink(missing_ok=True)
         message = claude(prompt(report, work), work, [reports, work], 3400)

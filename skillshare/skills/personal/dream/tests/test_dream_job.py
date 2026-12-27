@@ -13,11 +13,16 @@ FAKE = r'''#!/usr/bin/env python3
 import json, os, re, sys
 text, args = sys.argv[2], " ".join(sys.argv)
 mode = os.environ["FAKE"]
+assert os.environ["TMPDIR"] == "/tmp" and os.path.dirname(os.getcwd()) == os.path.realpath("/tmp")
 if mode == "crash":
     sys.exit("sign-in expired")
 assert "Write(//" in args and "Bash(git" not in args and "bypass" not in args
 if mode == "ok" and "scheduled run" in text:
-    open(re.search(r"full report to (\S+?)\.\n", text)[1], "w").write("report")
+    open(re.search(r"full report to (\S+?)\. ", text)[1], "w").write("report")
+if mode == "ok" and "write-check" in text:
+    for path in re.findall(r"(/\S+write-check\.txt)", text):
+        assert os.path.realpath(path) == path and f"Edit(/{os.path.dirname(path)}/**)" in args
+        open(path, "w").write("ok")
 print(json.dumps({"is_error": mode == "error", "result": "1. Shorter replies: 9/9 to 0/9"}))
 '''
 
@@ -27,10 +32,12 @@ class Job(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "claude").write_text(FAKE)
             (Path(tmp) / "claude").chmod(0o755)
-            env = {"HOME": tmp, "FAKE": fake, "PATH": f"{tmp}{os.pathsep}{os.environ['PATH']}"}
-            with mock.patch.dict(os.environ, env), mock.patch.object(job, "STATE", Path(tmp) / "state"):
+            env = {"HOME": tmp, "FAKE": fake, "TMPDIR": f"{tmp}/link", "PATH": f"{tmp}{os.pathsep}{os.environ['PATH']}"}
+            (Path(tmp) / "real").mkdir()
+            (Path(tmp) / "link").symlink_to(Path(tmp) / "real")  # like a symlinked home folder
+            with mock.patch.dict(os.environ, env), mock.patch.object(job, "STATE", Path(tmp) / "link/state"):
                 out = job.main(mode)
-                self.saved = [p.stat().st_mode & 0o777 for p in (Path(tmp) / "state/reports").iterdir()]
+                self.saved = [p.stat().st_mode & 0o777 for p in (Path(tmp) / "real/state/reports").iterdir()]
             return out
 
     def test_message_has_summary_path_and_how_to_apply(self):
@@ -48,6 +55,7 @@ class Job(unittest.TestCase):
     def test_check_does_not_write_a_report(self):
         self.assertIn("dream check", self.run_job("ok", "check"))
         self.assertEqual(self.saved, [])
+        self.assertIn("could not write to", self.run_job("silent", "check"))
 
 
 if __name__ == "__main__":
