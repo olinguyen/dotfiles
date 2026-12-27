@@ -28,6 +28,7 @@ Any of these is allowed. Prefer the earliest one that fixes the cause:
 | Add a new skill | The user walked agents through the same several steps in three or more sessions |
 
 - A permission or standing approval needs the tightest form that works. For pushes, never write a pattern that also matches the main branch by accident, such as `push origin HEAD`.
+- Be slower to accept a rule that removes a confirmation. Several of them together can teach an agent that asking is unnecessary, so each needs an opposite case and a clean `suite --add`.
 - Changing a convention that many files already follow is a project decision. Propose the discussion, not the diff.
 - Leave vendor skills alone. Propose a wrapper rule or report the problem upstream.
 - Keep the global instructions under 150 lines. If a line goes in, look for one to take out.

@@ -58,9 +58,26 @@ Propose **at most three** changes, and fewer when the evidence is thin. Zero is 
 
 Before you settle, compare your weakest proposal with each Watching item. Count both the same way, including `--who failures`, and swap them if the Watching item costs the user more.
 
-Test each change where you can: run the command, reproduce the failure, or confirm the file, flag or setting exists. For a wording change, reread two incidents and say what the agent would have done differently. Say what you could not test.
+## 5. Try it before you propose it
 
-## 5. Report
+Do this without asking. Everything runs in scratch folders, and the user should only read proposals that held up.
+
+- **Wording** (instructions, skill text): run a trial with [the trial guide](references/trials.md). It compares fresh agents with and without the change. Before you write the change, set one real moment aside as the unseen case.
+- **New instruction lines** that pass: check them against the rules already in place with `dream_trial.py suite --add <file>`.
+- **A command, script or setting:** run it, or reproduce the failure and the fix, on a scratch copy. Never change live settings, push, send or delete anything real to test an idea.
+
+Then act on the result:
+
+- **It works:** propose it, with the counts.
+- **No effect, weak, harmful, too narrow, or it breaks a saved case:** reword it once and try again. If it still fails, drop it.
+- **The problem did not appear:** drop it. Agents have outgrown it.
+- **It cannot be tried here,** such as a habit that only shows in long sessions: propose it only if the evidence is strong, and say it is untried and why.
+
+When one is dropped, try the next best candidate. Stop after five trials.
+
+**Look for rules to remove.** If the model changed since the last run, or a month has passed, run `dream_trial.py suite`, then `suite --drop <id>` for each saved rule. Propose removing any that are not needed. A removal counts as one of the three proposals.
+
+## 6. Report
 
 Lead with the proposals. Keep the report under 600 words, not counting diffs: one or two sentences per field, two quotes per proposal, each diff under about 10 lines. Merge changes that depend on each other. Keep independent ones apart so the user can take either.
 
@@ -70,15 +87,18 @@ Lead with the proposals. Keep the report under 600 words, not counting diffs: on
 
 ## 1. <The change, as an instruction>
 **Why:** <what kept happening and what it cost, in one or two sentences>
-**Seen:** <N> times in <M> sessions since <date>. "<short exact quote>" (`<session>` `<ref>`), "<another>" (`<session>` `<ref>`)
+**Seen:** <N> times in <M> sessions since <date>. "<short exact quote>" (<date>, `<session>` `<ref>`), "<another>" (<date>, `<session>` `<ref>`)
 **Cause:** <what led the agent to do it, and where you confirmed that>
 **Change:** `<file or setting>`
 ```diff
 <exact lines>
 ```
 **Side effects:** <what else this allows, loads or slows down, and any time the user wanted the opposite. "None found" if you looked.>
-**Tested:** <what you ran and what happened, or "not tested: <reason>">
+**Tried:** <"6/6 before, 0/6 after, unseen case held, no harm in 9 opposite runs, 18 saved cases still pass", or what you ran and saw, or "not tried: <reason>">
 **Came back if:** <what a future session would show>
+
+## Dropped
+<one line each: the idea, the counts if you tried it, why it is not worth adding. Omit if none.>
 
 ## Earlier fixes
 <held, came back or could not tell, one line each. Omit if none.>
@@ -91,7 +111,7 @@ Reply `apply all`, `apply 1`, or `skip`.
 
 In a scheduled run, post the report and stop there. Do not apply anything.
 
-## 6. Record
+## 7. Record
 
 Skip this for a dry run or a replay of past dates.
 
@@ -101,10 +121,10 @@ python3 -B <skill_dir>/scripts/dream_harvest.py record status <short-name> appli
 python3 -B <skill_dir>/scripts/dream_harvest.py record run --until <the end date in the evidence file>
 ```
 
-Record every proposal, then its status once the user answers. Record each Watching line too, with `--status watching`, so the next run can add to it. Describe mistakes in general words, with no quotes, names or internal details. `record run` deletes the evidence file.
+Put a trial's counts in the note, such as "trial: 6/6 before, 0/6 after". Record dropped ideas as `rejected`, and check `fixes` so you do not try them again without new evidence. Record every proposal, then its status once the user answers. Record each Watching line too, with `--status watching`, so the next run can add to it. Describe mistakes in general words, with no quotes, names or internal details. `record run` deletes the evidence file.
 
-## 7. Apply what was approved
+## 8. Apply what was approved
 
 1. Run `dream_harvest.py backup <file>...` for files outside git.
 2. Edit the real file (`realpath`), never through a symlink. Leave unrelated changes alone.
-3. Run `check` again, repeat the test from the report, and record the status as `applied`.
+3. Run `check` again and record the status as `applied`. For an instruction, keep its cases with `dream_trial.py save <folder> <id>`, using the same id, then delete the trial folder.
