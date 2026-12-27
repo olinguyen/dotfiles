@@ -17,9 +17,9 @@ python3 -B <skill_dir>/scripts/dream_harvest.py check
 python3 -B <skill_dir>/scripts/dream_harvest.py collect
 ```
 
-`collect` writes one evidence file: every message the user typed, the agent message before it, and tool failures that repeated. It covers all projects since the last run, up to 14 days. Use `--since` and `--until` for other periods, and `--repo <path>` for one project. It counts each conversation once and leaves out subagents, headless runs and private topics (reviews of the user, 1:1s, direct messages).
+`collect` writes one evidence file: every message the user typed, the agent message before it, and tool failures that repeated. It covers all projects since the last run, up to 14 days. Use `--since` and `--until` for other periods, and `--repo <path>` for one project. It counts each conversation once and leaves out headless runs. Subagents count only for their tool failures.
 
-If you meet a private topic anyway, skip it. Do not name or quote it.
+**Private sessions** (self-reviews, 1:1s, direct messages) are marked `PRIVATE`. Learn from them like any other, but nothing that identifies them may reach the report, a proposed change or a saved fix: no quotes, names, titles, session ids or topic. Write "seen in 2 private sessions" instead. If a private session is unmarked, treat it the same way. When a proposal rests only on private sessions, describe the habit in general words.
 
 ## 2. Read all of it
 

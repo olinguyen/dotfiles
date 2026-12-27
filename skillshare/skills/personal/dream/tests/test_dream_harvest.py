@@ -51,7 +51,7 @@ class Base(unittest.TestCase):
             "CREATE TABLE orchestration_v2_projection_turn_items(turn_item_id, thread_id, type, status, payload_json);")
         for tid, title, relation, native, messages, items in threads:
             con.execute("INSERT INTO orchestration_v2_projection_threads VALUES(?, 'p', ?, NULL, ?)",
-                        (tid, title, json.dumps({"lineage": {"relationshipToParent": relation}})))
+                        (tid, title, json.dumps({"lineage": {"relationshipToParent": relation, "rootThreadId": threads[0][0]}})))
             con.execute("INSERT INTO orchestration_v2_projection_provider_threads VALUES(?)",
                         (json.dumps({"nativeThreadRef": {"nativeId": native}, "appThreadId": tid}),))
             for i, (role, by, minute, text) in enumerate(messages):
@@ -118,7 +118,7 @@ class Collect(Base):
         self.assertEqual(out.count("the shared opening"), 1)
         self.assertIn("only in the fork", out)
 
-    def test_private_and_headless_sessions_are_skipped(self):
+    def test_private_sessions_are_marked_and_headless_ones_skipped(self):
         self.write_claude("p1", [claude("user", "draft my self-review", 1)])
         self.write_claude("p2", [claude("user", "prep for my 1:1 today", 1)])
         self.write_claude("h1", [claude("user", "batch prompt", 1, entrypoint="sdk-cli")])
@@ -127,10 +127,23 @@ class Collect(Base):
             {"type": "session_meta", "timestamp": DAY % 1, "payload": {"source": {"subagent": "review"}, "cwd": "/w"}},
             {"type": "event_msg", "timestamp": DAY % 1, "payload": {"type": "user_message", "message": "codex reviewer"}}])
         out = self.collect()
-        self.assertIn("Skipped: 2 private", out)
-        self.assertIn("scale the chart", out)
-        for hidden in ("self-review", "my 1:1", "batch prompt", "codex reviewer"):
+        self.assertIn("Private: 2.", out)
+        self.assertEqual(out.count("| PRIVATE: learn from it"), 2)
+        for shown in ("scale the chart", "self-review", "my 1:1"):
+            self.assertIn(shown, out)
+        for hidden in ("batch prompt", "codex reviewer"):
             self.assertNotIn(hidden, out)
+        with mock.patch.dict(os.environ, {"DREAM_SKIP_PRIVATE": "1"}):
+            out = self.collect()
+        self.assertIn("Skipped: 2 private", out)
+        self.assertNotIn("self-review", out)
+
+    def test_private_title_and_failure_example_stay_hidden(self):
+        self.write_t3([("abc", "Self-review for Zelda", None, "n", [("user", "user", 1, "write it up")],
+                        [("command_execution", m, {"input": "jq .", "output": f"jq: error: bad {m}"}) for m in (2, 3)])])
+        out = self.collect()
+        self.assertNotIn("Zelda", out)
+        self.assertIn("1 | 2 | jq: jq: error: bad N | private", out)
 
     def test_private_topic_found_past_the_opening(self):
         self.write_claude("p1", [claude("user", "help me write this up", 1),
@@ -139,7 +152,7 @@ class Collect(Base):
                           + [claude("assistant", "working on it", m) for m in range(2, 12)]
                           + [claude("user", "then DM me the link", 12)])
         out = self.collect()
-        self.assertNotIn("help me write this up", out)
+        self.assertIn("Private: 1.", out)
         self.assertIn("then DM me the link", out)
 
     def test_window_and_repo(self):
@@ -169,6 +182,23 @@ class Collect(Base):
                 claude("user", [{"type": "tool_result", "tool_use_id": "x", "is_error": True,
                                  "content": f"Permission to use Bash with command git push origin b{n} has been denied."}], n)])
         self.assertIn("2 | 2 | git: blocked by a deny rule", self.collect())
+
+    def test_subagent_failures_count_for_the_parent_but_messages_do_not(self):
+        self.write_t3([("main", "T", None, "native-1", [("user", "user", 1, "do the work")], []),
+                       ("child", "Sub", "subagent", "native-2", [("user", "user", 1, "t3 child brief")], [])])
+        self.write_claude("native-1", [claude("user", "do the work", 1)])
+        self.write_claude("solo", [claude("user", "another job", 1)])
+        for n, folder in enumerate(("native-1", "solo", "native-1")):
+            self.write(f".claude/projects/app/{folder}/subagents/agent-{n}abcdef.jsonl", [
+                claude("user", "subagent brief", 2, isSidechain=True),
+                claude("user", [{"type": "tool_result", "tool_use_id": "x", "is_error": True, "content": f"Error: no such table t{n}"}], 3 + n, isSidechain=True)])
+        self.write_claude("native-2", [
+            claude("user", "t3 child brief", 2),
+            claude("user", [{"type": "tool_result", "tool_use_id": "x", "is_error": True, "content": "Error: no such table t9"}], 9)])
+        out = self.collect()
+        self.assertIn("2 | 4 | tool: no such table tN", out)
+        self.assertIn("2 typed messages", out)
+        self.assertNotIn("brief", out)
 
     def test_show_takes_short_ids_and_several_refs(self):
         self.write_t3([("mcp:launch:abcdef123456", "T", None, "n", [("user", "user", m, f"message {m}") for m in range(1, 9)], [])])
