@@ -13,29 +13,29 @@ The [online docs](https://dinky.rodeo/) already describe the unreleased model. F
 
 ## Workspace conventions
 
-| Workspace | Intended use | Layout | Display |
+| Workspace | Intended use | Layout | Display at the desk |
 | --- | --- | --- | --- |
 | 1 | Code: editors, T3 Code, project windows | Dwindle | Left (U2717D) |
-| 2 | Browser, research, PR reviews | 2×2 grid; a fifth window stacks in the last cell | Left |
-| 3 | Agents: Kiro Crew, parallel editor windows | Two fixed columns; overflow stacks in the last cell | Left |
-| 4 | Comms: Slack, Discord, Messages, Telegram | Dwindle | Right (U2719D) |
-| 5 | Notes, reference docs (Obsidian) | Dwindle | Right |
-| 6 | Personal/media: Spotify, YouTube, personal browser | Dwindle | Laptop when open, else right |
+| 2 | Agents: Kiro Crew, parallel editor windows | Two fixed columns; overflow stacks in the last cell | Left |
+| 3 | Browser, research, PR reviews | 2×2 grid; a fifth window stacks in the last cell | Right (U2719D) |
+| 4 | Comms: Slack, Discord, Messages, Telegram | Dwindle | Right |
+| 5 | Notes and media: Obsidian, Spotify | Dwindle | Laptop when open, else right |
 | backtick | Ghostty | Floating | See below |
 
 Dwindle is Hyprland's default: each new window splits the focused tile along its longer side. Fixed grids reserve their cells even when empty. Overflow stacks rather than adding columns because browsers cannot shrink below about 500 pt wide, and squeezed windows overlap.
 
-Left is for what you are doing, right for what you glance at (Slack stays visible while coding), the laptop for ambient things.
+Numbers run left to right across the displays. Code and browser are on different displays so both stay visible at the desk. A workspace keeps its number and purpose in every setup; `Option+number` goes to it on whichever display it is.
 
-| Setup | Left | Right | Laptop |
+| Setup | Left / main | Right | Laptop |
 | --- | --- | --- | --- |
-| Desk, lid closed | 1–3 | 4–6 | — |
-| Desk + laptop open | 1–3 | 4–5 | 6 |
-| Laptop only | — | — | 1–6 |
+| Two monitors, lid closed | 1, 2 | 3, 4, 5 | — |
+| Two monitors + laptop | 1, 2 | 3, 4 | 5 |
+| One monitor + laptop | 1, 2, 3 | — | 4, 5 |
+| Laptop only | — | — | 1–5 |
 
-Each workspace lives on the first connected display in its list and returns when that display does. Check display names with `dinky list-displays`; if a preferred display is missing, the workspace uses the macOS main display.
+Set the external monitor as the main display in macOS. Each workspace lives on the first connected display in its list and returns when that display does. Mission Control's desktop numbers are not workspace numbers; go by the menu bar. If they drift out of order, quit and reopen Dinky, which numbers desktops from the left on each display (it gathers hidden windows, so move those back). Extra macOS desktops are ignored; keep at least 5 for when the laptop is on its own.
 
-New normal browser and chat windows are routed to 2 and 4. Existing windows are not migrated. Move editors, agents, Obsidian and Spotify once with Left Option Shift + number (or Ctrl Option Shift + number to send silently). Use `dinky list-windows --all --format '%{app-name} | %{app-bundle-id}'` to find bundle IDs for new rules.
+A new browser window stays put if that browser is already on the focused workspace; otherwise it opens on 3 and takes you there. New chat windows are routed to 4. Existing windows are not migrated. Move editors, agents, Obsidian and Spotify once with Left Option Shift + number (or Ctrl Option Shift + number to send silently). Use `dinky list-windows --all --format '%{app-name} | %{app-bundle-id}'` to find bundle IDs for new rules.
 
 ### Ghostty
 
@@ -52,13 +52,13 @@ Quit AeroSpace and any other tiler first, and stop JankyBorders if running. From
 It is safe to re-run. It:
 
 - installs Dinky with Homebrew if missing (`brew tap mikker/tap`, `brew trust --cask mikker/tap/dinky`, `brew install --cask mikker/tap/dinky`);
-- links `dinky.toml`, `ghostty-follow.sh` and `ghostty-toggle.sh` into `~/.config/dinky`, moving anything else already there to a timestamped backup;
+- links `dinky.toml` and the scripts into `~/.config/dinky`, moving anything else already there to a timestamped backup;
 - builds the `ghostty-vis` helper with `swiftc` (Xcode Command Line Tools), about 100 ms faster than the `osascript` fallback;
 - turns off "When switching to an application, switch to a Space with open windows" and "Automatically rearrange Spaces based on most recent use", then restarts the Dock.
 
 Then, by hand:
 
-1. Open Mission Control (`Ctrl+↑`) and click **+** at the top right until each display has one desktop per workspace it shows: 6 on the laptop alone; at the desk, 3 on the U2717D and 3 on the U2719D (2 with the lid open, when 6 moves to the laptop). Keep "Displays have separate Spaces" on.
+1. Open Mission Control (`Ctrl+↑`) and click **+** at the top right until each display has one desktop per workspace it shows: 5 on the laptop alone; at the desk with the lid closed, 2 on the U2717D and 3 on the U2719D. Run `dinky doctor` once in each new setup; it names any display that is short. Keep "Displays have separate Spaces" on.
 2. Run `open -a dinky` and grant Accessibility. `start-at-login = true` registers Dinky as a login item.
 3. In Ghostty, reload the config (`Cmd+S`, `R`) so its own backtick keybind is released.
 4. Run `dinky doctor`. It should report 0 errors; the warning about automatic desktop creation on macOS before 27 is expected. When docked, check display names with `dinky list-displays`.
@@ -72,10 +72,10 @@ Bindings mirror Omarchy's tiling shortcuts with `Super` mapped to **Left Option*
 | Keys | Action |
 | --- | --- |
 | Option H/J/K/L | Focus left/down/up/right; horizontal focus can cross displays; vertical wraps |
-| Option Shift H/J/K/L | Move within the layout |
-| Option 1–6 | Switch to workspace 1–6 |
-| Option Shift 1–6 | Send window to workspace 1–6 and follow (Omarchy `Super+Shift+1–6`) |
-| Ctrl Option Shift 1–6 | Send window to workspace 1–6 silently (Omarchy `Super+Shift+Alt+1–6`) |
+| Option Shift H/J/K/L | Move within the layout; H/L carry on to the next display at the edge (`move-or-cross.sh`) |
+| Option 1–5 | Switch to workspace 1–5 |
+| Option Shift 1–5 | Send window to workspace 1–5 and follow (Omarchy `Super+Shift+1–5`) |
+| Ctrl Option Shift 1–5 | Send window to workspace 1–5 silently (Omarchy `Super+Shift+Alt+1–5`) |
 | Option Tab / Option Shift Tab | Next / previous workspace on the focused display; does not wrap |
 | Option B | Previous workspace (`workspace-back-and-forth`) |
 | Ctrl Option Tab / Shift Tab | Focus next / previous display (Omarchy `Ctrl+Alt+Tab`) |
@@ -102,19 +102,19 @@ To swap two windows, drag one onto the other, or use Option Shift H/J/K/L in the
 ## Verify before making it a daily driver
 
 - [ ] `dinky doctor --config ~/.config/dinky/dinky.toml` reports 0 errors.
-- [ ] Verify workspaces 1–6, `Option+Tab` / `Option+Shift+Tab`, `Option+B`, `Ctrl+Option+Tab`, and native `Ctrl+Arrows` Mission Control.
+- [ ] Verify workspaces 1–5, `Option+Tab` / `Option+Shift+Tab`, `Option+B`, `Ctrl+Option+Tab`, and native `Ctrl+Arrows` Mission Control.
 - [ ] Press backtick on workspaces 1, 3 and 5: verify Ghostty appears on the current workspace, hides cleanly, stays floating, and does not trigger a workspace switch.
 - [ ] Open new browser and chat windows; check placement and move a window across displays with `Ctrl+Option+Shift+L/H`.
-- [ ] Open 5 browser windows on workspace 2 and 3+ windows on workspace 3 to see overflow; open the laptop lid and confirm 6 moves to it.
+- [ ] Open 5 browser windows on workspace 3 and 3+ windows on workspace 2 to see overflow; open the laptop lid and confirm 5 moves to it.
 - [ ] Check focus borders, drag/resize, Right Option special characters (`—`, `–`), Rectangle floating (`Option+T` then `Ctrl+Option+Arrows`), and Ghostty `Cmd+S`.
 - [ ] Dock, undock, sleep and wake; confirm workspace mappings and app focus recover.
 - [ ] Disable and quit Dinky; verify windows restore and native app switching still works.
 
-Tried with Dinky 0.34 on macOS 26.7.5, laptop display only. Multi-monitor docking is untested here and has limited upstream testing.
+Tried with Dinky 0.34 on macOS 26.7.5, on the laptop alone and on two monitors with the lid closed. The setups with the laptop open next to monitors are untested.
 
 ## Rollback
 
-Run `dinky enable off` and quit from its menu; this brings managed windows back. Remove only the symlinks installed above (`for f in dinky.toml ghostty-follow.sh ghostty-toggle.sh; do test -L ~/.config/dinky/$f && rm ~/.config/dinky/$f; done; rm -f ~/.config/dinky/ghostty-vis`) and restore your backup if you had one. Set `start-at-login = false` or remove dinky from Login Items, and uncomment the backtick keybind in `ghostty/config`. Restore the Mission Control settings:
+Run `dinky enable off` and quit from its menu; this brings managed windows back. Remove only the symlinks installed above (`for f in dinky.toml ghostty-follow.sh ghostty-toggle.sh move-or-cross.sh; do test -L ~/.config/dinky/$f && rm ~/.config/dinky/$f; done; rm -f ~/.config/dinky/ghostty-vis`) and restore your backup if you had one. Set `start-at-login = false` or remove dinky from Login Items, and uncomment the backtick keybind in `ghostty/config`. Restore the Mission Control settings:
 
 ```sh
 defaults write com.apple.dock workspaces-auto-swoosh -bool true

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Set up Dinky from this repository on macOS. Safe to re-run.
 #
-# Installs Dinky with Homebrew if missing, links the config and Ghostty
+# Installs Dinky with Homebrew if missing, links the config and
 # scripts into ~/.config/dinky (backing up anything else already there),
 # builds the native Ghostty helper, and sets the two Mission Control options
 # Dinky 0.34 needs. Creating desktops and granting Accessibility stay manual.
@@ -25,7 +25,7 @@ fi
 # 2. Links. An existing link to this repo is left alone; anything else is
 # moved aside with a timestamp so nothing is overwritten.
 stamp=$(date +%Y%m%d-%H%M%S)
-for f in dinky.toml ghostty-follow.sh ghostty-toggle.sh; do
+for f in dinky.toml ghostty-follow.sh ghostty-toggle.sh move-or-cross.sh; do
 	src="$here/$f"
 	dst="$dest/$f"
 	if [ -L "$dst" ] && [ "$(readlink "$dst")" = "$src" ]; then
@@ -72,7 +72,7 @@ cat <<'EOF'
 Manual steps:
   1. Quit AeroSpace or any other tiler.
   2. Mission Control (Ctrl+Up): add desktops until each display has one per
-     workspace it shows (6 on a laptop alone). Not needed after Dinky drops
+     workspace it shows (5 on a laptop alone). Not needed after Dinky drops
      native Spaces.
   3. open -a dinky, and grant Accessibility when asked.
   4. In Ghostty, reload the config (Cmd+S, R) so its own backtick keybind
