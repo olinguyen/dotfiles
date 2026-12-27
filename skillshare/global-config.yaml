@@ -79,6 +79,9 @@ bundles:
         - blast-radius
         - correct
         - ketchup
+        - interrogate
+        - in-your-own-words
+        - arena
 
 follow_source_links: true
 

@@ -592,6 +592,21 @@
       },
       "bundle": "obsidian"
     },
+    "vendor/pstack/arena": {
+      "source": "https://github.com/cursor/plugins.git/pstack/skills/arena",
+      "type": "github",
+      "group": "vendor/pstack",
+      "into": "vendor/pstack",
+      "installed_at": "2026-12-27T05:51:42.228543294Z",
+      "repo_url": "https://github.com/cursor/plugins.git",
+      "subdir": "pstack/skills/arena",
+      "version": "0.15.51",
+      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "file_hashes": {
+        "SKILL.md": "sha256:24366948a9546dcb7dfc15a5cf7a4571edd917a8c1efef060b458a0fad608053"
+      },
+      "bundle": "pstack"
+    },
     "vendor/pstack/blast-radius": {
       "source": "https://github.com/cursor/plugins.git/pstack/skills/blast-radius",
       "type": "github",
@@ -649,6 +664,36 @@
       "commit": "48669ee2546d78385e7ef9373fa389050f03b910",
       "file_hashes": {
         "SKILL.md": "sha256:23d5cc79a449b9838242e7af5563aa8a4f0417bab136bbcc054b4bebc7284680"
+      },
+      "bundle": "pstack"
+    },
+    "vendor/pstack/in-your-own-words": {
+      "source": "https://github.com/cursor/plugins.git/pstack/skills/in-your-own-words",
+      "type": "github",
+      "group": "vendor/pstack",
+      "into": "vendor/pstack",
+      "installed_at": "2026-12-27T05:51:42.229091208Z",
+      "repo_url": "https://github.com/cursor/plugins.git",
+      "subdir": "pstack/skills/in-your-own-words",
+      "version": "0.15.51",
+      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "file_hashes": {
+        "SKILL.md": "sha256:fa8ba74e27d7be371dc270ec78bbf816411477d0dfab185356c861ac8dd413ad"
+      },
+      "bundle": "pstack"
+    },
+    "vendor/pstack/interrogate": {
+      "source": "https://github.com/cursor/plugins.git/pstack/skills/interrogate",
+      "type": "github",
+      "group": "vendor/pstack",
+      "into": "vendor/pstack",
+      "installed_at": "2026-12-27T05:51:42.229605551Z",
+      "repo_url": "https://github.com/cursor/plugins.git",
+      "subdir": "pstack/skills/interrogate",
+      "version": "0.15.51",
+      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "file_hashes": {
+        "SKILL.md": "sha256:3f3c2e9b8cf6b180dba9f32a4aff85e5691b09805232468e37a0ba45437a9984"
       },
       "bundle": "pstack"
     },
