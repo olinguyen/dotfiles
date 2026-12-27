@@ -23,3 +23,4 @@
 ## Pull requests
 
 - Propose the fewest PRs that stay reviewable, one by default. Ask before splitting further.
+- When I say a PR is merged, check that it is, then switch to the main branch, pull, and delete that PR's local branch and worktree without asking. First look for unpushed commits and uncommitted or git-ignored files there; if you find any, keep them and tell me.
