@@ -17,7 +17,7 @@ FAKE = r'''#!/usr/bin/env python3
 import json, os, re, subprocess, sys
 prompt = sys.argv[2]
 print(json.dumps({"type": "system", "subtype": "init", "model": "fake-1"}))
-say = lambda t: print(json.dumps({"type": "result", "is_error": False, "result": t}))
+say = lambda t: print(json.dumps({"type": "result", "is_error": False, "result": t, "permission_denials": [1] if "refuse" in sys.argv[2] else []}))
 if "Question:" in prompt:
     say("YES" if "maybe two days" in prompt else "NO"); sys.exit()
 rules = open("CLAUDE.md").read()
@@ -99,6 +99,15 @@ class Trial(unittest.TestCase):
     def test_git_cannot_reach_the_network(self):
         case = {**self.PROBLEM, "setup": "git init -q . && ! git ls-remote https://example.com/x.git 2> err && grep -q 'not allowed' err"}
         self.assertNotIn("setup failed", self.run_trial("PUSH", [case]))
+
+    def test_skills_folder_loads_and_refusals_are_reported(self):
+        for arm in ("before", "after"):
+            (self.dir / "t" / arm / "skills/x").mkdir(parents=True)
+            (self.dir / "t" / arm / "skills/x/SKILL.md").write_text("x")
+        case = {**self.PROBLEM, "prompt": "refuse", "counts_if": "test -f .claude/skills/x/SKILL.md && test ! -e skills"}
+        out = self.run_trial("PUSH", [case])
+        self.assertIn("WORKS", out)
+        self.assertIn("6 runs had a command refused", out)
 
     def test_bad_files_are_reported(self):
         self.assertIn("ERROR", self.run_trial("PUSH", [{"name": "x", "kind": "problem", "prompt": "p"}]))

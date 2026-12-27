@@ -58,9 +58,23 @@ Propose **at most three** changes, and fewer when the evidence is thin. Zero is 
 
 Before you settle, compare your weakest proposal with each Watching item. Count both the same way, including `--who failures`, and swap them if the Watching item costs the user more.
 
-Test each change where you can: run the command, reproduce the failure, or confirm the file, flag or setting exists. For a wording change, reread two incidents and say what the agent would have done differently. Say what you could not test.
+## 5. Try it before you propose it
 
-## 5. Report
+Do this without asking. Everything runs in scratch folders, and the user should only read proposals that held up.
+
+- **Wording** (instructions, skill text): run a trial with [the trial guide](references/trials.md). It compares fresh agents with and without the change.
+- **A command, script or setting:** run it, or reproduce the failure and the fix, on a scratch copy. Never change live settings, push, send or delete anything real to test an idea.
+
+Then act on the result:
+
+- **It works:** propose it, with the counts.
+- **No effect, weak or harmful:** reword it once and try again. If it still fails, drop it.
+- **The problem did not appear:** drop it. Agents have outgrown it.
+- **It cannot be tried here,** such as a habit that only shows in long sessions: propose it only if the evidence is strong, and say it is untried and why.
+
+When one is dropped, try the next best candidate. Stop after five trials.
+
+## 6. Report
 
 Lead with the proposals. Keep the report under 600 words, not counting diffs: one or two sentences per field, two quotes per proposal, each diff under about 10 lines. Merge changes that depend on each other. Keep independent ones apart so the user can take either.
 
@@ -77,8 +91,11 @@ Lead with the proposals. Keep the report under 600 words, not counting diffs: on
 <exact lines>
 ```
 **Side effects:** <what else this allows, loads or slows down, and any time the user wanted the opposite. "None found" if you looked.>
-**Tested:** <what you ran and what happened, or "not tested: <reason>">
+**Tried:** <"6/6 before, 0/6 after, no harm in 9 opposite runs", or what you ran and saw, or "not tried: <reason>">
 **Came back if:** <what a future session would show>
+
+## Dropped
+<one line each: the idea, the counts if you tried it, why it is not worth adding. Omit if none.>
 
 ## Earlier fixes
 <held, came back or could not tell, one line each. Omit if none.>
@@ -86,18 +103,10 @@ Lead with the proposals. Keep the report under 600 words, not counting diffs: on
 ## Watching
 <Up to three weaker patterns, one line each: what was seen and what would make it worth a change.>
 
-Reply `try 1` to test it on fresh agents first, `apply 1`, `apply all`, or `skip`.
+Reply `apply all`, `apply 1`, or `skip`.
 ````
 
-For a wording change, say in one line whether you would try it first.
-
 In a scheduled run, post the report and stop there. Do not apply anything.
-
-## 6. Try what the user picked
-
-On `try`, follow [the trial guide](references/trials.md). It runs fresh agents with and without the change in scratch folders, six short runs per case, and takes a few minutes. Do not try every proposal unasked.
-
-Report the table, the verdict and one short reply from each side. Then recommend: apply, reword or drop. Trying is not approval to apply. Record the outcome once the user decides.
 
 ## 7. Record
 
@@ -109,7 +118,7 @@ python3 -B <skill_dir>/scripts/dream_harvest.py record status <short-name> appli
 python3 -B <skill_dir>/scripts/dream_harvest.py record run --until <the end date in the evidence file>
 ```
 
-Put a trial's counts in the note, such as "trial: 6/6 before, 0/6 after". Record every proposal, then its status once the user answers. Record each Watching line too, with `--status watching`, so the next run can add to it. Describe mistakes in general words, with no quotes, names or internal details. `record run` deletes the evidence file.
+Put a trial's counts in the note, such as "trial: 6/6 before, 0/6 after". Record dropped ideas as `rejected`, and check `fixes` so you do not try them again without new evidence. Record every proposal, then its status once the user answers. Record each Watching line too, with `--status watching`, so the next run can add to it. Describe mistakes in general words, with no quotes, names or internal details. `record run` deletes the evidence file.
 
 ## 8. Apply what was approved
 

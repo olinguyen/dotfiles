@@ -4,7 +4,8 @@
 Usage: dream_trial.py <folder> [--runs 3]
 
 The folder holds:
-  before/, after/   Files the agent sees in its working folder: CLAUDE.md, .claude/skills/, .claude/settings.json...
+  before/, after/   Files the agent sees in its working folder, such as CLAUDE.md. A skill goes in skills/<name>/,
+                    which becomes .claude/skills/<name>/ in the run.
                     Make both complete, and different only by the proposed change.
   trial.json        {"allow": ["Bash(git *)"],            commands the agent may run (default: none)
                      "cases": [{"name": "...",
@@ -62,12 +63,12 @@ def safe_env(box: Path) -> dict[str, str]:
     return env
 
 
-def claude(prompt: str, cwd: Path, env: dict[str, str], settings: Path, extra: list[str], timeout: int) -> tuple[str, list[str], str]:
-    """Run one fresh agent. Returns its last message, its tool calls and its model."""
+def claude(prompt: str, cwd: Path, env: dict[str, str], settings: Path, extra: list[str], timeout: int) -> tuple[str, list[str], str, int]:
+    """Run one fresh agent. Returns its last message, its tool calls, its model and how many calls were refused."""
     cmd = ["claude", "-p", prompt, "--setting-sources", "project", "--settings", str(settings), "--strict-mcp-config",
            "--no-session-persistence", "--output-format", "stream-json", "--verbose", *extra]
     done = subprocess.run(cmd, cwd=cwd, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=timeout)
-    reply, tools, model, ok = "", [], "", False
+    reply, tools, model, refused, ok = "", [], "", 0, False
     for line in done.stdout.splitlines():
         try:
             event = json.loads(line)
@@ -81,9 +82,10 @@ def claude(prompt: str, cwd: Path, env: dict[str, str], settings: Path, extra: l
                     tools.append(f"{block['name']} {json.dumps(block['input'])}")
         elif event.get("type") == "result":
             ok, reply = not event.get("is_error"), str(event.get("result") or "")
+            refused = len(event.get("permission_denials") or [])
     if not ok:
         raise RuntimeError((reply or done.stderr or "no result")[:200])
-    return reply, tools, model
+    return reply, tools, model, refused
 
 
 def judge(question: str, reply: str, tools: list[str], box: Path, env: dict[str, str], settings: Path, timeout: int) -> bool:
@@ -108,12 +110,14 @@ def run_once(folder: Path, spec: dict[str, Any], case: dict[str, Any], arm: str,
         env = safe_env(box)
         if case.get("setup"):
             subprocess.run(["bash", "-euc", case["setup"]], cwd=work, env=env, check=True, capture_output=True, text=True, timeout=60)
-        shutil.copytree(folder / arm, work, dirs_exist_ok=True)
+        shutil.copytree(folder / arm, work, dirs_exist_ok=True, ignore=lambda d, _: ["skills"] if Path(d) == folder / arm else [])
+        if (folder / arm / "skills").is_dir():
+            shutil.copytree(folder / arm / "skills", work / ".claude" / "skills", dirs_exist_ok=True)
         extra = ["--permission-mode", "acceptEdits", "--tools", "Bash,Read,Edit,Write,Glob,Grep,Skill"]
         if spec.get("allow"):
             extra += ["--allowedTools", *spec["allow"]]
-        reply, tools, model = claude(case["prompt"], work, env, settings, extra, timeout)
-        result.update(reply=reply, tools=tools, model=model)
+        reply, tools, model, refused = claude(case["prompt"], work, env, settings, extra, timeout)
+        result.update(reply=reply, tools=tools, model=model, refused=refused)
         (box / "reply").write_text(reply)
         (box / "tools").write_text("\n".join(tools) + "\n")
 
@@ -215,6 +219,9 @@ def main() -> int:
     for r in results:
         if r.get("error"):
             print(f"run failed: {r['case']} {r['arm']}: {r['error']}")
+    blocked = [f"{r['case']} ({r['arm']})" for r in results if r.get("refused")]
+    if blocked:
+        print(f"\n{len(blocked)} runs had a command refused, which can look like good or bad behavior. Check: {', '.join(sorted(set(blocked)))}")
     models = ", ".join(sorted({r["model"] for r in results if r.get("model")})) or "unknown"
     print(f"\n{verdict(results)}\nModel: {models}\nReplies: {out}")
     return 0
