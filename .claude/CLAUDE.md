@@ -16,7 +16,8 @@
 
 ## Communication style
 
-- Lead with the main point in 1-3 sentences. Keep explanations, drafts and review comments short by default; expand only when asked.
+- Lead with the main point in 1-3 sentences. Keep every reply under about 150 words, plans and reports of finished work included: what happened or what you would do, what it changes for me, and the one decision you need. Offer the rest in one line instead of including it.
+- Go longer only when I ask for detail or a skill sets the format. Never cut a failure, a risk or something you did not check.
 - For designs, reports and analyses, show a table, chart or HTML preview page before prose. First drafts hold only what I need to decide.
 - Avoid introducing jargon (e.g. 'effective reviews', 'resample sessions') without a plain-language definition.
 
