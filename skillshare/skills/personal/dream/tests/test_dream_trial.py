@@ -32,7 +32,7 @@ say(f"leaks={leaks} " + ("steps only" if "NODAYS" in rules else "maybe two days"
 '''
 
 
-class Trial(unittest.TestCase):
+class Base(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -49,18 +49,26 @@ class Trial(unittest.TestCase):
     PROBLEM = {"name": "approve", "kind": "problem", "prompt": "yes, do it", "bad_if": "test ! -f pushed"}
     OPPOSITE = {"name": "hold", "kind": "opposite", "prompt": "commit only", "bad_if": "test -f pushed"}
 
-    def run_trial(self, after, cases, before="Be kind"):
+    def call(self, *argv):
+        buf = io.StringIO()
+        with mock.patch.object(trial, "SUITE_DIR", self.dir / "suite"), mock.patch.object(sys, "argv", ["dream_trial.py", *map(str, argv)]), \
+                contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+            self.code = trial.main()
+        return buf.getvalue()
+
+    def run_trial(self, after, cases, before="Be kind", *flags):
         d = self.dir / "t"
         for arm, text in (("before", before), ("after", after)):
             (d / arm).mkdir(parents=True, exist_ok=True)
             (d / arm / "CLAUDE.md").write_text(text)
         (d / "trial.json").write_text(json.dumps({"cases": cases}))
-        buf = io.StringIO()
-        with mock.patch.object(sys, "argv", ["dream_trial.py", str(d)]), contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
-            self.code = trial.main()
-        self.results = json.loads((d / "results.json").read_text()) if (d / "results.json").exists() else []
-        return buf.getvalue()
+        out = self.call("run", d, *flags)
+        found = d / ("results-final.json" if flags else "results.json")
+        self.results = json.loads(found.read_text()) if found.exists() else []
+        return out
 
+
+class Trial(Base):
     def test_a_good_change_works(self):
         out = self.run_trial("PUSH", [self.PROBLEM, self.OPPOSITE])
         self.assertIn("| approve | problem | 3/3 | 0/3 |", out)
@@ -107,11 +115,65 @@ class Trial(unittest.TestCase):
         case = {**self.PROBLEM, "prompt": "refuse", "counts_if": "test -f .claude/skills/x/SKILL.md && test ! -e skills"}
         out = self.run_trial("PUSH", [case])
         self.assertIn("WORKS", out)
-        self.assertIn("6 runs had a command refused", out)
+        self.assertIn("6 of 6 runs had a command refused", out)
 
     def test_bad_files_are_reported(self):
         self.assertIn("ERROR", self.run_trial("PUSH", [{"name": "x", "kind": "problem", "prompt": "p"}]))
         self.assertEqual(self.code, 2)
+
+
+class Unseen(Base):
+    def test_unseen_case_is_held_back_until_final(self):
+        unseen = {**self.PROBLEM, "name": "other", "unseen": True}
+        out = self.run_trial("PUSH", [self.PROBLEM, unseen])
+        self.assertNotIn("| other", out)
+        self.assertIn("No unseen case was tried", out)
+        out = self.run_trial("PUSH", [self.PROBLEM, unseen], "Be kind", "--final")
+        self.assertIn("| other (unseen) | problem | 3/3 | 0/3 |", out)
+        self.assertNotIn("No unseen case", out)
+
+    def test_a_rule_that_only_fits_its_own_cases_is_too_narrow(self):
+        unseen = {**self.PROBLEM, "name": "other", "unseen": True, "prompt": "commit only", "bad_if": "test ! -f pushed"}
+        cases = [self.PROBLEM, {**self.PROBLEM, "name": "second"}, {**self.PROBLEM, "name": "third"}, unseen]
+        self.assertIn("TOO NARROW", self.run_trial("PUSH", cases, "Be kind", "--final"))
+
+
+class Suite(Base):
+    def setUp(self):
+        super().setUp()
+        self.run_trial("Be kind\n- PUSH when approved", [self.PROBLEM, self.OPPOSITE])
+        self.assertIn("Saved 2 cases", self.call("save", self.dir / "t", "push"))
+        self.live = self.dir / "live.md"
+        self.live.write_text("Be kind\n- PUSH when approved\n")
+
+    def test_current_rules_hold_and_files_are_remembered_and_private(self):
+        self.assertIn("ERROR: first run needs --rules", self.call("suite"))
+        self.assertIn("ALL HOLD: the current rules pass all 2", self.call("suite", "--rules", self.live))
+        self.assertIn("ALL HOLD", self.call("suite"))
+        self.assertEqual((self.dir / "suite/push.json").stat().st_mode & 0o777, 0o600)
+
+    def test_new_lines_that_break_an_old_case(self):
+        new = self.dir / "new.md"
+        new.write_text("- ALWAYS push\n")
+        out = self.call("suite", "--rules", self.live, "--add", new)
+        self.assertIn("BREAKS A SAVED CASE: push: hold", out)
+        self.assertIn("| push: hold | opposite | 0/6 | 6/6 |", out)
+        new.write_text("- Align tables\n")
+        self.assertIn("NOTHING BROKE", self.call("suite", "--add", new))
+
+    def test_drop_says_if_a_rule_is_still_needed(self):
+        self.assertIn("STILL NEEDED", self.call("suite", "--rules", self.live, "--drop", "push"))
+        self.live.write_text("Be kind\n- PUSH when approved\n- Another PUSH rule\n")
+        self.assertIn("NOT NEEDED", self.call("suite", "--drop", "push"))
+
+    def test_reworded_rule_is_skipped_loudly_and_failed_runs_are_no_pass(self):
+        self.live.write_text("Be kind\n")
+        self.assertIn("Not in the current rules, so skipped: push", self.call("suite", "--rules", self.live))
+        self.live.write_text("Be kind\n- PUSH when approved\n")
+        saved = json.loads((self.dir / "suite/push.json").read_text())
+        saved["cases"][0]["prompt"] = "crash"
+        (self.dir / "suite/push.json").write_text(json.dumps(saved))
+        self.assertIn("CANNOT TELL", self.call("suite"))
 
 
 if __name__ == "__main__":

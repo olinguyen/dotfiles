@@ -62,17 +62,20 @@ Before you settle, compare your weakest proposal with each Watching item. Count 
 
 Do this without asking. Everything runs in scratch folders, and the user should only read proposals that held up.
 
-- **Wording** (instructions, skill text): run a trial with [the trial guide](references/trials.md). It compares fresh agents with and without the change.
+- **Wording** (instructions, skill text): run a trial with [the trial guide](references/trials.md). It compares fresh agents with and without the change. Before you write the change, set one real moment aside as the unseen case.
+- **New instruction lines** that pass: check them against the rules already in place with `dream_trial.py suite --add <file>`.
 - **A command, script or setting:** run it, or reproduce the failure and the fix, on a scratch copy. Never change live settings, push, send or delete anything real to test an idea.
 
 Then act on the result:
 
 - **It works:** propose it, with the counts.
-- **No effect, weak or harmful:** reword it once and try again. If it still fails, drop it.
+- **No effect, weak, harmful, too narrow, or it breaks a saved case:** reword it once and try again. If it still fails, drop it.
 - **The problem did not appear:** drop it. Agents have outgrown it.
 - **It cannot be tried here,** such as a habit that only shows in long sessions: propose it only if the evidence is strong, and say it is untried and why.
 
 When one is dropped, try the next best candidate. Stop after five trials.
+
+**Look for rules to remove.** If the model changed since the last run, or a month has passed, run `dream_trial.py suite`, then `suite --drop <id>` for each saved rule. Propose removing any that are not needed. A removal counts as one of the three proposals.
 
 ## 6. Report
 
@@ -91,7 +94,7 @@ Lead with the proposals. Keep the report under 600 words, not counting diffs: on
 <exact lines>
 ```
 **Side effects:** <what else this allows, loads or slows down, and any time the user wanted the opposite. "None found" if you looked.>
-**Tried:** <"6/6 before, 0/6 after, no harm in 9 opposite runs", or what you ran and saw, or "not tried: <reason>">
+**Tried:** <"6/6 before, 0/6 after, unseen case held, no harm in 9 opposite runs, 18 saved cases still pass", or what you ran and saw, or "not tried: <reason>">
 **Came back if:** <what a future session would show>
 
 ## Dropped
@@ -124,4 +127,4 @@ Put a trial's counts in the note, such as "trial: 6/6 before, 0/6 after". Record
 
 1. Run `dream_harvest.py backup <file>...` for files outside git.
 2. Edit the real file (`realpath`), never through a symlink. Leave unrelated changes alone.
-3. Run `check` again, repeat the test from the report, and record the status as `applied`.
+3. Run `check` again and record the status as `applied`. For an instruction, keep its cases with `dream_trial.py save <folder> <id>`, using the same id, then delete the trial folder.
