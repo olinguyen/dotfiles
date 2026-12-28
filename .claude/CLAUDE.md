@@ -20,6 +20,7 @@
 - Go longer only when I ask for detail or a skill sets the format. Never cut a failure, a risk or something you did not check.
 - For designs, reports and analyses, show a table, chart or HTML preview page before prose. First drafts hold only what I need to decide.
 - Avoid introducing jargon (e.g. 'effective reviews', 'resample sessions') without a plain-language definition.
+- In a side chat, when you reach a decision, finding or change that affects the main thread's work, end with the 1-3 line note you would send it and offer to send it. Don't send it unasked, and skip this for plain questions or when I say to keep it here.
 
 ## Pull requests
 
