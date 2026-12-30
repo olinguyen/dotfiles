@@ -17,7 +17,7 @@ python3 -B <skill_dir>/scripts/dream_harvest.py check
 python3 -B <skill_dir>/scripts/dream_harvest.py collect
 ```
 
-`collect` writes one evidence file: every message the user typed, the agent message before it, and tool failures that repeated. It covers all projects since the last run, up to 14 days. Use `--since` and `--until` for other periods, and `--repo <path>` for one project. It counts each conversation once and leaves out headless runs. Subagents count only for their tool failures.
+`collect` writes one evidence file: every message the user typed, the agent message before it, and tool failures that repeated. It covers all projects since the last run, up to 14 days. Use `--since` and `--until` for other periods, and `--repo <path>` for one project. It counts each conversation once and leaves out headless runs. Subagents count only for their tool failures. If `DREAM_CORRECTIONS` names files where other agents note the user's corrections, it includes those too.
 
 **Private sessions** (self-reviews, 1:1s, direct messages) are marked `PRIVATE`. Learn from them like any other, but nothing that identifies them may reach the report, a proposed change or a saved fix: no quotes, names, titles, session ids or topic. Write "seen in 2 private sessions" instead. If a private session is unmarked, treat it the same way. When a proposal rests only on private sessions, describe the habit in general words.
 
@@ -30,6 +30,7 @@ Read the whole evidence file, in parts if needed. Do not search it for keywords:
 - The user stops the agent, or gives up on a request.
 - The same tool failure or blocked command appears in several sessions.
 - An earlier fix from `fixes` did not hold, or a pattern being watched came back.
+- A correction in "Corrections noted by other agents" appears twice, or repeats one the user typed in a session. These come from agents whose chats are not collected, and the list may go back further than this period. Fix it in the instructions of the agent it was said to.
 
 ## 3. Find the cause
 
