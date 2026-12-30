@@ -103,6 +103,7 @@ For genuinely novel insights, create notes in `Ideas/` following Zettelkasten co
 ---
 tags:
   - type/idea
+  - status/hypothesis
   - {domain tags}
 created: {today's date}
 ---
